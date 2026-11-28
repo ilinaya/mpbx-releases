@@ -5,6 +5,15 @@
         <description>MonoPhone for macOS update feed.</description>
         <language>en</language>
         <item>
+            <title>MonoPhone 0.1.42</title>
+            <sparkle:version>6112611</sparkle:version>
+            <sparkle:shortVersionString>0.1.42</sparkle:shortVersionString>
+            <description>&lt;h2&gt;What&amp;#x27;s new in MonoPhone for Mac&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Push-to-talk: when you talk, your own other devices signed in with the same extension no longer play back what you say; they show that you are talking on another device.&lt;/li&gt;&lt;li&gt;Push-to-talk Talk is more reliable when the same extension is in a channel on two devices.&lt;/li&gt;&lt;/ul&gt;</description>
+            <pubDate>Sat, 28 Nov 2026 21:45:36 +0000</pubDate>
+            <enclosure url="https://raw.githubusercontent.com/ilinaya/mpbx-releases/main/apps/monophone/macos/v0.1.42/MonoPhone-0.1.42.dmg" sparkle:edSignature="srYDuVeuZEjAWt1IlCFXba9O0k17lPzO+8da4iTXCEURar01j1DciKhmlgi8th4MHbiucsiHu60mbU0OTNgHCA==" length="52553957" type="application/octet-stream" />
+            <sparkle:minimumSystemVersion>13.0.0</sparkle:minimumSystemVersion>
+        </item>
+        <item>
             <title>MonoPhone 0.1.41</title>
             <sparkle:version>6112610</sparkle:version>
             <sparkle:shortVersionString>0.1.41</sparkle:shortVersionString>
