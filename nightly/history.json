@@ -4,6 +4,30 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "53cbc54",
+      "date": "2026-11-28",
+      "locales": {},
+      "release": "2026-11-28-2",
+      "sections": [
+        {
+          "items": [
+            "**Please note: in push-to-talk, devices listen, not people.** When you talk in a push-to-talk channel, your own other phones and tablets signed in with the same extension no longer wake up or play back what you say. They show \"You are talking on your other device\" instead. Everyone else in the channel hears you as before."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**Talk from the iPhone Dynamic Island or lock screen.** Pressing Talk could switch straight from talking to listening, or do nothing at all, especially when the same extension was in the channel on a second device or after MonoPhone had been in the background. Leaving and rejoining the channel is no longer needed: Talk now starts transmitting reliably."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "A push-to-talk fix for people who use MonoPhone on more than one device.",
+      "version": "1.0.0+20261128212730.53cbc54"
+    },
+    {
+      "channel": "nightly",
       "commit": "1f8e1f2",
       "date": "2026-11-28",
       "locales": {},

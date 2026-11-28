@@ -1,15 +1,29 @@
 # MonoPbx nightly channel: what's new
 
-## 1.0.0+20261128101240.1f8e1f2 (2026-11-28)
+## 1.0.0+20261128212730.53cbc54 (2026-11-28)
+
+A push-to-talk fix for people who use MonoPhone on more than one device.
+
+### Improved
+
+- **Please note: in push-to-talk, devices listen, not people.** When you talk in a push-to-talk channel, your own other phones and tablets signed in with the same extension no longer wake up or play back what you say. They show "You are talking on your other device" instead. Everyone else in the channel hears you as before.
+
+### Fixed
+
+- **Talk from the iPhone Dynamic Island or lock screen.** Pressing Talk could switch straight from talking to listening, or do nothing at all, especially when the same extension was in the channel on a second device or after MonoPhone had been in the background. Leaving and rejoining the channel is no longer needed: Talk now starts transmitting reliably.
+
+## Earlier releases
+
+### 1.0.0+20261128101240.1f8e1f2 (2026-11-28)
 
 A follow-up to 1.1: one place for every flow and what starts it, smoother video calls, and live push-to-talk presence.
 
-### New
+#### New
 
 - **One Flows area, any trigger.** When you create a flow you now choose what starts it: an incoming call, an incoming text message, a webhook, a schedule, a run by hand or another flow, among others. The same choice is on the Flow tab of every flow, and the list shows a new Starts when column with a filter. Call flows and automations are now simply called Flows (Admin, Call handling, Flows).
 - **Contacts tab in Add participant.** On a call in MonoPhone, Add participant now has a Contacts tab next to Colleagues: the company phonebook, your own contacts and, if you already allowed it, the phone's address book. Pick people from both tabs and ring them all with one Add (iPhone, Android, Mac, Windows).
 
-### Improved
+#### Improved
 
 - **Camera button responds at once.** In a video call the camera button changes immediately and shows a progress ring while the video starts or stops. The other side sees "Turning camera on…" while the picture is on its way, and "Video paused, reconnecting…" instead of a frozen picture when video stops arriving; the picture then recovers by itself (iPhone, Android, Mac, Windows).
 - **Push-to-talk presence is live.** The number of people online in a push-to-talk channel, and who is online, now update at once on every phone, also after the app comes back from the background.
@@ -17,13 +31,11 @@ A follow-up to 1.1: one place for every flow and what starts it, smoother video 
 - **Please note: video and screen sharing only with colleagues.** On calls to ordinary phone numbers the Video and Share screen buttons are dimmed, with a short explanation, in MonoPhone and in the web console phone. Video conferences that include a phone caller keep working; that caller takes part with audio only.
 - **Please note: a live flow keeps its kind.** A published flow that answers calls cannot be switched to a non-call trigger (or the other way round), because numbers and menus route calls to it. Create a new flow for the other trigger instead.
 
-### Fixed
+#### Fixed
 
 - **Talking from the iPhone lock screen or Dynamic Island.** Push-to-talk from the system controls, a headset or a Bluetooth push-to-talk button sent no audio when MonoPhone had been in the background. It now works like the Talk button in the app.
 - **Camera problems in video calls.** Tapping the camera button several times, switching apps during a video call, or turning the camera on while the call was being held or resumed could leave the camera off or out of step with the button. The other person's camera could also show as off for several seconds after they turned it on.
 - **Automations listed as call flows.** An automation that had never been published was shown as a call flow in the list.
-
-## Earlier releases
 
 ### 1.0.0+20261128052117.0b851dd (2026-11-27)
 
@@ -805,14 +817,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.0.0+20261128101240.1f8e1f2` (commit `1f8e1f2`), published 2026-11-28T11:35:12Z.
+Latest build: `1.0.0+20261128212730.53cbc54` (commit `53cbc54`), published 2026-11-28T22:27:48Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:d319b60d2b12beb852eaff513a6011f01bb22f8075795597563b680ba1d527ba
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:810a8775d43e35d0ca417d9147a443a6d62a379cb6e24f1cf1affe66929cbe81
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:72ddff3d56aaa8f7815be156bf44a6df615ae9a156d3d374650ed156745a00e5
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:33a17590a0a167346d29c05c89c9fff1cb9c077b87f9dbb87142c503d0300739
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:55523295fc48f4160b98a8827aab3f24c13c22dc332bfb94daf8479130fe4548
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:a11889d5aac1d96d7073572c43aa7615a6edda4e403f8dc22d6340bd4f5ff44d
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:ec090ce7f84fbc47450fac785a6badd737bd6f1643a857f0757a9d7810616069
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:c72d713c32f09cd3e8b248b7f0f94e0e2ccb7795da7b035e8bfaaf24eba29074
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:bfb3d7abec1ed50fd719f117d8383690a57f2483a13b181d1a7aaa63aea33852
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:ce3604718529f3f0c81ac1b1e323ef4901fb25158b38a13178f92d18fd402366
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
