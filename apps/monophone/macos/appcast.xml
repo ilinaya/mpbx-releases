@@ -5,6 +5,15 @@
         <description>MonoPhone for macOS update feed.</description>
         <language>en</language>
         <item>
+            <title>MonoPhone 0.1.43</title>
+            <sparkle:version>6112612</sparkle:version>
+            <sparkle:shortVersionString>0.1.43</sparkle:shortVersionString>
+            <description>&lt;h2&gt;What&amp;#x27;s new in MonoPhone for Mac&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Calls keep their connection when the network changes briefly while a call is being set up.&lt;/li&gt;&lt;li&gt;The Speaker and audio output choice always responds, even after a slow switch.&lt;/li&gt;&lt;li&gt;Screen sharing stops as soon as the call ends.&lt;/li&gt;&lt;li&gt;The screen stays on during video calls.&lt;/li&gt;&lt;/ul&gt;</description>
+            <pubDate>Sun, 29 Nov 2026 01:51:45 +0000</pubDate>
+            <enclosure url="https://raw.githubusercontent.com/ilinaya/mpbx-releases/main/apps/monophone/macos/v0.1.43/MonoPhone-0.1.43.dmg" sparkle:edSignature="M1eNl9d5Xw0DcmoopCReJeQ+h++FzEQW+usmvjdqL3AjzZwymwEY2/vZ5FYbFmdeqTjJ89obUJ2PMTLzs1CoBg==" length="52571802" type="application/octet-stream" />
+            <sparkle:minimumSystemVersion>13.0.0</sparkle:minimumSystemVersion>
+        </item>
+        <item>
             <title>MonoPhone 0.1.42</title>
             <sparkle:version>6112611</sparkle:version>
             <sparkle:shortVersionString>0.1.42</sparkle:shortVersionString>
@@ -38,15 +47,6 @@
             <description>&lt;h2&gt;What&amp;#x27;s new in MonoPhone for Mac&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Chat works again with company phone systems that have not been updated yet: sending a message no longer fails there.&lt;/li&gt;&lt;li&gt;Messages: typing and online / last seen, photo albums, shared contacts, a video call button in one-to-one chats, drafts that keep the reply and mentions, every emoji for reactions, search in message text, and clearer sent and read ticks.&lt;/li&gt;&lt;li&gt;End-to-end encrypted chats keep their keys after a restart and can be verified by QR code.&lt;/li&gt;&lt;li&gt;Video rooms and screen sharing are steadier, and a shared screen gets the large tile.&lt;/li&gt;&lt;li&gt;&amp;quot;Forgot password?&amp;quot; on the sign-in screen, and a clear explanation when you have too many devices signed in.&lt;/li&gt;&lt;/ul&gt;</description>
             <pubDate>Fri, 27 Nov 2026 21:20:27 +0000</pubDate>
             <enclosure url="https://raw.githubusercontent.com/ilinaya/mpbx-releases/main/apps/monophone/macos/v0.1.39/MonoPhone-0.1.39.dmg" sparkle:edSignature="KTqFcsj2jVXVdWm1G9VBN02tSQXqvVttY4kfE1/D3MU7V5oDfFvkvBe0d2L6YWPy+lSeKUVQbQFEy0ICVK7YCA==" length="52492892" type="application/octet-stream" />
-            <sparkle:minimumSystemVersion>13.0.0</sparkle:minimumSystemVersion>
-        </item>
-        <item>
-            <title>MonoPhone 0.1.38</title>
-            <sparkle:version>6112604</sparkle:version>
-            <sparkle:shortVersionString>0.1.38</sparkle:shortVersionString>
-            <description>&lt;h2&gt;What&amp;#x27;s new in MonoPhone for Mac&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;The app can now update itself: Check for Updates… in the app menu and in Settings, with daily background checks on by default (an administrator can turn them off). If an update can&amp;#x27;t install automatically, MonoPhone offers to open our website so you can download it directly.&lt;/li&gt;&lt;/ul&gt;</description>
-            <pubDate>Fri, 27 Nov 2026 00:24:29 +0000</pubDate>
-            <enclosure url="https://raw.githubusercontent.com/ilinaya/mpbx-releases/main/apps/monophone/macos/v0.1.38/MonoPhone-0.1.38.dmg" sparkle:edSignature="hB1agtRSo/qRUVgu4w5h45gsKO72Vmlk23iZilv2FVUevWc8LdW20uDSzY1mfHmkkiHmoB/Mll3jFqv79vnUBw==" length="51248940" type="application/octet-stream" />
             <sparkle:minimumSystemVersion>13.0.0</sparkle:minimumSystemVersion>
         </item>
     </channel>
