@@ -4,6 +4,42 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "6c42525",
+      "date": "2026-11-29",
+      "locales": {},
+      "release": "2026-11-29",
+      "sections": [
+        {
+          "items": [
+            "**See when someone muted you or turned their camera off.** During a call, MonoPhone and the web console show a clear indicator when the other person's microphone is muted or their camera is off (iPhone, Android, Mac, Windows, web console).",
+            "**Calls through restrictive networks work out of the box.** The TURN relay is now switched on by default for new installations and after an update. The Admin health page shows whether it is on and reachable, and raises an alert when it is off or unreachable (Admin, Monitoring and reports, Health)."
+          ],
+          "kind": "new"
+        },
+        {
+          "items": [
+            "**Android video calls are smoother.** Video on Android now uses a lower resolution that the phone can encode steadily, and the camera is released as soon as a call ends (Android).",
+            "**Hold button responds at once.** The Hold button changes immediately when pressed (iPhone, Android).",
+            "**Stale phones are cleaned up.** Push devices that no longer exist are removed automatically so they no longer slow down ringing."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**Video call dropping after the PBX media server re-anchored a call.** Calls now recover instead of ending, and a crash of the media server during a video re-negotiation is fixed (PBX).",
+            "**Hold and resume during a video call.** Holding and resuming several times in a row no longer crashes the app (Android).",
+            "**Camera after sharing the screen.** Stopping a screen share from the system controls now brings your camera back (Android).",
+            "**Video freezing on Android after a call was re-negotiated.** The phone ignores unused retransmission streams the PBX re-offers, so the picture keeps moving (Android)."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "Steadier video calls, remote mute indicators and a relay that is on by default for calls through restrictive networks.",
+      "version": "1.0.0+20261129051218.6c42525"
+    },
+    {
+      "channel": "nightly",
       "commit": "8b54284",
       "date": "2026-11-28",
       "locales": {},

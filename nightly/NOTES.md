@@ -1,10 +1,34 @@
 # MonoPbx nightly channel: what's new
 
-## 1.0.0+20261129010407.8b54284 (2026-11-28)
+## 1.0.0+20261129051218.6c42525 (2026-11-29)
+
+Steadier video calls, remote mute indicators and a relay that is on by default for calls through restrictive networks.
+
+### New
+
+- **See when someone muted you or turned their camera off.** During a call, MonoPhone and the web console show a clear indicator when the other person's microphone is muted or their camera is off (iPhone, Android, Mac, Windows, web console).
+- **Calls through restrictive networks work out of the box.** The TURN relay is now switched on by default for new installations and after an update. The Admin health page shows whether it is on and reachable, and raises an alert when it is off or unreachable (Admin, Monitoring and reports, Health).
+
+### Improved
+
+- **Android video calls are smoother.** Video on Android now uses a lower resolution that the phone can encode steadily, and the camera is released as soon as a call ends (Android).
+- **Hold button responds at once.** The Hold button changes immediately when pressed (iPhone, Android).
+- **Stale phones are cleaned up.** Push devices that no longer exist are removed automatically so they no longer slow down ringing.
+
+### Fixed
+
+- **Video call dropping after the PBX media server re-anchored a call.** Calls now recover instead of ending, and a crash of the media server during a video re-negotiation is fixed (PBX).
+- **Hold and resume during a video call.** Holding and resuming several times in a row no longer crashes the app (Android).
+- **Camera after sharing the screen.** Stopping a screen share from the system controls now brings your camera back (Android).
+- **Video freezing on Android after a call was re-negotiated.** The phone ignores unused retransmission streams the PBX re-offers, so the picture keeps moving (Android).
+
+## Earlier releases
+
+### 1.0.0+20261129010407.8b54284 (2026-11-28)
 
 Call fixes for MonoPhone and the PBX: steadier calls on Android, no more stuck mute or Speaker on iPhone, and screen sharing that stops when it should.
 
-### Fixed
+#### Fixed
 
 - **Android calls on mobile data.** A brief network change at the start of a call could drop the phone's connection to the PBX: calls rang without sound or ended with "Couldn't reach the phone server". MonoPhone now keeps the connection while a call is being set up and ignores short network blips (Android, iPhone, Mac, Windows).
 - **Mute flipping by itself and freezes on iPhone.** After turning the camera off and on, mute could switch on and off by itself and the call screen could stop responding. Mute now stays where you put it, also from the lock screen, Control Center or AirPods (iPhone).
@@ -12,8 +36,6 @@ Call fixes for MonoPhone and the PBX: steadier calls on Android, no more stuck m
 - **Screen sharing stops when it should.** Sharing your screen now stops when the call ends, from either side, and when you close MonoPhone; closing the app on Android stops the share and keeps the call (iPhone, Android).
 - **Calls end on both phones.** When one side of a call stopped answering the PBX, the other phone could keep showing the call in progress. The PBX now ends the call on both phones.
 - **The screen stays on during video calls.** The screen no longer dims and locks during a video call or while sharing your screen. Audio-only calls still turn the screen off when you hold the phone to your ear (iPhone, Android).
-
-## Earlier releases
 
 ### 1.0.0+20261128212730.53cbc54 (2026-11-28)
 
@@ -830,14 +852,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.0.0+20261129010407.8b54284` (commit `8b54284`), published 2026-11-29T02:41:14Z.
+Latest build: `1.0.0+20261129051218.6c42525` (commit `6c42525`), published 2026-11-29T06:00:12Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:5078325c41afa38e5b20d640d8605caa244b4d825d124a77d8554970ee68f496
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:1021a721f397656867e92cfc404d896e1cacf2e05f2d129f448348fcf82e9dbe
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:2ff9049073b3c4481c6142b09c259a3117a965bae04da0937e61a8f18bed7cea
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:52dbe04b9c349592102be4be8cd8d9dbb13731f3a6421fa7d00b1518dd18545a
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:4e2f36c332fa219cc8a24f1078a9f0b95859caa288f94b5b4f0905d28d6ed72d
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:266c16a9599aa65267617ceefa6757255c2c5c624b157e3b0828247f13a1be80
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:4816ea0f5f8b652e2cd1a7330aeabfb9e1e57bc16d0f6e758f0cb5f2a3eb3e02
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:3073a74751635ed73ec472baac469084b7b7470f057b0c5c14893b18e846a918
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:b2e6a64dd6b046ba1be332a6e3f994f496a55af4400ec59bce68125e9a7e8978
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:e02390a037a053131e3596a6d3580d53e1aa530c9f825970571aa03de88cfddc
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
