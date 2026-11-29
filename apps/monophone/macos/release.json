@@ -1,6 +1,14 @@
 {
   "history": [
     {
+      "dmg": "MonoPhone-0.1.44.dmg",
+      "notarized": true,
+      "published": "2026-11-29T05:34:30Z",
+      "sha256": "b176032b71fd437040bf3bc4226cfc0bcd546b0d6e885acb5cb86a4a759a5538",
+      "signed": true,
+      "version": "0.1.44"
+    },
+    {
       "dmg": "MonoPhone-0.1.43.dmg",
       "notarized": true,
       "published": "2026-11-29T01:51:45Z",
@@ -31,22 +39,14 @@
       "sha256": "b8e321ef9a85bb407e35820b8206cac1a63c80054998e7a58fcabed4dcb1edfa",
       "signed": true,
       "version": "0.1.40"
-    },
-    {
-      "dmg": "MonoPhone-0.1.39.dmg",
-      "notarized": true,
-      "published": "2026-11-27T21:20:27Z",
-      "sha256": "8963929bfe38391b664a465fb4647f5983b83596eea780c53420292cbaea7800",
-      "signed": true,
-      "version": "0.1.39"
     }
   ],
   "latest": {
-    "dmg": "MonoPhone-0.1.43.dmg",
+    "dmg": "MonoPhone-0.1.44.dmg",
     "notarized": true,
-    "published": "2026-11-29T01:51:45Z",
-    "sha256": "284e2b08446fdb73874acf606c074f8830fbaa0ff407493ff617eeb5875deb86",
+    "published": "2026-11-29T05:34:30Z",
+    "sha256": "b176032b71fd437040bf3bc4226cfc0bcd546b0d6e885acb5cb86a4a759a5538",
     "signed": true,
-    "version": "0.1.43"
+    "version": "0.1.44"
   }
 }
