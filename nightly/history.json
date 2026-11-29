@@ -4,6 +4,41 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "6c99542",
+      "date": "2026-11-29",
+      "locales": {},
+      "release": "2026-11-29-2",
+      "sections": [
+        {
+          "items": [
+            "**Omni integration for voice, numbers and SMS.** Connect your PBX to an Omni account with a short code from Integrations or the setup wizard: it sets up the trunk and your numbers for calls and SMS. The integration also offers an SMS (SMPP) account, number lookups (ENUM) and a Refresh button; these become available as Omni rolls them out. Administrators who do not want it can switch the integration off in the server configuration (`[features] vinoc_omni = false`).",
+            "**TURN relay switch in the console.** Admin, Restricted networks now has a TURN relay card. It turns the relay on or off and shows whether it is running, off, or on but not running, together with port 3478 and the UDP relay port range to open in your firewall. If the server refuses a change, the card says why, for example when port 3478 is already in use. Switching the relay restarts the PBX, so calls in progress lose audio for a moment. Installs without the update agent show the command to run on the server."
+          ],
+          "kind": "new"
+        },
+        {
+          "items": [
+            "**Passkey sign-in is always visible.** \"Sign in with a passkey\" is now shown on the console login page, so people with a passkey no longer have to look for it.",
+            "**Add-a-passkey prompt.** People who have no passkey yet are offered to add one after signing in.",
+            "**Confirm passkey changes with a passkey.** Adding or removing a passkey can now be confirmed with a passkey instead of the password.",
+            "**Device-bound passkeys only.** Administrators can require that passkeys are bound to the device they were created on (Admin, Security, Two-factor policy).",
+            "**Passkeys survive an address change.** An optional setting lets passkeys keep working when the console moves to another sub-domain of the same base domain."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**Health page no longer reports checks that cannot run.** On installs where the console and the SIP and media services run in separate containers, the network checks used to show \"Skipped\" with messages such as \"the SIP stack is off\", \"no rtpengine node is configured\" and \"no DNS name is configured\" even though calls were working. The SIP ALG, media server, DNS and TLS checks now run against the real setup, and a check is skipped only when it truly does not apply. Existing installs pick this up on the next update with `mpbx-ctl upgrade`."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "Passkey improvements for the console, a switch for the TURN relay, and a more truthful Health page.",
+      "version": "1.1.5+20261129183400.6c99542"
+    },
+    {
+      "channel": "nightly",
       "commit": "6c42525",
       "date": "2026-11-29",
       "locales": {},

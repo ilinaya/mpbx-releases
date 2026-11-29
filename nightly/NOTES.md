@@ -1,28 +1,49 @@
 # MonoPbx nightly channel: what's new
 
-## 1.0.0+20261129051218.6c42525 (2026-11-29)
+## 1.1.5+20261129183400.6c99542 (2026-11-29)
+
+Passkey improvements for the console, a switch for the TURN relay, and a more truthful Health page.
+
+### New
+
+- **Omni integration for voice, numbers and SMS.** Connect your PBX to an Omni account with a short code from Integrations or the setup wizard: it sets up the trunk and your numbers for calls and SMS. The integration also offers an SMS (SMPP) account, number lookups (ENUM) and a Refresh button; these become available as Omni rolls them out. Administrators who do not want it can switch the integration off in the server configuration (`[features] vinoc_omni = false`).
+- **TURN relay switch in the console.** Admin, Restricted networks now has a TURN relay card. It turns the relay on or off and shows whether it is running, off, or on but not running, together with port 3478 and the UDP relay port range to open in your firewall. If the server refuses a change, the card says why, for example when port 3478 is already in use. Switching the relay restarts the PBX, so calls in progress lose audio for a moment. Installs without the update agent show the command to run on the server.
+
+### Improved
+
+- **Passkey sign-in is always visible.** "Sign in with a passkey" is now shown on the console login page, so people with a passkey no longer have to look for it.
+- **Add-a-passkey prompt.** People who have no passkey yet are offered to add one after signing in.
+- **Confirm passkey changes with a passkey.** Adding or removing a passkey can now be confirmed with a passkey instead of the password.
+- **Device-bound passkeys only.** Administrators can require that passkeys are bound to the device they were created on (Admin, Security, Two-factor policy).
+- **Passkeys survive an address change.** An optional setting lets passkeys keep working when the console moves to another sub-domain of the same base domain.
+
+### Fixed
+
+- **Health page no longer reports checks that cannot run.** On installs where the console and the SIP and media services run in separate containers, the network checks used to show "Skipped" with messages such as "the SIP stack is off", "no rtpengine node is configured" and "no DNS name is configured" even though calls were working. The SIP ALG, media server, DNS and TLS checks now run against the real setup, and a check is skipped only when it truly does not apply. Existing installs pick this up on the next update with `mpbx-ctl upgrade`.
+
+## Earlier releases
+
+### 1.0.0+20261129051218.6c42525 (2026-11-29)
 
 Steadier video calls, remote mute indicators and a relay that is on by default for calls through restrictive networks.
 
-### New
+#### New
 
 - **See when someone muted you or turned their camera off.** During a call, MonoPhone and the web console show a clear indicator when the other person's microphone is muted or their camera is off (iPhone, Android, Mac, Windows, web console).
 - **Calls through restrictive networks work out of the box.** The TURN relay is now switched on by default for new installations and after an update. The Admin health page shows whether it is on and reachable, and raises an alert when it is off or unreachable (Admin, Monitoring and reports, Health).
 
-### Improved
+#### Improved
 
 - **Android video calls are smoother.** Video on Android now uses a lower resolution that the phone can encode steadily, and the camera is released as soon as a call ends (Android).
 - **Hold button responds at once.** The Hold button changes immediately when pressed (iPhone, Android).
 - **Stale phones are cleaned up.** Push devices that no longer exist are removed automatically so they no longer slow down ringing.
 
-### Fixed
+#### Fixed
 
 - **Video call dropping after the PBX media server re-anchored a call.** Calls now recover instead of ending, and a crash of the media server during a video re-negotiation is fixed (PBX).
 - **Hold and resume during a video call.** Holding and resuming several times in a row no longer crashes the app (Android).
 - **Camera after sharing the screen.** Stopping a screen share from the system controls now brings your camera back (Android).
 - **Video freezing on Android after a call was re-negotiated.** The phone ignores unused retransmission streams the PBX re-offers, so the picture keeps moving (Android).
-
-## Earlier releases
 
 ### 1.0.0+20261129010407.8b54284 (2026-11-28)
 
@@ -852,14 +873,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.0.0+20261129051218.6c42525` (commit `6c42525`), published 2026-11-29T06:00:12Z.
+Latest build: `1.1.5+20261129183400.6c99542` (commit `6c99542`), published 2026-11-29T22:49:23Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:266c16a9599aa65267617ceefa6757255c2c5c624b157e3b0828247f13a1be80
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:4816ea0f5f8b652e2cd1a7330aeabfb9e1e57bc16d0f6e758f0cb5f2a3eb3e02
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:3073a74751635ed73ec472baac469084b7b7470f057b0c5c14893b18e846a918
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:b2e6a64dd6b046ba1be332a6e3f994f496a55af4400ec59bce68125e9a7e8978
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:e02390a037a053131e3596a6d3580d53e1aa530c9f825970571aa03de88cfddc
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:e68c7cd1e0a02446148978d62ffd42b7d917396de7efa14ea3a781be4fdb9304
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:636d9baf290bc3069d7fa6002f4301b4228fe0e08bf57c76d08f74820919fa7e
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:d76b48e70886a3ce5ed40013513cbfe7de82d2f13b6736f2ff0676e1373f6c56
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:0595061a43cc8c6d676c8b689099cdf84a5007c8d1c7d6b9bf4201d779822710
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:a85164e88c280963e316317595efc20a2bcf2ac0573b9438188e9ef4093f5d58
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
