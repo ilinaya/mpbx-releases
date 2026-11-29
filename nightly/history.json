@@ -4,6 +4,29 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "8b54284",
+      "date": "2026-11-28",
+      "locales": {},
+      "release": "2026-11-28-3",
+      "sections": [
+        {
+          "items": [
+            "**Android calls on mobile data.** A brief network change at the start of a call could drop the phone's connection to the PBX: calls rang without sound or ended with \"Couldn't reach the phone server\". MonoPhone now keeps the connection while a call is being set up and ignores short network blips (Android, iPhone, Mac, Windows).",
+            "**Mute flipping by itself and freezes on iPhone.** After turning the camera off and on, mute could switch on and off by itself and the call screen could stop responding. Mute now stays where you put it, also from the lock screen, Control Center or AirPods (iPhone).",
+            "**Speaker button.** If the phone was slow to switch the audio output once, the Speaker button stopped responding for the rest of the call. It now always responds (iPhone, Android).",
+            "**Screen sharing stops when it should.** Sharing your screen now stops when the call ends, from either side, and when you close MonoPhone; closing the app on Android stops the share and keeps the call (iPhone, Android).",
+            "**Calls end on both phones.** When one side of a call stopped answering the PBX, the other phone could keep showing the call in progress. The PBX now ends the call on both phones.",
+            "**The screen stays on during video calls.** The screen no longer dims and locks during a video call or while sharing your screen. Audio-only calls still turn the screen off when you hold the phone to your ear (iPhone, Android)."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "Call fixes for MonoPhone and the PBX: steadier calls on Android, no more stuck mute or Speaker on iPhone, and screen sharing that stops when it should.",
+      "version": "1.0.0+20261129010407.8b54284"
+    },
+    {
+      "channel": "nightly",
       "commit": "53cbc54",
       "date": "2026-11-28",
       "locales": {},

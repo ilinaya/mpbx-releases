@@ -1,18 +1,31 @@
 # MonoPbx nightly channel: what's new
 
-## 1.0.0+20261128212730.53cbc54 (2026-11-28)
+## 1.0.0+20261129010407.8b54284 (2026-11-28)
 
-A push-to-talk fix for people who use MonoPhone on more than one device.
-
-### Improved
-
-- **Please note: in push-to-talk, devices listen, not people.** When you talk in a push-to-talk channel, your own other phones and tablets signed in with the same extension no longer wake up or play back what you say. They show "You are talking on your other device" instead. Everyone else in the channel hears you as before.
+Call fixes for MonoPhone and the PBX: steadier calls on Android, no more stuck mute or Speaker on iPhone, and screen sharing that stops when it should.
 
 ### Fixed
 
-- **Talk from the iPhone Dynamic Island or lock screen.** Pressing Talk could switch straight from talking to listening, or do nothing at all, especially when the same extension was in the channel on a second device or after MonoPhone had been in the background. Leaving and rejoining the channel is no longer needed: Talk now starts transmitting reliably.
+- **Android calls on mobile data.** A brief network change at the start of a call could drop the phone's connection to the PBX: calls rang without sound or ended with "Couldn't reach the phone server". MonoPhone now keeps the connection while a call is being set up and ignores short network blips (Android, iPhone, Mac, Windows).
+- **Mute flipping by itself and freezes on iPhone.** After turning the camera off and on, mute could switch on and off by itself and the call screen could stop responding. Mute now stays where you put it, also from the lock screen, Control Center or AirPods (iPhone).
+- **Speaker button.** If the phone was slow to switch the audio output once, the Speaker button stopped responding for the rest of the call. It now always responds (iPhone, Android).
+- **Screen sharing stops when it should.** Sharing your screen now stops when the call ends, from either side, and when you close MonoPhone; closing the app on Android stops the share and keeps the call (iPhone, Android).
+- **Calls end on both phones.** When one side of a call stopped answering the PBX, the other phone could keep showing the call in progress. The PBX now ends the call on both phones.
+- **The screen stays on during video calls.** The screen no longer dims and locks during a video call or while sharing your screen. Audio-only calls still turn the screen off when you hold the phone to your ear (iPhone, Android).
 
 ## Earlier releases
+
+### 1.0.0+20261128212730.53cbc54 (2026-11-28)
+
+A push-to-talk fix for people who use MonoPhone on more than one device.
+
+#### Improved
+
+- **Please note: in push-to-talk, devices listen, not people.** When you talk in a push-to-talk channel, your own other phones and tablets signed in with the same extension no longer wake up or play back what you say. They show "You are talking on your other device" instead. Everyone else in the channel hears you as before.
+
+#### Fixed
+
+- **Talk from the iPhone Dynamic Island or lock screen.** Pressing Talk could switch straight from talking to listening, or do nothing at all, especially when the same extension was in the channel on a second device or after MonoPhone had been in the background. Leaving and rejoining the channel is no longer needed: Talk now starts transmitting reliably.
 
 ### 1.0.0+20261128101240.1f8e1f2 (2026-11-28)
 
@@ -817,14 +830,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.0.0+20261128212730.53cbc54` (commit `53cbc54`), published 2026-11-28T22:27:48Z.
+Latest build: `1.0.0+20261129010407.8b54284` (commit `8b54284`), published 2026-11-29T02:41:14Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:a11889d5aac1d96d7073572c43aa7615a6edda4e403f8dc22d6340bd4f5ff44d
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:ec090ce7f84fbc47450fac785a6badd737bd6f1643a857f0757a9d7810616069
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:c72d713c32f09cd3e8b248b7f0f94e0e2ccb7795da7b035e8bfaaf24eba29074
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:bfb3d7abec1ed50fd719f117d8383690a57f2483a13b181d1a7aaa63aea33852
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:ce3604718529f3f0c81ac1b1e323ef4901fb25158b38a13178f92d18fd402366
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:5078325c41afa38e5b20d640d8605caa244b4d825d124a77d8554970ee68f496
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:1021a721f397656867e92cfc404d896e1cacf2e05f2d129f448348fcf82e9dbe
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:2ff9049073b3c4481c6142b09c259a3117a965bae04da0937e61a8f18bed7cea
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:52dbe04b9c349592102be4be8cd8d9dbb13731f3a6421fa7d00b1518dd18545a
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:4e2f36c332fa219cc8a24f1078a9f0b95859caa288f94b5b4f0905d28d6ed72d
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
