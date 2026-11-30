@@ -1,15 +1,30 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.5+20261129183400.6c99542 (2026-11-29)
+## 1.1.6+20261130144005.02d5860 (2026-11-30)
+
+Connect an AI assistant to your PBX more reliably, with a simple one-time-code sign-in.
+
+### New
+
+- **Sign in to an AI assistant with a one-time code.** When an assistant connects to your PBX, the sign-in page offers "Sign in with a code". Enter your extension number, choose where the code goes (a message in the app, a push to your phone, or e-mail) and type the long code. The code works once, expires after 10 minutes and only approves that one connection.
+- **Extra protection stays.** Administrators, accounts with an authenticator app or a passkey, and single sign-on accounts keep signing in with their password. Administrators can turn the code sign-in off in Admin, Security.
+
+### Fixed
+
+- **AI assistants can connect.** Adding the PBX as a custom connector in an assistant no longer fails with an error while checking the server or signing in.
+
+## Earlier releases
+
+### 1.1.5+20261129183400.6c99542 (2026-11-29)
 
 Passkey improvements for the console, a switch for the TURN relay, and a more truthful Health page.
 
-### New
+#### New
 
 - **Omni integration for voice, numbers and SMS.** Connect your PBX to an Omni account with a short code from Integrations or the setup wizard: it sets up the trunk and your numbers for calls and SMS. The integration also offers an SMS (SMPP) account, number lookups (ENUM) and a Refresh button; these become available as Omni rolls them out. Administrators who do not want it can switch the integration off in the server configuration (`[features] vinoc_omni = false`).
 - **TURN relay switch in the console.** Admin, Restricted networks now has a TURN relay card. It turns the relay on or off and shows whether it is running, off, or on but not running, together with port 3478 and the UDP relay port range to open in your firewall. If the server refuses a change, the card says why, for example when port 3478 is already in use. Switching the relay restarts the PBX, so calls in progress lose audio for a moment. Installs without the update agent show the command to run on the server.
 
-### Improved
+#### Improved
 
 - **Passkey sign-in is always visible.** "Sign in with a passkey" is now shown on the console login page, so people with a passkey no longer have to look for it.
 - **Add-a-passkey prompt.** People who have no passkey yet are offered to add one after signing in.
@@ -17,11 +32,9 @@ Passkey improvements for the console, a switch for the TURN relay, and a more tr
 - **Device-bound passkeys only.** Administrators can require that passkeys are bound to the device they were created on (Admin, Security, Two-factor policy).
 - **Passkeys survive an address change.** An optional setting lets passkeys keep working when the console moves to another sub-domain of the same base domain.
 
-### Fixed
+#### Fixed
 
 - **Health page no longer reports checks that cannot run.** On installs where the console and the SIP and media services run in separate containers, the network checks used to show "Skipped" with messages such as "the SIP stack is off", "no rtpengine node is configured" and "no DNS name is configured" even though calls were working. The SIP ALG, media server, DNS and TLS checks now run against the real setup, and a check is skipped only when it truly does not apply. Existing installs pick this up on the next update with `mpbx-ctl upgrade`.
-
-## Earlier releases
 
 ### 1.0.0+20261129051218.6c42525 (2026-11-29)
 
@@ -873,14 +886,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.1.5+20261129183400.6c99542` (commit `6c99542`), published 2026-11-29T22:49:23Z.
+Latest build: `1.1.6+20261130144005.02d5860` (commit `02d5860`), published 2026-11-30T15:30:31Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:e68c7cd1e0a02446148978d62ffd42b7d917396de7efa14ea3a781be4fdb9304
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:636d9baf290bc3069d7fa6002f4301b4228fe0e08bf57c76d08f74820919fa7e
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:d76b48e70886a3ce5ed40013513cbfe7de82d2f13b6736f2ff0676e1373f6c56
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:0595061a43cc8c6d676c8b689099cdf84a5007c8d1c7d6b9bf4201d779822710
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:a85164e88c280963e316317595efc20a2bcf2ac0573b9438188e9ef4093f5d58
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:48ff2086fc32ca427031f8e0f2719f4769df86cfd925589945f59ceab2aa2943
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:80ea54280bb992346b9732fb3d22cfd3dc733de155b6a3dc338365dbeeacc697
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:4e07f92bacde26e6ec7da4641b22aa30acf384d525d4edf6cf06a89c74bdd52a
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:40f29c81bfb5aebc73d87518fdb77d870716422b6646143c3407f529c10a6f13
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:39abefbe0400b087a2390c9837ea0eede999547c9fa6fe590e061a5149affce7
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).

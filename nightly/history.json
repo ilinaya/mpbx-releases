@@ -4,6 +4,31 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "02d5860",
+      "date": "2026-11-30",
+      "locales": {},
+      "release": "2026-11-30",
+      "sections": [
+        {
+          "items": [
+            "**Sign in to an AI assistant with a one-time code.** When an assistant connects to your PBX, the sign-in page offers \"Sign in with a code\". Enter your extension number, choose where the code goes (a message in the app, a push to your phone, or e-mail) and type the long code. The code works once, expires after 10 minutes and only approves that one connection.",
+            "**Extra protection stays.** Administrators, accounts with an authenticator app or a passkey, and single sign-on accounts keep signing in with their password. Administrators can turn the code sign-in off in Admin, Security."
+          ],
+          "kind": "new"
+        },
+        {
+          "items": [
+            "**AI assistants can connect.** Adding the PBX as a custom connector in an assistant no longer fails with an error while checking the server or signing in."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "Connect an AI assistant to your PBX more reliably, with a simple one-time-code sign-in.",
+      "version": "1.1.6+20261130144005.02d5860"
+    },
+    {
+      "channel": "nightly",
       "commit": "6c99542",
       "date": "2026-11-29",
       "locales": {},
