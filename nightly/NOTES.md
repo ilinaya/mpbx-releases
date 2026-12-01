@@ -1,19 +1,37 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.6+20261130144005.02d5860 (2026-11-30)
+## 1.1.7+20261201052612.917e866 (2026-12-01)
+
+A simpler Omni connection, team chat for your AI assistant, and a fix for new chat groups.
+
+### New
+
+- **Connect to Omni in one step.** The Omni page is now a clear flow: one Connect button, then a status header with cards for the voice trunk, your numbers, SMS and number lookups. Connecting sets up everything for you, with no boxes to tick: the trunk, routing of your numbers to this PBX, SMS and number lookups. Each step shows its own result and has a Retry button, and the page works on a phone.
+- **Your AI assistant can use team chat.** A connected assistant can list your conversations, read and search them, open files and images, and send a message, only in chats you are a member of. Administrators control it with the new chat permissions. Message text is never written to the audit log.
+- **More read tools for assistants.** Assistants can also read a supervisor summary of the team.
+
+### Improved
+
+- **Omni shows as installed.** After you connect, Omni now appears as installed in Integrations, the setup guide and the admin overview, and a broken connection is flagged there so you can reconnect.
+
+### Fixed
+
+- **New chat groups appear at once.** After you create a group or a new chat in the console, it shows in the list straight away and opens, even if the list was refreshing at that moment.
+
+## Earlier releases
+
+### 1.1.6+20261130144005.02d5860 (2026-11-30)
 
 Connect an AI assistant to your PBX more reliably, with a simple one-time-code sign-in.
 
-### New
+#### New
 
 - **Sign in to an AI assistant with a one-time code.** When an assistant connects to your PBX, the sign-in page offers "Sign in with a code". Enter your extension number, choose where the code goes (a message in the app, a push to your phone, or e-mail) and type the long code. The code works once, expires after 10 minutes and only approves that one connection.
 - **Extra protection stays.** Administrators, accounts with an authenticator app or a passkey, and single sign-on accounts keep signing in with their password. Administrators can turn the code sign-in off in Admin, Security.
 
-### Fixed
+#### Fixed
 
 - **AI assistants can connect.** Adding the PBX as a custom connector in an assistant no longer fails with an error while checking the server or signing in.
-
-## Earlier releases
 
 ### 1.1.5+20261129183400.6c99542 (2026-11-29)
 
@@ -886,14 +904,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.1.6+20261130144005.02d5860` (commit `02d5860`), published 2026-11-30T15:30:31Z.
+Latest build: `1.1.7+20261201052612.917e866` (commit `917e866`), published 2026-12-01T06:00:50Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:48ff2086fc32ca427031f8e0f2719f4769df86cfd925589945f59ceab2aa2943
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:80ea54280bb992346b9732fb3d22cfd3dc733de155b6a3dc338365dbeeacc697
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:4e07f92bacde26e6ec7da4641b22aa30acf384d525d4edf6cf06a89c74bdd52a
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:40f29c81bfb5aebc73d87518fdb77d870716422b6646143c3407f529c10a6f13
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:39abefbe0400b087a2390c9837ea0eede999547c9fa6fe590e061a5149affce7
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:5e12869a80e2be3ecd2e6a27811ad016d4232899a367830ddd3ec011539625c7
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:5843aa5df5e28627862b2e2d1a733152222ba578cb434d300192b76fc00159dd
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:ffdccef4b260d21f26a9a3bd91c8c093c6a21504b2251dcbe9a5cd9641e435e9
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:f405f68da5ba2552eecb376182fbdbd10fdd23d3b5a74d3831a5d441d61124a5
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:d1421a023e0a8b1f47d26d00cfc09560142bb4dc7e114d1a3c0c33b225449acd
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).

@@ -4,6 +4,38 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "917e866",
+      "date": "2026-12-01",
+      "locales": {},
+      "release": "2026-12-01",
+      "sections": [
+        {
+          "items": [
+            "**Connect to Omni in one step.** The Omni page is now a clear flow: one Connect button, then a status header with cards for the voice trunk, your numbers, SMS and number lookups. Connecting sets up everything for you, with no boxes to tick: the trunk, routing of your numbers to this PBX, SMS and number lookups. Each step shows its own result and has a Retry button, and the page works on a phone.",
+            "**Your AI assistant can use team chat.** A connected assistant can list your conversations, read and search them, open files and images, and send a message, only in chats you are a member of. Administrators control it with the new chat permissions. Message text is never written to the audit log.",
+            "**More read tools for assistants.** Assistants can also read a supervisor summary of the team."
+          ],
+          "kind": "new"
+        },
+        {
+          "items": [
+            "**Omni shows as installed.** After you connect, Omni now appears as installed in Integrations, the setup guide and the admin overview, and a broken connection is flagged there so you can reconnect."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**New chat groups appear at once.** After you create a group or a new chat in the console, it shows in the list straight away and opens, even if the list was refreshing at that moment."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "A simpler Omni connection, team chat for your AI assistant, and a fix for new chat groups.",
+      "version": "1.1.7+20261201052612.917e866"
+    },
+    {
+      "channel": "nightly",
       "commit": "02d5860",
       "date": "2026-11-30",
       "locales": {},
