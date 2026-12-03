@@ -1,24 +1,77 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.7+20261201052612.917e866 (2026-12-01)
+## 1.1.8+20261203194233.fab08d6 (2026-12-04)
+
+A much larger set of tools for your AI assistant, new call flow components and templates, groundwork for call-center pauses, holds and transfers, an option to hide agent names in reports, and a new SMS channels page.
+
+### New
+
+- **Your AI assistant can work with your own account.** A connected assistant can read and, when you allow it, change your own status, do-not-disturb, call forwarding and status schedule, your queue agent login and wrap-up codes, your call assistant, executive and profile settings, your language and your admin alerts.
+- **More of your own things for your assistant.** It can also work with your voicemail (move, delete, claim and release messages, mail options, greetings), contacts, blocked and VIP callers, favourites, BLF keys, shortcuts and intercom, meetings, video rooms and video links, follow-ups, automation notifications and approvals, search and caller context, and the metadata, transcripts and AI summaries of your own recordings.
+- **Your own account stays yours.** Changes need the optional `self:write` permission, which every built-in role holds and which the assistant must ask for by name. These tools work only for an assistant you connected yourself, never with an API key, and only on your own account. Tools that delete or overwrite ask you first.
+- **Your AI assistant can control calls within your permissions.** It can list live calls and their participants, hang up a call it placed itself, answer your own ringing phone, and transfer or park the other party. It asks for your yes before each of these, calls to safety-service numbers are never touched, and there are daily limits.
+- **Start a call between two parties from your AI assistant.** An assistant can ring one extension and connect it to another extension or an outside number. Calls from your own extension need only your own permission, other extensions need the call-control permission, and the usual outbound rules, barring and spending limits apply.
+- **Tools for supervisors and the front desk.** Assistants can log an agent in or out of queues, retry or cancel queue callbacks, write quality evaluations and read schedule adherence data. For the front desk they can check hotel guests in and out, set and delete wake-up calls, read fax status and mute or remove conference participants.
+- **Tools for campaigns and office hours.** Assistants can pause and resume dialer and message campaigns and read campaign statistics, audiences and recipients. They can read office-hours schedules, holidays and the current open or closed state, and, only with your yes, close or open the office for a limited time (at most 20 changes a day for the company).
+- **Read tools for administrators.** Assistants can read how calls are routed (inbound and outbound routes, caller rules, blocklist, dial plan, call menus, and test runs that show where a call would go), the telephone estate (devices, registrations, firmware, hot desks, DECT bases, provisioning) and diagnostics (SIP events and traces, the audit log, activity, configuration history, live triggers, toll-fraud alerts).
+- **SMS and SMPP administration for assistants.** An administrator's assistant can manage and troubleshoot providers, numbers and routing, the message log, stuck and failed messages and retries, see the health of SMPP connections and use Retry now. It needs the optional `sms_admin:read` and `sms_admin:write` permissions, and credentials and webhook addresses never pass through the assistant.
+- **More read and chat tools.** Assistants can work with the company inbox (WhatsApp, Messenger, Telegram, SMS and web chat; replying needs your yes), team chat extras (reactions, editing and deleting your own messages, groups, pins), call-flow runs, paths, templates and quotas, the partner portal, and security status (how people sign in, API key metadata, and the assistant connections you approved, which you can also end).
+- **Ready-made recipes for assistants.** Assistants get step-by-step recipes such as a morning brief, "why is my phone not ringing", vacation setup, missed calls of the team, closing the office, tracing a number, call my customer, and transferring a call. A recipe is offered only to a connection that can use its tools. The resource `mpbx://me` tells an assistant who you are and which permissions are missing for what you ask. The consent page now groups the permissions an assistant asks for by topic.
+- **Call-center reports for your AI assistant.** A connected assistant can read a scorecard of every queue and agent against targets with the previous period for comparison, analyse missed calls by reason, queue, agent, hour and repeat callers, and show call trends by day, hour or weekday. Supervisors see only their own queues and agents.
+- **New call flow components.** The call flow designer now has **Say** (speaks a text with text-to-speech, with readings for numbers, money, dates, times and digits, and a fallback when speech is unavailable), **Pause** (silence or music for 1 to 60 seconds), **Hold** (an announcement and music for up to 5 minutes), **Sub-flow** (runs another call flow and comes back), **Book a callback** (books a queue callback for the caller) and **Join a conference room**.
+- **Record call in a flow.** The **Record call** component starts, stops, pauses and resumes the recording and follows your company's recording consent rules: the announcement plays first, a caller who declines is not recorded, and a call to which no consent announcement applies is not recorded unless you tick **Record even without an announcement** in the component.
+- **Calculations, comparisons and patterns in automations.** Values in call flows and event automations can now be calculated (`{{vars.total * 1.16}}`), compared and matched against patterns. Conditions gain a **matches a pattern** test.
+- **More automation triggers.** Automations can start when a call's recording is ready or its transcript is ready, and a call flow that fails now starts the automations that listen for failures.
+- **More automation templates and a better template format.** There is a new **post-call SMS survey** template. The hotel front desk, clinic reception and real estate templates now ask for what they need with proper fields (your number, recordings, extensions, queues, ring groups, texts, data tables). Templates can offer optional parts, **Install** creates the automation as a draft, **Check** shows what would stop an install without creating anything, and an event automation is installed switched off until you turn it on.
+- **SMS channels page.** Admin, SMS, Channels lists every SMS channel in one place: your Omni SMS channel, SMPP connections, SMPP peering partners and API providers. Each shows whether it is on, its sender numbers, TLS and rate settings and whether it is connected right now, with a Retry now button. Searching for "SMPP" or "SMS channel" finds it.
+- **Pause reasons for queue agents (groundwork).** A queue can now pause an agent while keeping them logged in. Every company gets an editable list of pause reasons (Break, Lunch, Training, Meeting, Admin work) and built-in reasons (such as Missed calls, the status pauses and Paused by a supervisor); administrators with the queue permissions manage the list through the API. A pause is not offered calls. The automatic pause after missed calls is now a real pause with the reason Missed calls. Agent controls, screens and pause reports come in a later release.
+- **Hold, transfer and first-call-resolution data (groundwork).** Calls now record how long each party held, and every transfer with who made it and why (agent hand-off, park, queue overflow and so on). First-call resolution can be calculated over your call history. The call-center reports and screens that show these numbers come in a later release. If you want hold and transfer data for the last 90 days of calls, ask your administrator or support to run the history refold once after updating.
+- **Hide agent names in reports.** A new company option (call-center options, set through the API for now, off by default) makes every report show each agent as a stable pseudonym such as "Agent K7Q2MX" instead of the name, extension number and user id, for every reader including administrators, in the console, exports, scheduled report e-mails and assistants. The same agent keeps the same pseudonym across reports, and it differs between companies.
+- **What hiding agent names does not cover.** Call history, recordings, the live supervisor and wallboard views, an agent's own statistics, shift plans and free-text comments still show names, and in a queue or department with a single agent the report still identifies that person.
+
+### Improved
+
+- **After updating: custom roles.** A custom role that manages plain users now also needs `self:write` to reset or disable accounts that hold the User role: add it on the roles page. Built-in roles are updated for you.
+- **After updating: assistant permissions.** An assistant has to ask by name for customer messages (`messaging:read`), the audit log, recordings and the partner portal (`audit:read`, `recordings:read`, `partner:read`) and the new sign-in setup reads (`security:read`, held by the Owner role). Connections approved earlier keep what they were approved with; to give an assistant a permission it does not hold, connect it again and approve it on the consent page.
+- **Gentler SMPP reconnects.** A failing SMPP connection now waits 5 seconds, then 15 seconds, then 1 minute, then 5 minutes between tries, so a wrong credential can no longer get your address blocked by the provider. The Omni SMS card says why SMS is down and when the next try is, and a new alert reports a connection that is repeatedly refused.
+- **Omni SMS recovers by itself.** If Omni refuses the SMS credentials, MonoPbx asks Omni for them again and reconnects without a restart.
+- **You set how many calls assistants may place.** Admin, MCP access has a new card, **Calls placed by AI assistants**, for the hourly limits per user and per company and the limit of calls in progress at once. The defaults are unchanged and the limits now hold across all servers of a cluster.
+- **Confirmation level for your own AI tools.** In Admin, AI tools, each tool has a **Confirmation before the tool runs** level: none, confirm, or confirm and read back up to five key fields. The server enforces it before the tool's address is called. It shows the assistant a read-back first, which does not prove that a person saw it: keep the approval prompt of your assistant's app switched on.
+- **Assistants see less personal data.** The numbers and free-form data of dialer contacts are hidden from assistants, and every hidden value shows one clear note that it can be opened in the console.
+- **Configuration change permissions.** The roles page lists `changesets:write` and `copilot:review`, which prepare approving configuration changes proposed through an assistant. No assistant tool uses them yet.
+- **Schedule adherence and auto-pause.** An agent paused automatically after missed calls counts as out of that queue in schedule adherence and queue login time until they log in again or resume.
+- **Call path analyzer** also counts calls that ended in a conference room.
+
+### Fixed
+
+- **Login time and occupancy after an automatic pause.** Company-wide login time and occupancy no longer count the pause twice when a queue pauses an agent after missed calls, so occupancy is no longer overstated and login time no longer drops.
+- **Reports no longer lead back to a hidden agent.** With hidden agent names on, the quality score and disposition of a call, quality evaluations and flagged calls show the same pseudonym as the reports instead of the agent.
+
+### Security
+
+- Security fixes (high): AI copilot change sets are now visible and usable only by the person who asked for them. Other people's change sets, an Owner's included, no longer appear in the list and answer as not found.
+- Security fixes (medium): assistants with team chat access can no longer read automated system conversations.
+- Security fixes (low): dialer contact numbers and data are no longer passed to assistants (see Improved).
+
+## Earlier releases
+
+### 1.1.7+20261201052612.917e866 (2026-12-01)
 
 A simpler Omni connection, team chat for your AI assistant, and a fix for new chat groups.
 
-### New
+#### New
 
 - **Connect to Omni in one step.** The Omni page is now a clear flow: one Connect button, then a status header with cards for the voice trunk, your numbers, SMS and number lookups. Connecting sets up everything for you, with no boxes to tick: the trunk, routing of your numbers to this PBX, SMS and number lookups. Each step shows its own result and has a Retry button, and the page works on a phone.
 - **Your AI assistant can use team chat.** A connected assistant can list your conversations, read and search them, open files and images, and send a message, only in chats you are a member of. Administrators control it with the new chat permissions. Message text is never written to the audit log.
 - **More read tools for assistants.** Assistants can also read a supervisor summary of the team.
 
-### Improved
+#### Improved
 
 - **Omni shows as installed.** After you connect, Omni now appears as installed in Integrations, the setup guide and the admin overview, and a broken connection is flagged there so you can reconnect.
 
-### Fixed
+#### Fixed
 
 - **New chat groups appear at once.** After you create a group or a new chat in the console, it shows in the list straight away and opens, even if the list was refreshing at that moment.
-
-## Earlier releases
 
 ### 1.1.6+20261130144005.02d5860 (2026-11-30)
 
@@ -904,14 +957,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.1.7+20261201052612.917e866` (commit `917e866`), published 2026-12-01T06:00:50Z.
+Latest build: `1.1.8+20261203194233.fab08d6` (commit `fab08d6`), published 2026-12-03T20:35:23Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:5e12869a80e2be3ecd2e6a27811ad016d4232899a367830ddd3ec011539625c7
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:5843aa5df5e28627862b2e2d1a733152222ba578cb434d300192b76fc00159dd
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:ffdccef4b260d21f26a9a3bd91c8c093c6a21504b2251dcbe9a5cd9641e435e9
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:f405f68da5ba2552eecb376182fbdbd10fdd23d3b5a74d3831a5d441d61124a5
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:d1421a023e0a8b1f47d26d00cfc09560142bb4dc7e114d1a3c0c33b225449acd
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:f35a8e8dd62631b9a3c8f9ff99bcda1a48c1b33704058b1087fc29c951f164aa
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:714d53121fe27b4b29323507f1de44892c95104470c373b07019dac2c4e24927
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:75302bb8a8594a7e663caee642fb9e2def87d89ca09d10c7f02739374be1d3c5
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:e84bb58d0496e4b6101ffb421436653124644e3756ac802510b9add64f3bff64
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:7f2111deabe8f3e0d771617c9d4c032d85eda37ce0a8cf4afab590d1c481ab28
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
