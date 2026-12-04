@@ -4,6 +4,55 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "dfd0bd6",
+      "date": "2026-12-04",
+      "locales": {},
+      "release": "2026-12-04-2",
+      "sections": [
+        {
+          "items": [
+            "**Pause and resume in the MonoPhone app.** An agent taps **Pause** on the contact-centre page, picks one of the company's reasons and chooses all queues or one queue. An amber banner such as \"Paused: Lunch since 10:32\" with **Resume** stays on the page, and a pause after missed calls shows as a pause with the reason Missed calls and a **Resume** button. This needs the new MonoPhone version; with a server older than the app the earlier behaviour stays.",
+            "**Supervisors can pause agents in the app.** The Queues screen shows each agent's pause reason and how long it has lasted, with **Pause** and **Resume** buttons. A supervisor's pause does not hold: the agent can resume at any time.",
+            "**Pause and resume in the console.** The agent page has a **Pause** menu (all queues or one queue) with the reason, the time and **Resume**, and the supervisor page shows each agent's pause with **Pause** and **Resume** buttons. A paused agent stays logged in and is not offered queue calls. The same actions are available through the API: agents for their own account only (never with an API key) and supervisors for the agents in their reach.",
+            "**Pause reasons page.** Admin, Contact center, Queues, **Pause reasons** lists the company's reasons and the built-in ones. You can add, edit, archive and restore reasons and set whether a reason counts as paused or productive time. Built-in reasons are read-only, and a reason cannot be archived while an agent is paused with it.",
+            "**Call-center options page.** Admin, Contact center, Queues, **Call-center options** holds the **Hide agent names in reports** switch (until now only available through the API) and the first-call-resolution window of 1 to 30 days. It asks you to confirm before names are shown again.",
+            "**Hold time, transfers and first-call resolution in the reports.** The agent, extension, queue and scorecard reports and their CSV, spreadsheet and PDF exports now show hold time, transfers (completed, failed, unanswered) and the share of callers who did not call again within the window. A new transfers report, available through the API, shows who transferred calls, from which queue and to whom; external numbers are shown in full only to users who may read the whole company's call history.",
+            "**Where this data was not recorded.** The cell is empty in exports and reads **Not recorded**, never 0, and each report says since which date the figures are recorded. A period that starts before that date counts only what was recorded. For earlier calls, ask your administrator or support to run the call-history refold once, which rebuilds the last 90 days.",
+            "**Configuration changes proposed by an AI assistant, approved by you.** A connected assistant can propose changes to users, departments, extensions, ring groups, queues, schedules and holidays, inbound routes, outbound rules and call-flow drafts, but it cannot make them. The server applies the steps one by one with your own permissions, only after you approve.",
+            "**How you approve a change set today.** For now, for plain changes, you approve by typing back the one-time code you receive in an app message. The approval screens in the console and the app, where you will see every change with its values, arrive in a later release.",
+            "**Limits of change sets.** A change set holds up to 25 steps and an approval is valid for 10 minutes. Nothing is deleted this way, and roles, API keys, sign-in, trunks, passwords, backups and security settings are out of reach. An applied change set can be undone through the assistant within 24 hours, with a new approval.",
+            "**Changes that need the approval screens.** Changes that could send calls outside your company, such as a forwarding destination or an outside number in a route, cannot be approved with a code, so they cannot be applied through an assistant until the approval screens arrive. Assistants only see change sets their own user proposed, and API keys cannot use these tools.",
+            "**Permission for change sets.** The tools need the AI copilot permission and the new opt-in permission `changesets:write`, which an assistant must ask for by name on the consent page. A connection made with a one-time sign-in code cannot be given it. The built-in Owner, Manager and Department Admin roles hold it; custom roles need it added on the roles page.",
+            "**Read call transcript in automations.** The new step brings the stored transcript and summary of a call recording into an automation, for example after the **Recording ready** or **Transcript ready** triggers, so later steps can summarise it, e-mail it or write a CRM note. It never starts speech recognition: when the words are not stored yet the step can retry or carry on without them.",
+            "**Rules for the transcript step.** Saving or running such an automation needs the permission to read all recordings of the company, and personal flows cannot use the step. The words are not kept after the run ends, so a **Wait**, **Wait for an event**, approval or waiting sub-automation step cannot follow it."
+          ],
+          "kind": "new"
+        },
+        {
+          "items": [
+            "**Hidden agent names now cover the live views.** With **Hide agent names in reports** on, the live supervisor panel and wallboard feed, the live queue view, queue callbacks, the live queue tool for assistants and the agent events sent to connected apps show the same pseudonyms as the reports. Supervisors then log an agent in or out, pause, resume or set the status by the pseudonym key.",
+            "**What hidden names still do not cover.** Call history, recordings, the live calls and call-control tools, people's presence and status, the agents listed in a queue's configuration and webhooks (sent as published) still show real names, and in a queue or department with one agent the pseudonym still points to that person. The setting is a privacy aid for widely shared screens and reports, not anonymity towards someone with wider access.",
+            "**Confirmed changes from AI assistants are read back first.** A tool that deletes something, switches protection off, reaches outside the company or changes live behaviour (publishing, rolling back, importing or switching call flows on and off) now does nothing on its first call. It answers with a read-back of what the call would do and a one-time confirmation token valid for 5 minutes, and the change is made only when the assistant repeats the same call with it. A connection can ask for 20 read-backs in 5 minutes.",
+            "**What the confirmation token proves.** It shows that the call was read back and repeated unchanged, not that a person saw it. Keep the approval prompt of your assistant's app switched on and, for configuration changes, approve change sets yourself: those remain the real controls.",
+            "**Sign-in session details for troubleshooting.** Through the API, the sessions list of your own account now shows when and from which app and address a session last refreshed, and the administrators' list shows when and which app, never the address. When a replaced sign-in token is presented again, the audit record now says which of the session's tokens it was, how long ago it was replaced and which app presented it. A session whose old token is reused is still ended by the server: that safeguard is unchanged."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**MonoPhone signing people out with \"session expired\".** The app could lose the network answer to a sign-in refresh, send the old sign-in again much later and be signed out. It now retries the same request within the server's short overlap, saves the new sign-in before using it, and no longer treats a busy or briefly unavailable server as the end of the session.",
+            "**iPhone and Apple Watch refresh.** On iPhone the refresh is finished even if the app moves to the background, and on Apple Watch only one refresh runs at a time. Update MonoPhone on iPhone, Apple Watch and Android to get these fixes; no server change is needed for them.",
+            "**False \"SMS channel not bound\" alert.** On installs that run two server processes, the alert for an SMPP connection is now judged once per provider instead of once per process, so the process on standby no longer raises a critical alert while SMS is working."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "Pause screens for call-center agents and supervisors in the MonoPhone app and the console, hold, transfer and first-call-resolution figures in the reports, hidden agent names on the live views, safer configuration changes from AI assistants, a transcript step for automations, and fixes that stop MonoPhone from signing people out after a lost network answer.",
+      "version": "1.1.9+20261204084728.dfd0bd6"
+    },
+    {
+      "channel": "nightly",
       "commit": "fab08d6",
       "date": "2026-12-04",
       "locales": {},
