@@ -1,10 +1,28 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.9+20261206133422.4ad6e4d (2026-12-06)
+## 1.1.9+20261206190149.9dabb1b (2026-12-06)
+
+One People page, a working built-in VPN for desk phones, and fixes to the bottom bar and extension links on phones.
+
+### Improved
+
+- **One People page.** People and Colleagues were two screens that looked alike. There is now one **People** page under **Directory**. Administrators manage people, lines and their phones and apps there. People who can only look colleagues up see the same page with live status and favourites. Contacts, Customers and the team board moved into Directory too, and every old address still opens the right page.
+- **A tidier People table.** The select column now lines up with the rest of the table, and the row dividers run the full width, in light and dark.
+- **A shorter Directory page on phones.** The Directory landing groups its pages so it fits on a phone screen.
+
+### Fixed
+
+- **The built-in VPN for desk phones kept restarting.** On some installs the VPN service started, then restarted every few seconds. The console showed it as not running, phones with a revoked certificate stayed connected, and new certificates did not take effect. The VPN service now starts once and stays up, and its status is shown correctly.
+- **The unread badge in the bottom bar on phones.** The badge on Inbox was cut off under the bar. It now sits on the icon's corner and is fully visible, including for large counts.
+- **The extension link on a person's page.** Tapping the extension number did nothing. It now opens the extension, and the short description under it reads clearly.
+
+## Earlier releases
+
+### 1.1.9+20261206133422.4ad6e4d (2026-12-06)
 
 A redesigned admin console that opens on Home and finds anything with one search, guided steps for the jobs you do most, approval screens for changes proposed by an AI assistant, pause reports for call centers, and fixes for desk-phone passwords and text messages from the MonoPhone app.
 
-### New
+#### New
 
 - **A new console.** After you sign in, the console opens on **Home**. A narrow navigation rail on the left holds Home, Inbox, Workspaces and your pinned pages, and the top bar has a search field and your account menu. Pages are grouped into workspaces (such as Directory, Devices, Routing, Telephony, Contact centre, Insights, Messaging, AI, Integrations, Mobile network, Platform and Settings) instead of one long menu.
 - **Nothing is lost in the move.** Every page and setting is still there, your permissions are unchanged, and old addresses and bookmarks open the right page in the new place with a short "moved here" note.
@@ -21,7 +39,7 @@ A redesigned admin console that opens on Home and finds anything with one search
 - **Pause reports for call centers.** A new report, available through the API, shows pauses by reason, queue and agent with the intervals of one agent. The scorecard shows the pause share, the average and the longest pause and the pause time by reason, schedule adherence now takes pauses into account, and an alert tells you when a pause lasts longer than the limit of its reason or the company limit (**Call-center options**).
 - **More tools for your AI assistant on call flows.** A connected assistant can install a template as a draft, duplicate a flow, change a draft, delete a flow, read its runs and manage data tables, with the same read-back and approval rules as other changes.
 
-### Improved
+#### Improved
 
 - **Lists look and behave the same.** Lists show a count, a search box and filter chips kept in the page address, sortable columns, a **...** menu on each row and **Show more**, with cards on a phone. Going back returns you to the row and scroll position you left.
 - **Easier to read and to use by keyboard.** The new console has a light and a dark look, status is shown in words and icons and never by colour alone, every control can be reached by keyboard with a visible focus, and the layout adapts from a phone to a wide screen.
@@ -30,13 +48,11 @@ A redesigned admin console that opens on Home and finds anything with one search
 - **Clearer text-message errors in MonoPhone.** When a message cannot be sent, the app now explains why (for example the recipient opted out, a daily limit was reached or the sign-in expired) and ends an unexplained failure with a short reference you can give to support.
 - **A map of the move.** The administrator guide has a new **What moved where** page that lists the old and the new address of every page, and an updated console map.
 
-### Fixed
+#### Fixed
 
 - **A desk phone kept an old SIP password.** After you issued a new password, moved an account to another SIP domain or used a device QR code on a desk phone, the phone could be given the previous password in its configuration file and fail to register. The new password is now stored with the device in the same step, and the confirmation text says what happens.
 - **Text messages from MonoPhone failed with a generic error.** Sending a plain text message from the app could be refused with a generic "Could not send the message". Plain text messages are now accepted.
 - **Pause fields and alerts for call centers.** Reports and alerts that read pauses now respect which queue a pause belongs to and which agents a supervisor may see.
-
-## Earlier releases
 
 ### 1.1.9+20261204084728.dfd0bd6 (2026-12-04)
 
@@ -1028,14 +1044,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.1.9+20261206133422.4ad6e4d` (commit `4ad6e4d`), published 2026-12-06T16:10:59Z.
+Latest build: `1.1.9+20261206190149.9dabb1b` (commit `9dabb1b`), published 2026-12-06T20:17:09Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:280a90b1f4bfde292e9e30eb6a7726a283d83ff6f788a6c8355c465535eca868
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:5dead8f2983687e542d4afa1d48547db1f0bfb4163dd7481a24cba6eb49f571d
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:ea2a3b71b705b8bfdb57508590c4e0d38ea37d3d4965b66c5ff77b02e48312a1
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:66bcb97cc0cef27b426a686e43eab894f566fe08f461fb66658f884ffdd4be59
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:0101176eb23166a2732ff74b1acd6faadef05f50ecb83be0ed37948e88deb03b
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:b9c07d859ee924bef05425ced5792a46a622b2b42305950c573b27b19f2151ca
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:a563268efdea5f99725f82ff379ab546f8b355ffb8d05eef7ea1c60ce550bb6b
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:38fa4755ea4b722a79a5abe0d6ecb915dda6b063df5323e19ce9dcc0215dfd12
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:531335805a6fd6f71ad63d0f8dc6ac2357d4b0bbeee7dd888ef70536c1664dda
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:3dfe6e34e2a589e85ef40c2fe35354c3529a8ea78196ff60e4e384148599a62b
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).

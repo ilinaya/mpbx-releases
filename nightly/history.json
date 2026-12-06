@@ -4,6 +4,34 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "9dabb1b",
+      "date": "2026-12-06",
+      "locales": {},
+      "release": "2026-12-06-2",
+      "sections": [
+        {
+          "items": [
+            "**One People page.** People and Colleagues were two screens that looked alike. There is now one **People** page under **Directory**. Administrators manage people, lines and their phones and apps there. People who can only look colleagues up see the same page with live status and favourites. Contacts, Customers and the team board moved into Directory too, and every old address still opens the right page.",
+            "**A tidier People table.** The select column now lines up with the rest of the table, and the row dividers run the full width, in light and dark.",
+            "**A shorter Directory page on phones.** The Directory landing groups its pages so it fits on a phone screen."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**The built-in VPN for desk phones kept restarting.** On some installs the VPN service started, then restarted every few seconds. The console showed it as not running, phones with a revoked certificate stayed connected, and new certificates did not take effect. The VPN service now starts once and stays up, and its status is shown correctly.",
+            "**The unread badge in the bottom bar on phones.** The badge on Inbox was cut off under the bar. It now sits on the icon's corner and is fully visible, including for large counts.",
+            "**The extension link on a person's page.** Tapping the extension number did nothing. It now opens the extension, and the short description under it reads clearly."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "One People page, a working built-in VPN for desk phones, and fixes to the bottom bar and extension links on phones.",
+      "version": "1.1.9+20261206190149.9dabb1b"
+    },
+    {
+      "channel": "nightly",
       "commit": "4ad6e4d",
       "date": "2026-12-06",
       "locales": {},
