@@ -4,6 +4,56 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "4ad6e4d",
+      "date": "2026-12-06",
+      "locales": {},
+      "release": "2026-12-06",
+      "sections": [
+        {
+          "items": [
+            "**A new console.** After you sign in, the console opens on **Home**. A narrow navigation rail on the left holds Home, Inbox, Workspaces and your pinned pages, and the top bar has a search field and your account menu. Pages are grouped into workspaces (such as Directory, Devices, Routing, Telephony, Contact centre, Insights, Messaging, AI, Integrations, Mobile network, Platform and Settings) instead of one long menu.",
+            "**Nothing is lost in the move.** Every page and setting is still there, your permissions are unchanged, and old addresses and bookmarks open the right page in the new place with a short \"moved here\" note.",
+            "**Home shows what needs you.** Home lists the things that need attention (for example a phone that cannot register or a number without a route), the jobs you do most as tiles, your recent and pinned pages, and **Your calls** with forwarding, voicemail and your status.",
+            "**Search and the command palette.** Press **Ctrl K** (**Cmd K** on a Mac) or use the search field in the top bar to find a page, a setting, a person, a number, a queue, a ring group or a device by name. Results can carry actions, so you can open a person's page, reset a password or give calling permissions without leaving the search. Chords such as **g** then **i** (Inbox), **w** (Workspaces) or **s** (Settings) jump to the main places, and **Everything, A to Z** lists every page, setting and task with what it is for and who may open it.",
+            "**Guided steps for common jobs.** **Add a person**, **Add a desk phone**, **Replace a phone**, **Route a number**, **Add a trunk**, **Port a number** and **Import a call flow** are short guided steps that start from Home or from the search. A step shows what it will change before you confirm it, and it can take you straight on to the next one, for example from adding a person to routing a number to their extension.",
+            "**Route a number with office hours in one step.** The route-a-number step can create the office hours (name, when open, when closed) in the same place and set a fallback extension for the times the office is closed.",
+            "**People, Devices and Numbers pages.** Each person has one page with their extension, devices, number, voicemail and calling permissions as sections, and quick actions such as **Reset password**, **Calling permissions** and **Invite to the app**. Devices list desk phones and MonoPhone apps together with their state in words and a suggested next action. Numbers shows each number with where it rings.",
+            "**Fewer lost edits and shorter pages.** Forms warn you before you leave with unsaved changes, and long pages are split into sections so a page rarely needs more than about one and a half screens of scrolling.",
+            "**The classic console is gone.** There is no switch back to the previous menu any more. Old addresses, bookmarks and links in e-mails keep working: they open the right page in the new place with a short \"moved here\" note.",
+            "**People and the company phonebook.** The list of people is called **People**, and each person has one page. The company phonebook by department is a view of People (the department view), so it is no longer a separate page.",
+            "**One security reminder instead of two.** A single quiet notice asks you to add a second sign-in step or a passkey, and replaces the red bar and the separate passkey prompt. The warning about a missing second sign-in step comes back at each sign-in; the passkey reminder stays closed for a week once you close it, separately for each person using the browser.",
+            "**Approve an AI assistant's change set in the console and the app.** When an assistant proposes configuration changes, you open an approval page in the console or in MonoPhone that shows who proposed it, when it expires and every step with its values before and after, and you approve or deny it with your own permissions. Changes that could send calls outside your company or spend money are always flagged and need this page.",
+            "**Pause reports for call centers.** A new report, available through the API, shows pauses by reason, queue and agent with the intervals of one agent. The scorecard shows the pause share, the average and the longest pause and the pause time by reason, schedule adherence now takes pauses into account, and an alert tells you when a pause lasts longer than the limit of its reason or the company limit (**Call-center options**).",
+            "**More tools for your AI assistant on call flows.** A connected assistant can install a template as a draft, duplicate a flow, change a draft, delete a flow, read its runs and manage data tables, with the same read-back and approval rules as other changes."
+          ],
+          "kind": "new"
+        },
+        {
+          "items": [
+            "**Lists look and behave the same.** Lists show a count, a search box and filter chips kept in the page address, sortable columns, a **...** menu on each row and **Show more**, with cards on a phone. Going back returns you to the row and scroll position you left.",
+            "**Easier to read and to use by keyboard.** The new console has a light and a dark look, status is shown in words and icons and never by colour alone, every control can be reached by keyboard with a visible focus, and the layout adapts from a phone to a wide screen.",
+            "**Approvals from assistants are off until you turn them on.** The company setting that lets assistants apply ordinary changes without an approval is off by default. Switching it on still asks for approval on flagged steps.",
+            "**The approval link and code message.** The link to approve a change set uses your company's own console address, and the approval code message shows the values that will change.",
+            "**Clearer text-message errors in MonoPhone.** When a message cannot be sent, the app now explains why (for example the recipient opted out, a daily limit was reached or the sign-in expired) and ends an unexplained failure with a short reference you can give to support.",
+            "**A map of the move.** The administrator guide has a new **What moved where** page that lists the old and the new address of every page, and an updated console map."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**A desk phone kept an old SIP password.** After you issued a new password, moved an account to another SIP domain or used a device QR code on a desk phone, the phone could be given the previous password in its configuration file and fail to register. The new password is now stored with the device in the same step, and the confirmation text says what happens.",
+            "**Text messages from MonoPhone failed with a generic error.** Sending a plain text message from the app could be refused with a generic \"Could not send the message\". Plain text messages are now accepted.",
+            "**Pause fields and alerts for call centers.** Reports and alerts that read pauses now respect which queue a pause belongs to and which agents a supervisor may see."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "A redesigned admin console that opens on Home and finds anything with one search, guided steps for the jobs you do most, approval screens for changes proposed by an AI assistant, pause reports for call centers, and fixes for desk-phone passwords and text messages from the MonoPhone app.",
+      "version": "1.1.9+20261206133422.4ad6e4d"
+    },
+    {
+      "channel": "nightly",
       "commit": "dfd0bd6",
       "date": "2026-12-04",
       "locales": {},

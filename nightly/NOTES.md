@@ -1,10 +1,48 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.9+20261204084728.dfd0bd6 (2026-12-04)
+## 1.1.9+20261206133422.4ad6e4d (2026-12-06)
+
+A redesigned admin console that opens on Home and finds anything with one search, guided steps for the jobs you do most, approval screens for changes proposed by an AI assistant, pause reports for call centers, and fixes for desk-phone passwords and text messages from the MonoPhone app.
+
+### New
+
+- **A new console.** After you sign in, the console opens on **Home**. A narrow navigation rail on the left holds Home, Inbox, Workspaces and your pinned pages, and the top bar has a search field and your account menu. Pages are grouped into workspaces (such as Directory, Devices, Routing, Telephony, Contact centre, Insights, Messaging, AI, Integrations, Mobile network, Platform and Settings) instead of one long menu.
+- **Nothing is lost in the move.** Every page and setting is still there, your permissions are unchanged, and old addresses and bookmarks open the right page in the new place with a short "moved here" note.
+- **Home shows what needs you.** Home lists the things that need attention (for example a phone that cannot register or a number without a route), the jobs you do most as tiles, your recent and pinned pages, and **Your calls** with forwarding, voicemail and your status.
+- **Search and the command palette.** Press **Ctrl K** (**Cmd K** on a Mac) or use the search field in the top bar to find a page, a setting, a person, a number, a queue, a ring group or a device by name. Results can carry actions, so you can open a person's page, reset a password or give calling permissions without leaving the search. Chords such as **g** then **i** (Inbox), **w** (Workspaces) or **s** (Settings) jump to the main places, and **Everything, A to Z** lists every page, setting and task with what it is for and who may open it.
+- **Guided steps for common jobs.** **Add a person**, **Add a desk phone**, **Replace a phone**, **Route a number**, **Add a trunk**, **Port a number** and **Import a call flow** are short guided steps that start from Home or from the search. A step shows what it will change before you confirm it, and it can take you straight on to the next one, for example from adding a person to routing a number to their extension.
+- **Route a number with office hours in one step.** The route-a-number step can create the office hours (name, when open, when closed) in the same place and set a fallback extension for the times the office is closed.
+- **People, Devices and Numbers pages.** Each person has one page with their extension, devices, number, voicemail and calling permissions as sections, and quick actions such as **Reset password**, **Calling permissions** and **Invite to the app**. Devices list desk phones and MonoPhone apps together with their state in words and a suggested next action. Numbers shows each number with where it rings.
+- **Fewer lost edits and shorter pages.** Forms warn you before you leave with unsaved changes, and long pages are split into sections so a page rarely needs more than about one and a half screens of scrolling.
+- **The classic console is gone.** There is no switch back to the previous menu any more. Old addresses, bookmarks and links in e-mails keep working: they open the right page in the new place with a short "moved here" note.
+- **People and the company phonebook.** The list of people is called **People**, and each person has one page. The company phonebook by department is a view of People (the department view), so it is no longer a separate page.
+- **One security reminder instead of two.** A single quiet notice asks you to add a second sign-in step or a passkey, and replaces the red bar and the separate passkey prompt. The warning about a missing second sign-in step comes back at each sign-in; the passkey reminder stays closed for a week once you close it, separately for each person using the browser.
+- **Approve an AI assistant's change set in the console and the app.** When an assistant proposes configuration changes, you open an approval page in the console or in MonoPhone that shows who proposed it, when it expires and every step with its values before and after, and you approve or deny it with your own permissions. Changes that could send calls outside your company or spend money are always flagged and need this page.
+- **Pause reports for call centers.** A new report, available through the API, shows pauses by reason, queue and agent with the intervals of one agent. The scorecard shows the pause share, the average and the longest pause and the pause time by reason, schedule adherence now takes pauses into account, and an alert tells you when a pause lasts longer than the limit of its reason or the company limit (**Call-center options**).
+- **More tools for your AI assistant on call flows.** A connected assistant can install a template as a draft, duplicate a flow, change a draft, delete a flow, read its runs and manage data tables, with the same read-back and approval rules as other changes.
+
+### Improved
+
+- **Lists look and behave the same.** Lists show a count, a search box and filter chips kept in the page address, sortable columns, a **...** menu on each row and **Show more**, with cards on a phone. Going back returns you to the row and scroll position you left.
+- **Easier to read and to use by keyboard.** The new console has a light and a dark look, status is shown in words and icons and never by colour alone, every control can be reached by keyboard with a visible focus, and the layout adapts from a phone to a wide screen.
+- **Approvals from assistants are off until you turn them on.** The company setting that lets assistants apply ordinary changes without an approval is off by default. Switching it on still asks for approval on flagged steps.
+- **The approval link and code message.** The link to approve a change set uses your company's own console address, and the approval code message shows the values that will change.
+- **Clearer text-message errors in MonoPhone.** When a message cannot be sent, the app now explains why (for example the recipient opted out, a daily limit was reached or the sign-in expired) and ends an unexplained failure with a short reference you can give to support.
+- **A map of the move.** The administrator guide has a new **What moved where** page that lists the old and the new address of every page, and an updated console map.
+
+### Fixed
+
+- **A desk phone kept an old SIP password.** After you issued a new password, moved an account to another SIP domain or used a device QR code on a desk phone, the phone could be given the previous password in its configuration file and fail to register. The new password is now stored with the device in the same step, and the confirmation text says what happens.
+- **Text messages from MonoPhone failed with a generic error.** Sending a plain text message from the app could be refused with a generic "Could not send the message". Plain text messages are now accepted.
+- **Pause fields and alerts for call centers.** Reports and alerts that read pauses now respect which queue a pause belongs to and which agents a supervisor may see.
+
+## Earlier releases
+
+### 1.1.9+20261204084728.dfd0bd6 (2026-12-04)
 
 Pause screens for call-center agents and supervisors in the MonoPhone app and the console, hold, transfer and first-call-resolution figures in the reports, hidden agent names on the live views, safer configuration changes from AI assistants, a transcript step for automations, and fixes that stop MonoPhone from signing people out after a lost network answer.
 
-### New
+#### New
 
 - **Pause and resume in the MonoPhone app.** An agent taps **Pause** on the contact-centre page, picks one of the company's reasons and chooses all queues or one queue. An amber banner such as "Paused: Lunch since 10:32" with **Resume** stays on the page, and a pause after missed calls shows as a pause with the reason Missed calls and a **Resume** button. This needs the new MonoPhone version; with a server older than the app the earlier behaviour stays.
 - **Supervisors can pause agents in the app.** The Queues screen shows each agent's pause reason and how long it has lasted, with **Pause** and **Resume** buttons. A supervisor's pause does not hold: the agent can resume at any time.
@@ -21,7 +59,7 @@ Pause screens for call-center agents and supervisors in the MonoPhone app and th
 - **Read call transcript in automations.** The new step brings the stored transcript and summary of a call recording into an automation, for example after the **Recording ready** or **Transcript ready** triggers, so later steps can summarise it, e-mail it or write a CRM note. It never starts speech recognition: when the words are not stored yet the step can retry or carry on without them.
 - **Rules for the transcript step.** Saving or running such an automation needs the permission to read all recordings of the company, and personal flows cannot use the step. The words are not kept after the run ends, so a **Wait**, **Wait for an event**, approval or waiting sub-automation step cannot follow it.
 
-### Improved
+#### Improved
 
 - **Hidden agent names now cover the live views.** With **Hide agent names in reports** on, the live supervisor panel and wallboard feed, the live queue view, queue callbacks, the live queue tool for assistants and the agent events sent to connected apps show the same pseudonyms as the reports. Supervisors then log an agent in or out, pause, resume or set the status by the pseudonym key.
 - **What hidden names still do not cover.** Call history, recordings, the live calls and call-control tools, people's presence and status, the agents listed in a queue's configuration and webhooks (sent as published) still show real names, and in a queue or department with one agent the pseudonym still points to that person. The setting is a privacy aid for widely shared screens and reports, not anonymity towards someone with wider access.
@@ -29,13 +67,11 @@ Pause screens for call-center agents and supervisors in the MonoPhone app and th
 - **What the confirmation token proves.** It shows that the call was read back and repeated unchanged, not that a person saw it. Keep the approval prompt of your assistant's app switched on and, for configuration changes, approve change sets yourself: those remain the real controls.
 - **Sign-in session details for troubleshooting.** Through the API, the sessions list of your own account now shows when and from which app and address a session last refreshed, and the administrators' list shows when and which app, never the address. When a replaced sign-in token is presented again, the audit record now says which of the session's tokens it was, how long ago it was replaced and which app presented it. A session whose old token is reused is still ended by the server: that safeguard is unchanged.
 
-### Fixed
+#### Fixed
 
 - **MonoPhone signing people out with "session expired".** The app could lose the network answer to a sign-in refresh, send the old sign-in again much later and be signed out. It now retries the same request within the server's short overlap, saves the new sign-in before using it, and no longer treats a busy or briefly unavailable server as the end of the session.
 - **iPhone and Apple Watch refresh.** On iPhone the refresh is finished even if the app moves to the background, and on Apple Watch only one refresh runs at a time. Update MonoPhone on iPhone, Apple Watch and Android to get these fixes; no server change is needed for them.
 - **False "SMS channel not bound" alert.** On installs that run two server processes, the alert for an SMPP connection is now judged once per provider instead of once per process, so the process on standby no longer raises a critical alert while SMS is working.
-
-## Earlier releases
 
 ### 1.1.8+20261203194233.fab08d6 (2026-12-04)
 
@@ -992,14 +1028,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.1.9+20261204084728.dfd0bd6` (commit `dfd0bd6`), published 2026-12-04T10:03:11Z.
+Latest build: `1.1.9+20261206133422.4ad6e4d` (commit `4ad6e4d`), published 2026-12-06T16:10:59Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:d8466de437e07bec9eff094bde668d25e27c0abf84e9971c2cd9dde89e0c6f03
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:83246c9dfd83909a5d53d43ed087f741a9a47518a78f8f0ffd36c09a2ad1ed57
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:afac0c3d7da02f59c6e4e9c3ceddf93621be91e0cbd04889e35b62793e6efda5
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:d2d1aa45e98aea16f26ea5acceb333f7935fe649e28fad0ca031daf81c685935
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:8b2ef52bac76ad6b93561a5422664003d2acc7033fd6368331dc10ee184c7c44
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:280a90b1f4bfde292e9e30eb6a7726a283d83ff6f788a6c8355c465535eca868
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:5dead8f2983687e542d4afa1d48547db1f0bfb4163dd7481a24cba6eb49f571d
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:ea2a3b71b705b8bfdb57508590c4e0d38ea37d3d4965b66c5ff77b02e48312a1
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:66bcb97cc0cef27b426a686e43eab894f566fe08f461fb66658f884ffdd4be59
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:0101176eb23166a2732ff74b1acd6faadef05f50ecb83be0ed37948e88deb03b
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
