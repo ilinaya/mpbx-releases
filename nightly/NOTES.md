@@ -1,22 +1,34 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.9+20261206190149.9dabb1b (2026-12-06)
+## 1.1.9+20261207102710.2c28295 (2026-12-07)
+
+Desk phones on the built-in VPN now register, and the Apps signed in list shows only the apps in use.
+
+### Improved
+
+- **A cleaner Apps signed in list.** On a person's extension page, apps that were signed out or never finished signing in are hidden by default, with a **Show revoked and expired** checkbox to bring them back. Each active app shows its name and version, platform, device, a short install ID you can copy, when it signed in and when it was last seen.
+
+### Fixed
+
+- **Desk phones on the built-in VPN could not register.** A phone that joined the VPN reached the PBX but its registration was refused, so it never came online. Phones that use the PBX's tunnel address now register normally.
+
+## Earlier releases
+
+### 1.1.9+20261206190149.9dabb1b (2026-12-06)
 
 One People page, a working built-in VPN for desk phones, and fixes to the bottom bar and extension links on phones.
 
-### Improved
+#### Improved
 
 - **One People page.** People and Colleagues were two screens that looked alike. There is now one **People** page under **Directory**. Administrators manage people, lines and their phones and apps there. People who can only look colleagues up see the same page with live status and favourites. Contacts, Customers and the team board moved into Directory too, and every old address still opens the right page.
 - **A tidier People table.** The select column now lines up with the rest of the table, and the row dividers run the full width, in light and dark.
 - **A shorter Directory page on phones.** The Directory landing groups its pages so it fits on a phone screen.
 
-### Fixed
+#### Fixed
 
 - **The built-in VPN for desk phones kept restarting.** On some installs the VPN service started, then restarted every few seconds. The console showed it as not running, phones with a revoked certificate stayed connected, and new certificates did not take effect. The VPN service now starts once and stays up, and its status is shown correctly.
 - **The unread badge in the bottom bar on phones.** The badge on Inbox was cut off under the bar. It now sits on the icon's corner and is fully visible, including for large counts.
 - **The extension link on a person's page.** Tapping the extension number did nothing. It now opens the extension, and the short description under it reads clearly.
-
-## Earlier releases
 
 ### 1.1.9+20261206133422.4ad6e4d (2026-12-06)
 
@@ -1044,14 +1056,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.1.9+20261206190149.9dabb1b` (commit `9dabb1b`), published 2026-12-06T20:17:09Z.
+Latest build: `1.1.9+20261207102710.2c28295` (commit `2c28295`), published 2026-12-07T11:31:10Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:b9c07d859ee924bef05425ced5792a46a622b2b42305950c573b27b19f2151ca
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:a563268efdea5f99725f82ff379ab546f8b355ffb8d05eef7ea1c60ce550bb6b
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:38fa4755ea4b722a79a5abe0d6ecb915dda6b063df5323e19ce9dcc0215dfd12
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:531335805a6fd6f71ad63d0f8dc6ac2357d4b0bbeee7dd888ef70536c1664dda
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:3dfe6e34e2a589e85ef40c2fe35354c3529a8ea78196ff60e4e384148599a62b
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:9754d3b9ebf5642cd9c5f7305a9289c2974f15d304c6f37a755d9a2f06f87079
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:7a6452a6c13c8baf755131223f8ddbd7fec668fea183d013470a1d1b7fc0a702
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:940cfcf17ee1baff88d7ab9d6a4b5a8f9ad1dd83d9b135aeb071135f4269c0e6
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:92571e34dad5b233b27b15df568258a7893909ea928741538336d2db61dc9733
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:53805c2d0c06d4dd81dc7c64e4f17f4e91cea9ada737d6f19aea63b37ef6933e
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).

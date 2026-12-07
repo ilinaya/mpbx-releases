@@ -4,6 +4,30 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "2c28295",
+      "date": "2026-12-07",
+      "locales": {},
+      "release": "2026-12-07",
+      "sections": [
+        {
+          "items": [
+            "**A cleaner Apps signed in list.** On a person's extension page, apps that were signed out or never finished signing in are hidden by default, with a **Show revoked and expired** checkbox to bring them back. Each active app shows its name and version, platform, device, a short install ID you can copy, when it signed in and when it was last seen."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**Desk phones on the built-in VPN could not register.** A phone that joined the VPN reached the PBX but its registration was refused, so it never came online. Phones that use the PBX's tunnel address now register normally."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "Desk phones on the built-in VPN now register, and the Apps signed in list shows only the apps in use.",
+      "version": "1.1.9+20261207102710.2c28295"
+    },
+    {
+      "channel": "nightly",
       "commit": "9dabb1b",
       "date": "2026-12-06",
       "locales": {},
