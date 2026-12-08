@@ -1,42 +1,67 @@
 {
   "breaking": [],
-  "bundle_file": "bundles/mpbx-bundle-20261207102710-2c28295.tar.gz",
-  "bundle_sha256": "9b7a5dcd5b35a3a9713d7cea22cf78be83a935579c2b057aba0e8991a5f1ec7d",
+  "bundle_file": "bundles/mpbx-bundle-20261208120222-21e702c.tar.gz",
+  "bundle_sha256": "4f449bc93fa613d671b08f6d94603d9853ae10da215dc82972cad5b3fe0e593f",
   "channel": "nightly",
-  "commit": "2c28295",
+  "commit": "21e702c",
   "deprecated": [],
   "format": 1,
   "images": {
-    "MPBX_IMAGE": "ghcr.io/ilinaya/monopbx@sha256:9754d3b9ebf5642cd9c5f7305a9289c2974f15d304c6f37a755d9a2f06f87079",
-    "MPBX_MEDIA_IMAGE": "ghcr.io/ilinaya/monopbx-media@sha256:940cfcf17ee1baff88d7ab9d6a4b5a8f9ad1dd83d9b135aeb071135f4269c0e6",
-    "MPBX_OPENVPN_IMAGE": "ghcr.io/ilinaya/monopbx-openvpn@sha256:53805c2d0c06d4dd81dc7c64e4f17f4e91cea9ada737d6f19aea63b37ef6933e",
-    "MPBX_RTPENGINE_IMAGE": "ghcr.io/ilinaya/monopbx-rtpengine@sha256:7a6452a6c13c8baf755131223f8ddbd7fec668fea183d013470a1d1b7fc0a702",
-    "MPBX_UPDATER_IMAGE": "ghcr.io/ilinaya/monopbx-updater@sha256:92571e34dad5b233b27b15df568258a7893909ea928741538336d2db61dc9733"
+    "MPBX_IMAGE": "ghcr.io/ilinaya/monopbx@sha256:9223698b3e1bfa99ce289d665cd78711d45e2999cda52cf32ba343cf430e5e91",
+    "MPBX_MEDIA_IMAGE": "ghcr.io/ilinaya/monopbx-media@sha256:c5745d29ec89daa2183434aeae040de2293bdc80b799b744b0f559ed8485577a",
+    "MPBX_OPENVPN_IMAGE": "ghcr.io/ilinaya/monopbx-openvpn@sha256:729bfd598db9aaa5cd685272bdc64c16909879874a96be5a3138be08dc4dd4b6",
+    "MPBX_RTPENGINE_IMAGE": "ghcr.io/ilinaya/monopbx-rtpengine@sha256:be5da968f07321cde3d5a0ee85839979fbef9e2c960fede0aad25d5821bc87cc",
+    "MPBX_UPDATER_IMAGE": "ghcr.io/ilinaya/monopbx-updater@sha256:c55f3e3bfa31e542e5367b2f7e9f5488e60024ebf9496f07e9c5f2ab0863c78d"
   },
   "notes": {
     "channel": "nightly",
-    "commit": "2c28295",
+    "commit": "21e702c",
     "date": "2026-12-07",
     "locales": {},
-    "markdown": "Desk phones on the built-in VPN now register, and the Apps signed in list shows only the apps in use.\n\n## Improved\n\n- **A cleaner Apps signed in list.** On a person's extension page, apps that were signed out or never finished signing in are hidden by default, with a **Show revoked and expired** checkbox to bring them back. Each active app shows its name and version, platform, device, a short install ID you can copy, when it signed in and when it was last seen.\n\n## Fixed\n\n- **Desk phones on the built-in VPN could not register.** A phone that joined the VPN reached the PBX but its registration was refused, so it never came online. Phones that use the PBX's tunnel address now register normally.\n",
-    "release": "2026-12-07",
+    "markdown": "Before you update, check that your licence is active and read the notes about licensing, TCP port 10443 and TLS inspection.\n\n## New\n\n- **Automatic updates.** New installations made with the installer now update themselves between 02:00 and 05:00 in the server's time zone; an update restarts the system and may end calls. A System Owner can turn this off or change the window under Upgrades. Existing servers are not turned on by this update: the Upgrades page asks once, and you may need to run `sudo mpbx-ctl updater enable` on the server once first.\n- **Phone certificates for desk phones (optional).** A desk phone can now prove who it is with a client certificate while it downloads its settings, on TCP port 10443. Under Desk phones, upload the certificate authority of your phones' factory certificates and choose **Off**, **Report** or **Require**. New companies start in **Report**, where nothing is refused; existing companies stay **Off**. While it is on, Fanvil phones that use the standard template are moved to port 10443, so open that port first. Not available behind your own TLS proxy or on Kubernetes.\n- **LLDP and voice VLAN for desk phones.** Set LLDP, voice VLAN, priority and PC port VLAN (not on Snom) for the company or for one phone. By default nothing is changed on your phones. Written for supported Fanvil, Yealink, Grandstream and Snom desk phones; these settings are not yet confirmed on real phones, so try one phone first and keep physical access to it.\n- **See at a glance whether a phone works.** The Devices list shows each device's connection, how it registered, when it was last seen and its firmware, with a **Needs attention** view. A device page explains the last registration problem in plain words.\n- **Work with many phones at once.** Resend settings, change network mode or template, set firmware or revoke for selected devices, and import desk phones from a CSV file.\n- **AI overview and Pause all AI.** AI, Overview shows providers, features in use, spend and pending approvals, and one button pauses all AI.\n- **Build and test call flows more easily.** A **Main number** template, a **Test a call** tool, checks while you edit, a summary of changes before you publish, and restoring an older version as a draft. The designer also works with the keyboard.\n\n## Improved\n\n- **Installing and first setup.** The setup link is shown last, the wizard has six screens that resume where you stopped and check your phone and test call, and a lost link can be replaced. A self-test can check whether your ports are reachable from the internet.\n- **Settings pages.** One save bar, clear field errors, no lost edits when someone else saved first, and a confirmation with Undo before turning Stealth SIP, the VPN or the TURN relay on or off.\n- **AI pages** are reorganised, with clearer rules for what connected assistants may do, and costs shown in your company's currency.\n- **New addresses and look.** MonoPbx services and documentation have new web addresses (the old ones keep working), and the console and MonoPhone have a new icon.\n- **MonoPhone** buttons and message boxes fit better in languages with long words.\n\n## Fixed\n\n- Container logs are now limited in size, so they no longer grow until the disk is full.\n- Fixed-term licences now end on their end date; the grace period applies to subscriptions that renew.\n\n## Security\n\n- Security fixes (high): without a valid licence the system now blocks normal calling, messaging, automation, AI, phone setup and most changes. This includes no licence, a damaged one, or a trial or licence that ended beyond its grace period. Sign-in, licensing, viewing and exporting data, backups and diagnostics stay available. Losing contact with the licence server alone blocks nothing while the licence is valid.\n- Security fixes (medium): connections to the licence server and the push service now accept only well-known public certificate authorities. If your network inspects TLS traffic, exclude these two services from inspection.\n- Security fixes (medium): automation run history hides values when a run ends and keeps them for a shorter time. Message texts are shown only to people allowed to read messages.\n",
+    "release": "2026-12-07-2",
     "sections": [
       {
         "items": [
-          "**A cleaner Apps signed in list.** On a person's extension page, apps that were signed out or never finished signing in are hidden by default, with a **Show revoked and expired** checkbox to bring them back. Each active app shows its name and version, platform, device, a short install ID you can copy, when it signed in and when it was last seen."
+          "**Automatic updates.** New installations made with the installer now update themselves between 02:00 and 05:00 in the server's time zone; an update restarts the system and may end calls. A System Owner can turn this off or change the window under Upgrades. Existing servers are not turned on by this update: the Upgrades page asks once, and you may need to run `sudo mpbx-ctl updater enable` on the server once first.",
+          "**Phone certificates for desk phones (optional).** A desk phone can now prove who it is with a client certificate while it downloads its settings, on TCP port 10443. Under Desk phones, upload the certificate authority of your phones' factory certificates and choose **Off**, **Report** or **Require**. New companies start in **Report**, where nothing is refused; existing companies stay **Off**. While it is on, Fanvil phones that use the standard template are moved to port 10443, so open that port first. Not available behind your own TLS proxy or on Kubernetes.",
+          "**LLDP and voice VLAN for desk phones.** Set LLDP, voice VLAN, priority and PC port VLAN (not on Snom) for the company or for one phone. By default nothing is changed on your phones. Written for supported Fanvil, Yealink, Grandstream and Snom desk phones; these settings are not yet confirmed on real phones, so try one phone first and keep physical access to it.",
+          "**See at a glance whether a phone works.** The Devices list shows each device's connection, how it registered, when it was last seen and its firmware, with a **Needs attention** view. A device page explains the last registration problem in plain words.",
+          "**Work with many phones at once.** Resend settings, change network mode or template, set firmware or revoke for selected devices, and import desk phones from a CSV file.",
+          "**AI overview and Pause all AI.** AI, Overview shows providers, features in use, spend and pending approvals, and one button pauses all AI.",
+          "**Build and test call flows more easily.** A **Main number** template, a **Test a call** tool, checks while you edit, a summary of changes before you publish, and restoring an older version as a draft. The designer also works with the keyboard."
+        ],
+        "kind": "new"
+      },
+      {
+        "items": [
+          "**Installing and first setup.** The setup link is shown last, the wizard has six screens that resume where you stopped and check your phone and test call, and a lost link can be replaced. A self-test can check whether your ports are reachable from the internet.",
+          "**Settings pages.** One save bar, clear field errors, no lost edits when someone else saved first, and a confirmation with Undo before turning Stealth SIP, the VPN or the TURN relay on or off.",
+          "**AI pages** are reorganised, with clearer rules for what connected assistants may do, and costs shown in your company's currency.",
+          "**New addresses and look.** MonoPbx services and documentation have new web addresses (the old ones keep working), and the console and MonoPhone have a new icon.",
+          "**MonoPhone** buttons and message boxes fit better in languages with long words."
         ],
         "kind": "improved"
       },
       {
         "items": [
-          "**Desk phones on the built-in VPN could not register.** A phone that joined the VPN reached the PBX but its registration was refused, so it never came online. Phones that use the PBX's tunnel address now register normally."
+          "Container logs are now limited in size, so they no longer grow until the disk is full.",
+          "Fixed-term licences now end on their end date; the grace period applies to subscriptions that renew."
         ],
         "kind": "fixed"
+      },
+      {
+        "items": [
+          "Security fixes (high): without a valid licence the system now blocks normal calling, messaging, automation, AI, phone setup and most changes. This includes no licence, a damaged one, or a trial or licence that ended beyond its grace period. Sign-in, licensing, viewing and exporting data, backups and diagnostics stay available. Losing contact with the licence server alone blocks nothing while the licence is valid.",
+          "Security fixes (medium): connections to the licence server and the push service now accept only well-known public certificate authorities. If your network inspects TLS traffic, exclude these two services from inspection.",
+          "Security fixes (medium): automation run history hides values when a run ends and keeps them for a shorter time. Message texts are shown only to people allowed to read messages."
+        ],
+        "kind": "security"
       }
     ],
-    "security": null,
-    "summary": "Desk phones on the built-in VPN now register, and the Apps signed in list shows only the apps in use.",
-    "version": "1.1.9+20261207102710.2c28295"
+    "security": "high",
+    "summary": "Before you update, check that your licence is active and read the notes about licensing, TCP port 10443 and TLS inspection.",
+    "version": "1.1.10+20261208120222.21e702c"
   },
   "notes_url": "https://github.com/ilinaya/mpbx-releases/blob/main/nightly/NOTES.md",
   "ports": [
@@ -91,6 +116,15 @@
     {
       "name": "ldaps",
       "port": 636,
+      "proto": "tcp",
+      "targets": [
+        "vm",
+        "compose"
+      ]
+    },
+    {
+      "name": "provisioning-mtls",
+      "port": 10443,
       "proto": "tcp",
       "targets": [
         "vm",
@@ -179,8 +213,8 @@
   },
   "schema": {
     "clickhouse": 20270301200100,
-    "postgres": 20270302200000
+    "postgres": 20270304100000
   },
   "upgrade_from": [],
-  "version": "1.1.9+20261207102710.2c28295"
+  "version": "1.1.10+20261208120222.21e702c"
 }
