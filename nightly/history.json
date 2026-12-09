@@ -4,6 +4,44 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "2c84c25",
+      "date": "2026-12-08",
+      "locales": {},
+      "release": "2026-12-08",
+      "sections": [
+        {
+          "items": [
+            "**An alert for every blocked address.** When the system blocks an address automatically, the alert recipients get a critical alert (alert centre, e-mail and push) with the address, the reason and when the block ends, and a link to Admin, Blocked IPs. Many blocks in a short time give one extra alert instead of a flood; there is a daily limit. Blocks you add by hand raise no alert."
+          ],
+          "kind": "new"
+        },
+        {
+          "items": [
+            "**A blocked person is told why.** The console sign-in page and MonoPhone now say that the address is blocked and until when, instead of failing without a reason. An administrator can lift the block or add the address to the allow list under Admin, Blocked IPs. A block no longer signs anyone out.",
+            "**Revoked devices are hidden.** Revoked desk phones, MonoPhone installs and app sign-ins no longer appear in the console's device lists; the change history keeps the record. On an extension, **Show expired** shows sign-ins that have expired."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "The console, MonoPhone, connected assistants and desk phones could get your own address blocked during normal use (for example after a session ended, during a sign-in with a second factor, or while a phone downloaded its settings). Only real failed sign-ins, forged or unknown keys and scanners now count towards a block.",
+            "The console now returns to the sign-in page when a session ends, instead of retrying in the background."
+          ],
+          "kind": "fixed"
+        },
+        {
+          "items": [
+            "Security fixes (medium): failed attempts on connected-assistant access are counted towards a block, and blocked addresses get a short, fixed answer."
+          ],
+          "kind": "security"
+        }
+      ],
+      "security": "medium",
+      "summary": "This update stops the automatic address blocking from blocking people who did nothing wrong, and explains a block when it happens.",
+      "version": "1.1.11+20261208212646.2c84c25"
+    },
+    {
+      "channel": "nightly",
       "commit": "21e702c",
       "date": "2026-12-07",
       "locales": {},

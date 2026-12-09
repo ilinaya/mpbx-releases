@@ -1,10 +1,34 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.10+20261208120222.21e702c (2026-12-07)
+## 1.1.11+20261208212646.2c84c25 (2026-12-08)
+
+This update stops the automatic address blocking from blocking people who did nothing wrong, and explains a block when it happens.
+
+### New
+
+- **An alert for every blocked address.** When the system blocks an address automatically, the alert recipients get a critical alert (alert centre, e-mail and push) with the address, the reason and when the block ends, and a link to Admin, Blocked IPs. Many blocks in a short time give one extra alert instead of a flood; there is a daily limit. Blocks you add by hand raise no alert.
+
+### Improved
+
+- **A blocked person is told why.** The console sign-in page and MonoPhone now say that the address is blocked and until when, instead of failing without a reason. An administrator can lift the block or add the address to the allow list under Admin, Blocked IPs. A block no longer signs anyone out.
+- **Revoked devices are hidden.** Revoked desk phones, MonoPhone installs and app sign-ins no longer appear in the console's device lists; the change history keeps the record. On an extension, **Show expired** shows sign-ins that have expired.
+
+### Fixed
+
+- The console, MonoPhone, connected assistants and desk phones could get your own address blocked during normal use (for example after a session ended, during a sign-in with a second factor, or while a phone downloaded its settings). Only real failed sign-ins, forged or unknown keys and scanners now count towards a block.
+- The console now returns to the sign-in page when a session ends, instead of retrying in the background.
+
+### Security
+
+- Security fixes (medium): failed attempts on connected-assistant access are counted towards a block, and blocked addresses get a short, fixed answer.
+
+## Earlier releases
+
+### 1.1.10+20261208120222.21e702c (2026-12-07)
 
 Before you update, check that your licence is active and read the notes about licensing, TCP port 10443 and TLS inspection.
 
-### New
+#### New
 
 - **Automatic updates.** New installations made with the installer now update themselves between 02:00 and 05:00 in the server's time zone; an update restarts the system and may end calls. A System Owner can turn this off or change the window under Upgrades. Existing servers are not turned on by this update: the Upgrades page asks once, and you may need to run `sudo mpbx-ctl updater enable` on the server once first.
 - **Phone certificates for desk phones (optional).** A desk phone can now prove who it is with a client certificate while it downloads its settings, on TCP port 10443. Under Desk phones, upload the certificate authority of your phones' factory certificates and choose **Off**, **Report** or **Require**. New companies start in **Report**, where nothing is refused; existing companies stay **Off**. While it is on, Fanvil phones that use the standard template are moved to port 10443, so open that port first. Not available behind your own TLS proxy or on Kubernetes.
@@ -14,7 +38,7 @@ Before you update, check that your licence is active and read the notes about li
 - **AI overview and Pause all AI.** AI, Overview shows providers, features in use, spend and pending approvals, and one button pauses all AI.
 - **Build and test call flows more easily.** A **Main number** template, a **Test a call** tool, checks while you edit, a summary of changes before you publish, and restoring an older version as a draft. The designer also works with the keyboard.
 
-### Improved
+#### Improved
 
 - **Installing and first setup.** The setup link is shown last, the wizard has six screens that resume where you stopped and check your phone and test call, and a lost link can be replaced. A self-test can check whether your ports are reachable from the internet.
 - **Settings pages.** One save bar, clear field errors, no lost edits when someone else saved first, and a confirmation with Undo before turning Stealth SIP, the VPN or the TURN relay on or off.
@@ -22,18 +46,16 @@ Before you update, check that your licence is active and read the notes about li
 - **New addresses and look.** MonoPbx services and documentation have new web addresses (the old ones keep working), and the console and MonoPhone have a new icon.
 - **MonoPhone** buttons and message boxes fit better in languages with long words.
 
-### Fixed
+#### Fixed
 
 - Container logs are now limited in size, so they no longer grow until the disk is full.
 - Fixed-term licences now end on their end date; the grace period applies to subscriptions that renew.
 
-### Security
+#### Security
 
 - Security fixes (high): without a valid licence the system now blocks normal calling, messaging, automation, AI, phone setup and most changes. This includes no licence, a damaged one, or a trial or licence that ended beyond its grace period. Sign-in, licensing, viewing and exporting data, backups and diagnostics stay available. Losing contact with the licence server alone blocks nothing while the licence is valid.
 - Security fixes (medium): connections to the licence server and the push service now accept only well-known public certificate authorities. If your network inspects TLS traffic, exclude these two services from inspection.
 - Security fixes (medium): automation run history hides values when a run ends and keeps them for a shorter time. Message texts are shown only to people allowed to read messages.
-
-## Earlier releases
 
 ### 1.1.9+20261207102710.2c28295 (2026-12-07)
 
@@ -1089,14 +1111,14 @@ SIP tracing in the console, chat channels and webhooks, a MonoPhone admin sectio
 
 ---
 
-Latest build: `1.1.10+20261208120222.21e702c` (commit `21e702c`), published 2026-12-08T13:40:04Z.
+Latest build: `1.1.11+20261208212646.2c84c25` (commit `2c84c25`), published 2026-12-09T01:13:00Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:9223698b3e1bfa99ce289d665cd78711d45e2999cda52cf32ba343cf430e5e91
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:be5da968f07321cde3d5a0ee85839979fbef9e2c960fede0aad25d5821bc87cc
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:c5745d29ec89daa2183434aeae040de2293bdc80b799b744b0f559ed8485577a
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:c55f3e3bfa31e542e5367b2f7e9f5488e60024ebf9496f07e9c5f2ab0863c78d
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:729bfd598db9aaa5cd685272bdc64c16909879874a96be5a3138be08dc4dd4b6
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:b998547acd2e1ffac20610b5c5d07b39d86389bb836f929174e7195ead37c96f
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:a1388faa98daa9e5cb1c9a1c26d8738d0945a64ffc49ab643c2341c0e89068f6
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:73455d67603da5120b3394cf04efc713c148d1f5ad3746c5df89c6636dda7056
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:8b0d6ffc074e5da569ee2b68022eb6245c5e4cc2b6c47d2071cda86fa5e3a69f
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:d71d94d601884629ebbd1fbf87cb30101cc76ab8cffb13f09a12a19ab2f9ead3
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
