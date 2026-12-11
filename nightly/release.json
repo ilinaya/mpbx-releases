@@ -1,56 +1,93 @@
 {
   "breaking": [],
-  "bundle_file": "bundles/mpbx-bundle-20261208212646-2c84c25.tar.gz",
-  "bundle_sha256": "e4471ad52ab259a487a1ddbe6f82cff43f5fb80a7ce13e9034d47db65a4fd631",
+  "bundle_file": "bundles/mpbx-bundle-20261210234401-e7d446d.tar.gz",
+  "bundle_sha256": "707a896bc4d5775b529d769aa6334d40fadd532d552948dd21805494ec3e7675",
   "channel": "nightly",
-  "commit": "2c84c25",
+  "commit": "e7d446d",
   "deprecated": [],
   "format": 1,
   "images": {
-    "MPBX_IMAGE": "ghcr.io/ilinaya/monopbx@sha256:b998547acd2e1ffac20610b5c5d07b39d86389bb836f929174e7195ead37c96f",
-    "MPBX_MEDIA_IMAGE": "ghcr.io/ilinaya/monopbx-media@sha256:73455d67603da5120b3394cf04efc713c148d1f5ad3746c5df89c6636dda7056",
-    "MPBX_OPENVPN_IMAGE": "ghcr.io/ilinaya/monopbx-openvpn@sha256:d71d94d601884629ebbd1fbf87cb30101cc76ab8cffb13f09a12a19ab2f9ead3",
-    "MPBX_RTPENGINE_IMAGE": "ghcr.io/ilinaya/monopbx-rtpengine@sha256:a1388faa98daa9e5cb1c9a1c26d8738d0945a64ffc49ab643c2341c0e89068f6",
-    "MPBX_UPDATER_IMAGE": "ghcr.io/ilinaya/monopbx-updater@sha256:8b0d6ffc074e5da569ee2b68022eb6245c5e4cc2b6c47d2071cda86fa5e3a69f"
+    "MPBX_IMAGE": "ghcr.io/ilinaya/monopbx@sha256:22b9424789533b73995616802ac033ffb45f08c7644d4c533bf2a48fa71d7c39",
+    "MPBX_MEDIA_IMAGE": "ghcr.io/ilinaya/monopbx-media@sha256:484c694b8e35b579042cf9a8504bf6de32e687301655f18ec10944cb80a6b6df",
+    "MPBX_OPENVPN_IMAGE": "ghcr.io/ilinaya/monopbx-openvpn@sha256:292b4cc6aee8412da2b581f9a6274635f218fc2d33a7d8176f3d248443a31077",
+    "MPBX_RTPENGINE_IMAGE": "ghcr.io/ilinaya/monopbx-rtpengine@sha256:524a1d37e2e180e7b108dccbef65e9e2e2ea33f8def18f24f4a8e3d3d3d64718",
+    "MPBX_UPDATER_IMAGE": "ghcr.io/ilinaya/monopbx-updater@sha256:4ecc8f1c6d97dcc406ea217be6648659e7e09d95d3b824517e375c759e48c5f9"
   },
   "notes": {
     "channel": "nightly",
-    "commit": "2c84c25",
-    "date": "2026-12-08",
+    "commit": "e7d446d",
+    "date": "2026-12-10",
     "locales": {},
-    "markdown": "This update stops the automatic address blocking from blocking people who did nothing wrong, and explains a block when it happens.\n\n## New\n\n- **An alert for every blocked address.** When the system blocks an address automatically, the alert recipients get a critical alert (alert centre, e-mail and push) with the address, the reason and when the block ends, and a link to Admin, Blocked IPs. Many blocks in a short time give one extra alert instead of a flood; there is a daily limit. Blocks you add by hand raise no alert.\n\n## Improved\n\n- **A blocked person is told why.** The console sign-in page and MonoPhone now say that the address is blocked and until when, instead of failing without a reason. An administrator can lift the block or add the address to the allow list under Admin, Blocked IPs. A block no longer signs anyone out.\n- **Revoked devices are hidden.** Revoked desk phones, MonoPhone installs and app sign-ins no longer appear in the console's device lists; the change history keeps the record. On an extension, **Show expired** shows sign-ins that have expired.\n\n## Fixed\n\n- The console, MonoPhone, connected assistants and desk phones could get your own address blocked during normal use (for example after a session ended, during a sign-in with a second factor, or while a phone downloaded its settings). Only real failed sign-ins, forged or unknown keys and scanners now count towards a block.\n- The console now returns to the sign-in page when a session ends, instead of retrying in the background.\n\n## Security\n\n- Security fixes (medium): failed attempts on connected-assistant access are counted towards a block, and blocked addresses get a short, fixed answer.\n",
-    "release": "2026-12-08",
+    "markdown": "This update makes call flows much more capable (parallel steps, shared variables, typed data, test cases and a live view of runs), gives desk phones a large set of new settings, adds connected-assistant streaming, and strengthens call-center privacy and security.\n\n## New\n\n- **Parallel steps in call flows.** A flow can now start several branches at once and continue when they finish, or when enough of them have answered, with a fork and join in the designer. It works in call flows and in event flows, and a flow can run other flows in parallel.\n- **Global variables.** Values shared by all your flows (counters, switches, settings) with a new page in the console and an API. Changes are audited and values marked secret stay masked.\n- **Read and write structured data in flows.** New steps parse and format JSON, CSV and similar text, and an HTTP step can keep the full reply so later steps can read it. A typed outputs picker shows what every step produces, and each step output is described in all nine languages.\n- **More flow templates.** Starter flows for a reception menu, after-hours voicemail, holiday routing, voicemail by e-mail, language choice, order status and pay by phone. Companies can save their own flows as templates, and each user can keep personal flows.\n- **Flow test cases.** Save test cases with pinned outputs and run them all before publishing a flow.\n- **See what your flows are doing.** An Executions tab lists the runs of a flow with a step-by-step replay. Live activity shows running flows and can follow a run in the editor. A call run can be replayed in the simulator, and a run can be repeated as a dry run. Trace levels control how much detail is kept.\n- **Several triggers on one event flow**, blocklist steps and a play-from-address step.\n- **More assistant tools for flows.** Connected assistants can read, propose, publish, roll back and switch flows with the same permission checks as the console, and users can let an assistant manage their own personal flows.\n- **Streaming for connected assistants (MCP).** Progress updates and cancellation while a call is being placed, long operations that run as tasks, live subscriptions with change notices, and an events feed (missed calls, new voicemail, change-set status, queue threshold) that assistants can poll or receive by webhook. Assistants can also work with their own calls through a sign-in grant, and call-center tools let them read pause and queue data and pause or resume agents.\n- **Desk-phone settings on three levels.** Settings can be set for the company, for a phone model and for one phone, with a preview of what each phone gets and where every value comes from. Named phone profiles can be created, duplicated and applied in one click.\n- **More desk-phone settings.** Dial rules and urgent-call numbers with dial-now, hotline (off-hook dial), call waiting, DTMF method and intercom, QoS marking, PC-port options and network keys, default ringer, handset and headset volumes, ringtones per call type (including doors), a remote log server of your own, and a door camera picture on supported Snom phones.\n- **Branch survival and site gateways.** A small site box can keep a remote office working when the link to the main system is cut: local calls, urgent calls and voice media stay up, and the site catches up with the main system when the link returns. It comes with its own package and image, and branch settings and desk-phone provisioning for the site.\n- **Supervisor board.** The supervisor view watches many calls over a single connection.\n- **Call-center dashboard and pause reports.** A new call-center dashboard in the console, a Pauses tab in Reports (reasons, queues and agents), pause columns in schedule adherence, a long-pause alert you can set, and a history of who was added to or removed from a queue.\n- **Redeem a licence code.** Enter a licence code in the console, in the setup wizard or in the account portal.\n- **MonoPhone: My 911 address.** Set your own address for urgent calls in the app and get a reminder when your network changes.\n- **Commerce and presence integrations.** Uber Eats store orders, shop order parcel watching, Brevo phone-only leads and Microsoft Teams presence (a Teams status can set Do not disturb on the extension). Zapier, Make and n8n gained drop-down lists, contact search and a polling trigger for new calls.\n- **Live chat.** Website visitors see when an agent has read their message, and agents can send files to the visitor.\n- **Cloud.** Automatic updates are on by default in the instance's maintenance window, a new server can be restored from the latest backup, and support access by the vendor is possible only when you approve it, for a limited time and with an audit record.\n- **Security keys.** Administrators can restrict which security-key models may be registered as passkeys.\n- **SAML.** Sign-in requests to your identity provider can be signed.\n\n## Improved\n\n- **Adherence counts pauses correctly.** Pauses taken inside working time no longer lower an agent's adherence. The adherence rows gain `present_min` (the time the agent was present, with productive pauses included) and the adherence is measured on it, and `logged_in_min` stays the raw login time.\n- **Call-center privacy.** While agent names are hidden, queue and skill member lists, reports, worst-call lists and survey and quality comments show pseudonyms. Small groups are not reported, pause times are rounded, and outside numbers are masked unless the reader may see all call history. Pseudonyms can be renewed with one button, and the pause-alert limit and privacy lock can be changed only by the owner.\n- **Supervisor actions per queue.** An agent in the queues of two departments is paused, resumed or logged out only on the queues the supervisor can reach, and one supervisor can no longer pause many agents at once.\n- **Chat encryption can be restarted.** An encrypted one-to-one chat that got out of step can start encryption again, and the app fetches new encryption messages at once.\n- **Stale app devices.** Push-to-talk installs that have not been seen for a while are cleaned up, the number of days is a setting under System, Push, and the Devices list shows the last check-in.\n- **Console.** Settings can be searched by name, settings are grouped, and a banner shows when a restart is pending. The flow merge step clears exits that point nowhere, and the update-check settings were removed from Software update.\n- **Mutual TLS for phones.** A new company option, Require the MAC address, makes sure a phone's client certificate names that phone.\n- **Sites.** Site administrators control their site's opening hours, and call history and presence can be filtered by site.\n- **Accepting an invitation** under the two-factor policy goes straight into enrolment without a second sign-in, and when an invitation link or code no longer works the page says why.\n- **Long lists.** Caller names, number port requests, branded calling and voice numbers load page by page without a row limit.\n- **Warning when a company-own mobile number is typed**, wrap-up cleanup, a choice for desk Do not disturb, and national texts on desk phones.\n- **Browser extension.** The phone panel supports SHA-256 digest sign-in.\n- **IMS.** The built-in subscriber server keeps its serving nodes and follows the standards more closely.\n- **iOS.** MonoPhone's multitasking camera is requested without freezing the screen.\n- **Public pages.** Each documentation page has its own share image, and error-code pages were refreshed.\n\n## Fixed\n\n- Rolling back a flow, installing a flow template and applying configuration as code now check the same permissions as editing the flow.\n- The licence administration area asks for the current version of a record before changing it.\n- Connected-assistant read-backs are capped per user instead of growing without limit.\n\n## Security\n\n- Security fixes (medium): messages between the parts of a larger system are now signed, including their heartbeats, and rejected messages are counted. Update all nodes together.\n- Security fixes (medium): connected-assistant actions that change presence need a confirmation and have a daily limit, assistant tools that read data back are limited per user, and tools exposed to assistants can only be re-pointed by the owner.\n- Security fixes (medium): phone client certificates can be required to name the phone they are bound to, and a vendor support sign-in is valid for one minute and only once.\n- Security fixes (low): assistant event webhooks refuse private destinations, database checks verify the server address and check the server address more strictly, and parsing of uploaded data is bounded.\n",
+    "release": "2026-12-10",
     "sections": [
       {
         "items": [
-          "**An alert for every blocked address.** When the system blocks an address automatically, the alert recipients get a critical alert (alert centre, e-mail and push) with the address, the reason and when the block ends, and a link to Admin, Blocked IPs. Many blocks in a short time give one extra alert instead of a flood; there is a daily limit. Blocks you add by hand raise no alert."
+          "**Parallel steps in call flows.** A flow can now start several branches at once and continue when they finish, or when enough of them have answered, with a fork and join in the designer. It works in call flows and in event flows, and a flow can run other flows in parallel.",
+          "**Global variables.** Values shared by all your flows (counters, switches, settings) with a new page in the console and an API. Changes are audited and values marked secret stay masked.",
+          "**Read and write structured data in flows.** New steps parse and format JSON, CSV and similar text, and an HTTP step can keep the full reply so later steps can read it. A typed outputs picker shows what every step produces, and each step output is described in all nine languages.",
+          "**More flow templates.** Starter flows for a reception menu, after-hours voicemail, holiday routing, voicemail by e-mail, language choice, order status and pay by phone. Companies can save their own flows as templates, and each user can keep personal flows.",
+          "**Flow test cases.** Save test cases with pinned outputs and run them all before publishing a flow.",
+          "**See what your flows are doing.** An Executions tab lists the runs of a flow with a step-by-step replay. Live activity shows running flows and can follow a run in the editor. A call run can be replayed in the simulator, and a run can be repeated as a dry run. Trace levels control how much detail is kept.",
+          "**Several triggers on one event flow**, blocklist steps and a play-from-address step.",
+          "**More assistant tools for flows.** Connected assistants can read, propose, publish, roll back and switch flows with the same permission checks as the console, and users can let an assistant manage their own personal flows.",
+          "**Streaming for connected assistants (MCP).** Progress updates and cancellation while a call is being placed, long operations that run as tasks, live subscriptions with change notices, and an events feed (missed calls, new voicemail, change-set status, queue threshold) that assistants can poll or receive by webhook. Assistants can also work with their own calls through a sign-in grant, and call-center tools let them read pause and queue data and pause or resume agents.",
+          "**Desk-phone settings on three levels.** Settings can be set for the company, for a phone model and for one phone, with a preview of what each phone gets and where every value comes from. Named phone profiles can be created, duplicated and applied in one click.",
+          "**More desk-phone settings.** Dial rules and urgent-call numbers with dial-now, hotline (off-hook dial), call waiting, DTMF method and intercom, QoS marking, PC-port options and network keys, default ringer, handset and headset volumes, ringtones per call type (including doors), a remote log server of your own, and a door camera picture on supported Snom phones.",
+          "**Branch survival and site gateways.** A small site box can keep a remote office working when the link to the main system is cut: local calls, urgent calls and voice media stay up, and the site catches up with the main system when the link returns. It comes with its own package and image, and branch settings and desk-phone provisioning for the site.",
+          "**Supervisor board.** The supervisor view watches many calls over a single connection.",
+          "**Call-center dashboard and pause reports.** A new call-center dashboard in the console, a Pauses tab in Reports (reasons, queues and agents), pause columns in schedule adherence, a long-pause alert you can set, and a history of who was added to or removed from a queue.",
+          "**Redeem a licence code.** Enter a licence code in the console, in the setup wizard or in the account portal.",
+          "**MonoPhone: My 911 address.** Set your own address for urgent calls in the app and get a reminder when your network changes.",
+          "**Commerce and presence integrations.** Uber Eats store orders, shop order parcel watching, Brevo phone-only leads and Microsoft Teams presence (a Teams status can set Do not disturb on the extension). Zapier, Make and n8n gained drop-down lists, contact search and a polling trigger for new calls.",
+          "**Live chat.** Website visitors see when an agent has read their message, and agents can send files to the visitor.",
+          "**Cloud.** Automatic updates are on by default in the instance's maintenance window, a new server can be restored from the latest backup, and support access by the vendor is possible only when you approve it, for a limited time and with an audit record.",
+          "**Security keys.** Administrators can restrict which security-key models may be registered as passkeys.",
+          "**SAML.** Sign-in requests to your identity provider can be signed."
         ],
         "kind": "new"
       },
       {
         "items": [
-          "**A blocked person is told why.** The console sign-in page and MonoPhone now say that the address is blocked and until when, instead of failing without a reason. An administrator can lift the block or add the address to the allow list under Admin, Blocked IPs. A block no longer signs anyone out.",
-          "**Revoked devices are hidden.** Revoked desk phones, MonoPhone installs and app sign-ins no longer appear in the console's device lists; the change history keeps the record. On an extension, **Show expired** shows sign-ins that have expired."
+          "**Adherence counts pauses correctly.** Pauses taken inside working time no longer lower an agent's adherence. The adherence rows gain `present_min` (the time the agent was present, with productive pauses included) and the adherence is measured on it, and `logged_in_min` stays the raw login time.",
+          "**Call-center privacy.** While agent names are hidden, queue and skill member lists, reports, worst-call lists and survey and quality comments show pseudonyms. Small groups are not reported, pause times are rounded, and outside numbers are masked unless the reader may see all call history. Pseudonyms can be renewed with one button, and the pause-alert limit and privacy lock can be changed only by the owner.",
+          "**Supervisor actions per queue.** An agent in the queues of two departments is paused, resumed or logged out only on the queues the supervisor can reach, and one supervisor can no longer pause many agents at once.",
+          "**Chat encryption can be restarted.** An encrypted one-to-one chat that got out of step can start encryption again, and the app fetches new encryption messages at once.",
+          "**Stale app devices.** Push-to-talk installs that have not been seen for a while are cleaned up, the number of days is a setting under System, Push, and the Devices list shows the last check-in.",
+          "**Console.** Settings can be searched by name, settings are grouped, and a banner shows when a restart is pending. The flow merge step clears exits that point nowhere, and the update-check settings were removed from Software update.",
+          "**Mutual TLS for phones.** A new company option, Require the MAC address, makes sure a phone's client certificate names that phone.",
+          "**Sites.** Site administrators control their site's opening hours, and call history and presence can be filtered by site.",
+          "**Accepting an invitation** under the two-factor policy goes straight into enrolment without a second sign-in, and when an invitation link or code no longer works the page says why.",
+          "**Long lists.** Caller names, number port requests, branded calling and voice numbers load page by page without a row limit.",
+          "**Warning when a company-own mobile number is typed**, wrap-up cleanup, a choice for desk Do not disturb, and national texts on desk phones.",
+          "**Browser extension.** The phone panel supports SHA-256 digest sign-in.",
+          "**IMS.** The built-in subscriber server keeps its serving nodes and follows the standards more closely.",
+          "**iOS.** MonoPhone's multitasking camera is requested without freezing the screen.",
+          "**Public pages.** Each documentation page has its own share image, and error-code pages were refreshed."
         ],
         "kind": "improved"
       },
       {
         "items": [
-          "The console, MonoPhone, connected assistants and desk phones could get your own address blocked during normal use (for example after a session ended, during a sign-in with a second factor, or while a phone downloaded its settings). Only real failed sign-ins, forged or unknown keys and scanners now count towards a block.",
-          "The console now returns to the sign-in page when a session ends, instead of retrying in the background."
+          "Rolling back a flow, installing a flow template and applying configuration as code now check the same permissions as editing the flow.",
+          "The licence administration area asks for the current version of a record before changing it.",
+          "Connected-assistant read-backs are capped per user instead of growing without limit."
         ],
         "kind": "fixed"
       },
       {
         "items": [
-          "Security fixes (medium): failed attempts on connected-assistant access are counted towards a block, and blocked addresses get a short, fixed answer."
+          "Security fixes (medium): messages between the parts of a larger system are now signed, including their heartbeats, and rejected messages are counted. Update all nodes together.",
+          "Security fixes (medium): connected-assistant actions that change presence need a confirmation and have a daily limit, assistant tools that read data back are limited per user, and tools exposed to assistants can only be re-pointed by the owner.",
+          "Security fixes (medium): phone client certificates can be required to name the phone they are bound to, and a vendor support sign-in is valid for one minute and only once.",
+          "Security fixes (low): assistant event webhooks refuse private destinations, database checks verify the server address and check the server address more strictly, and parsing of uploaded data is bounded."
         ],
         "kind": "security"
       }
     ],
     "security": "medium",
-    "summary": "This update stops the automatic address blocking from blocking people who did nothing wrong, and explains a block when it happens.",
-    "version": "1.1.11+20261208212646.2c84c25"
+    "summary": "This update makes call flows much more capable (parallel steps, shared variables, typed data, test cases and a live view of runs), gives desk phones a large set of new settings, adds connected-assistant streaming, and strengthens call-center privacy and security.",
+    "version": "1.1.12+20261210234401.e7d446d"
   },
   "notes_url": "https://github.com/ilinaya/mpbx-releases/blob/main/nightly/NOTES.md",
   "ports": [
@@ -201,9 +238,9 @@
     "valkey": "7.2"
   },
   "schema": {
-    "clickhouse": 20270301200100,
-    "postgres": 20270304100000
+    "clickhouse": 20270302100100,
+    "postgres": 20270316100000
   },
   "upgrade_from": [],
-  "version": "1.1.11+20261208212646.2c84c25"
+  "version": "1.1.12+20261210234401.e7d446d"
 }
