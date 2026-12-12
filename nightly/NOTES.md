@@ -1,10 +1,58 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.12+20261210234401.e7d446d (2026-12-10)
+## 1.1.12+20261212074330.469dc5a (2026-12-12)
+
+This update brings a new flow designer layout and a much more capable flow engine, a spoken post-call survey, time-off and shift-swap requests, safer remote offices with an address for urgent calls, a Wear OS watch app, new iPhone Live Activities, widgets and Siri shortcuts, new software libraries and Terraform resources, and a more careful installer.
+
+### New
+
+- **A new look for the flow designer.** Flows are laid out left to right on their own, every exit of a step is a clearly marked port (failures and time-outs carry a symbol and a dashed line, never colour alone), and one top bar holds Undo, Redo, Test a call, Check, Save and Publish, with the rest under More. Step settings open in their own panel, and the flow name is edited in place with autosave.
+- **Flow designer dock and pickers.** A bottom dock holds Problems, Test a call and Executions, and a past run shows where it stopped. Pickers for currency, time zone, language, voice and meeting start accept only valid values, and **New flow** opens one sheet where you choose what starts the flow.
+- **Executions page for flows.** A page lists every run of every flow, so a past run can be found and opened.
+- **Named exits in flows.** Steps can name each of their outcomes (for example answered, busy, no answer, failed) and send every one to its own next step. Publishing checks that every required outcome leads somewhere.
+- **Flows can return results.** A flow can declare outputs and end with a Return step, and the flow that started it reads the results. A flow can also own its own variables, kept per company, listed under Global variables and protected from edits there.
+- **Pick things from lists, checked on publish.** Queues, users, SMS numbers, data tables, campaigns, chat rooms, credentials, AI providers, currencies, time zones and more are chosen from a searchable list in the designer, and publishing refuses a flow that points at something that no longer exists.
+- **Webhook flows can answer the caller.** A web address of a flow can accept GET, POST, PUT, PATCH or DELETE and, in synchronous mode, reply with a status, a type and a body that a Respond step builds. The request method, query and path are available to the flow.
+- **Hash, sign and verify inside a flow.** New steps compute hashes, create unique ids, sign and verify messages, read and verify signed tokens, and limit how often something may run. Secrets stay on the server and are never shown in a flow.
+- **Place and control calls from event flows.** An event flow can call someone as a user (or ring a group or queue first), wait for the answer and branch on busy, no answer, rejected or failed. It can also hang up, hold, resume, transfer or park a live call. Calls to expensive destinations stay behind the toll-fraud protection.
+- **Flows for queues.** A queue can run a flow when a caller enters, every few seconds while the caller waits, and after a waiting caller hangs up. Overflow and exit-key choices can also start a flow. A queue flow can never delay the caller: a slow or failing flow is simply skipped.
+- **An SMS number can hand every incoming text to a flow.** STOP and similar keywords are still answered first, and a loop guard stops automatic replies from bouncing back and forth.
+- **Text in flow variables is kept as typed** and is escaped where it is used, so special characters in names and numbers no longer break a step.
+- **Flow history is kept for a long time.** Finished runs of flows are stored in the reporting database when it is configured, with a fallback when it is not. Only the path of a run is kept, never the contents of messages.
+- **Spoken post-call survey.** A queue survey can be asked by voice instead of by text message: when the agent hangs up, the caller stays on the line and answers with the keypad. Choose it with the new Delivery setting on the survey form.
+- **Time-off and shift-swap requests.** Agents can ask for time off or a shift swap, and a supervisor approves or declines, with a note, in the workforce planner. A request cannot be decided by the person who made it, and connected assistants can list and answer requests with a confirmation.
+- **Remote-office address for urgent calls and limited-service message.** A branch node can carry a street address, and the urgent call it sends to the site's local gateway carries that location. When the link to the main system is down, a caller who dials a number that cannot be served hears a short limited-service message. Urgent calls are always sent to the local gateway first and never get the message.
+- **Desk phones: update window and keypad lock.** Set a company-wide time window for firmware updates and restarts on Yealink phones, start a firmware job at a chosen time or when the window opens, and nudge a phone to restart inside the window. A new Lock-down section sets the Snom keypad lock.
+- **TR-069 phones behind NAT.** Phones that cannot be reached directly can be woken up with a UDP request, report more often while a change is waiting, and any node can answer a phone's sign-in challenge.
+- **MonoPhone for Wear OS.** A watch app with a ringing alert, an ongoing-call chip, an always-on call screen and crown volume, a call and screened-call assistant, push-to-talk through the phone, voicemail playback, chat history, voice notes and directory search, and a Talk and assistant tile with new complications. Calls are opened only through signed links.
+- **MonoPhone for iPhone: Live Activities, widgets and Siri.** A Live Activity for the active call and a queue Live Activity for supervisors that stays up to date, widgets with call back, a queue choice and clear stale states, and new Siri and Shortcuts actions: open voicemail, call back a missed call, start a message draft (it never sends by itself), join push-to-talk without talking, and set availability. Siri phrases are available in all nine languages.
+- **Lock-screen privacy for push notifications.** A company setting decides whether a notification on a locked phone shows who is calling and message text, or only a neutral alert.
+- **SDKs and Terraform provider (preview).** Go and Rust client libraries were added next to the existing ones, each with its own version number and a check against the server's minimum version. The Terraform provider gained resources for roles, IVR menus and holiday sets with matching lookups, write-only arguments for passwords and PINs so secrets are never kept in the state, and a generator that turns an existing company into import blocks. A new guide in the documentation shows how to use them.
+- **Live agent assist (foundation, off by default).** The groundwork for live suggestions during a call: a transcript hub per call, a live usage meter with per-company limits, answers that cite the knowledge base and are checked for invented figures, consent rules by country with a console API, and a recording pause that also stops the live stream while card details are spoken. Nothing is active until it is switched on in the company policy and the licence.
+- **Live agent assist: feedback, compliance checklist and wrap-up.** Agents can rate each suggestion card, a live checklist follows a call against the required wording and records the result, and after the call a wrap-up draft is prepared for the agent to confirm and is deleted on schedule.
+- **Flow template gallery (early access).** Browse a catalogue of signed flow packages, install one as a draft that is bound only to your own queues and numbers, and upgrade it later with a three-way merge that keeps your own changes. Partners can publish packages for review, and the vendor can withdraw a package at any time. The catalogue appears once the first packages are published.
+- **Gallery console, assistant tools and public pages.** The console has a gallery page for browsing, installing a draft and previewing an upgrade. Assistants can do the same without ever publishing, and public pages describe the gallery for customers, partners and operators.
+
+### Improved
+
+- **The installer is more careful.** It writes an install log, explains Docker problems one by one (not installed, stopped, no permission, too old), refuses unsupported processors before changing anything, names the program that holds a busy port, downloads images in clear steps, and detects data left over from an earlier install before anything is written. Deleting leftover data needs the host name to be typed. The recovery key no longer appears in start-up logs.
+- **Calls that were resumed after a hold** pass touch-tone digits from the API and from the caller again.
+- **Exporting and importing flows keeps schedules and departments** as references to the target system instead of copied identifiers, so a flow moves between companies and into the gallery cleanly.
+
+### Fixed
+
+- The Wear OS call notification no longer fails on the newest Android version.
+- Two long workforce lists were loaded without paging and now page correctly.
+- The console trigger list now offers text messages as a trigger for the matching flows.
+- A call-flow reference list shows a proper sample in the API documentation.
+
+## Earlier releases
+
+### 1.1.12+20261210234401.e7d446d (2026-12-10)
 
 This update makes call flows much more capable (parallel steps, shared variables, typed data, test cases and a live view of runs), gives desk phones a large set of new settings, adds connected-assistant streaming, and strengthens call-center privacy and security.
 
-### New
+#### New
 
 - **Parallel steps in call flows.** A flow can now start several branches at once and continue when they finish, or when enough of them have answered, with a fork and join in the designer. It works in call flows and in event flows, and a flow can run other flows in parallel.
 - **Global variables.** Values shared by all your flows (counters, switches, settings) with a new page in the console and an API. Changes are audited and values marked secret stay masked.
@@ -28,7 +76,7 @@ This update makes call flows much more capable (parallel steps, shared variables
 - **Security keys.** Administrators can restrict which security-key models may be registered as passkeys.
 - **SAML.** Sign-in requests to your identity provider can be signed.
 
-### Improved
+#### Improved
 
 - **Adherence counts pauses correctly.** Pauses taken inside working time no longer lower an agent's adherence. The adherence rows gain `present_min` (the time the agent was present, with productive pauses included) and the adherence is measured on it, and `logged_in_min` stays the raw login time.
 - **Call-center privacy.** While agent names are hidden, queue and skill member lists, reports, worst-call lists and survey and quality comments show pseudonyms. Small groups are not reported, pause times are rounded, and outside numbers are masked unless the reader may see all call history. Pseudonyms can be renewed with one button, and the pause-alert limit and privacy lock can be changed only by the owner.
@@ -46,20 +94,18 @@ This update makes call flows much more capable (parallel steps, shared variables
 - **iOS.** MonoPhone's multitasking camera is requested without freezing the screen.
 - **Public pages.** Each documentation page has its own share image, and error-code pages were refreshed.
 
-### Fixed
+#### Fixed
 
 - Rolling back a flow, installing a flow template and applying configuration as code now check the same permissions as editing the flow.
 - The licence administration area asks for the current version of a record before changing it.
 - Connected-assistant read-backs are capped per user instead of growing without limit.
 
-### Security
+#### Security
 
 - Security fixes (medium): messages between the parts of a larger system are now signed, including their heartbeats, and rejected messages are counted. Update all nodes together.
 - Security fixes (medium): connected-assistant actions that change presence need a confirmation and have a daily limit, assistant tools that read data back are limited per user, and tools exposed to assistants can only be re-pointed by the owner.
 - Security fixes (medium): phone client certificates can be required to name the phone they are bound to, and a vendor support sign-in is valid for one minute and only once.
 - Security fixes (low): assistant event webhooks refuse private destinations, database checks verify the server address and check the server address more strictly, and parsing of uploaded data is bounded.
-
-## Earlier releases
 
 ### 1.1.11+20261208212646.2c84c25 (2026-12-08)
 
@@ -1024,72 +1070,16 @@ Export jobs to your own storage, Ask your PBX, proactive health warnings, push-t
 - Admin and supervisor recordings downloaded but did not play in MonoPhone; they now play, whatever the audio format.
 - Admin and role alert notifications did not reach phones and browsers; they arrive again.
 
-### 1.0.0+20261115124700.1859804 (2026-11-14)
-
-Live call triggers, custom statuses and a personal blocklist, chat retention with legal hold and export, executives with assistants, door phones, number porting, caller-ID names, an AI admin copilot and a simpler chat and Messages screen in MonoPhone.
-
-#### New
-
-- **Live call triggers.** Admin, AI, Live call triggers: when a phrase or topic comes up on a live call, alert supervisors, post in chat, send a webhook event, add a CRM note, open a helpdesk ticket, tag the call or show a hint to the person on the call. Six ready-made triggers in nine languages are enabled with one click, and a tester shows what would fire on typed or spoken text. Never stores what was said; needs live assist with a speech provider.
-- **Custom status.** Make a status of your own with a text of up to 60 characters, an emoji, a colour (available, away or busy) and an automatic end (30 minutes, 1 hour, 4 hours, today or this week). Colleagues see it in Team, in presence and in chat headers, and it can carry forwarding rules like any other status. In MonoPhone and the console.
-- **Blocklist for calls and SMS.** Block or silence a number, a prefix or withheld numbers, for calls, SMS or both, optionally until a set time. A blocked caller hears rejected, busy or not in service; a silenced call goes straight to voicemail. Block from Recents or Contacts. Each user's list is their own.
-- **Executives and assistants.** Admin, Calls and routing, Executives and assistants: an assistant screens the calls of an executive (outside callers only, or every caller), with a private line of numbers that always ring the executive. Assistants can set the executive's Do not disturb and forwarding when allowed.
-- **Door phones.** Admin, Calls and routing, Door phones: SIP door stations ring people inside, show a still image of the camera and open the door with a key press in the call or a relay, also from the Open button in MonoPhone. An office-hours schedule decides when they ring.
-- **Chat retention, legal hold and export.** Admin, Chat retention: a company retention period with the shortest and longest period a chat may set, and whether group owners and admins may set their own. Place a legal hold on a chat or a person (nothing is deleted while it lasts) and export a chat as PDF, JSON or ZIP with its attachments. Members see the period in force and any hold in the console and in MonoPhone.
-- **Number porting.** Admin, Calls and routing, DIDs, Number porting: keep a port request in one place (numbers, account at the old carrier, the signed letter of authorisation, dates and carrier answers) with reminders. On the confirmed date the numbers join the chosen trunk by themselves.
-- **Caller-ID names.** Admin, Calls and routing, DIDs, Caller names: the name each of your numbers shows on outgoing calls, and names for incoming outside callers looked up in the directory, company contacts and other sources.
-- **Recording policies and card-payment pause.** Admin, Recording: policies per company, site, extension, user, queue, number or trunk, with never, on demand and a percentage of calls. Pausing for a card payment can also hide the keys pressed while the recording is paused.
-- **Storage compliance.** Admin, Backups, Storage status: one page for the backup state, extra backup copies on other storage destinations with their own schedule and retention, write-once storage and legal hold, signed manifests that prove a backup is unchanged, and alerts when a backup fails or is late. Also in MonoPhone's admin status.
-- **AI admin copilot.** AI, Admin copilot in the console, and Settings, Admin, Copilot in MonoPhone: configure and troubleshoot the PBX in plain language. It looks things up with your permissions, shows every change as a preview before you apply it, logs it in the audit log and undoes a whole change set in one step. Uses your company's own AI model.
-- **PBX updates in MonoPhone.** Settings, Admin, PBX updates: the installed version, Check for updates, the What's new notes of every newer version, and Install update with progress, for administrators with the matching permission.
-- **Rich chat notifications.** Chat notifications on iPhone, iPad, Mac and Android show the sender's name and photo and are grouped per chat. Notifications never carry the message text through the push service.
-- **Better browser notifications.** Answer or decline a ringing call and reply to a chat message from the browser notification; one counted notification per chat and per SMS conversation; the sender's initials as the icon; admin alerts named by kind that open the right page. On iPhone and iPad, Safari shows how to add the web phone to the Home Screen.
-- **Hours for one date.** Office-hours schedules can have different hours for a single date. In MonoPhone, changing Today's hours applies to today only by default.
-- **Password reset by e-mail.** Admin, Users: Send password reset mails a single-use link valid for one day. Also in MonoPhone's admin user page.
-
-#### Improved
-
-- **One kind of chat.** A chat is now a direct message or a group. A group has two plain settings: Who can post (everyone or only admins) and Who can join (invited people only, anyone can ask to join, or anyone in the company). New groups take a name, photo and description. One list with All, Unread, Groups and Direct filters, and error messages that say what went wrong where it happened.
-- **New Messages screen in MonoPhone.** A lean header with only New and a menu, one search field, one row of small filters, Archived chats folded into one row at the top, Mark all as read, and a clear reason when team chat is not available.
-- **Admin and Supervisor menus in MonoPhone.** Both sections now open a side menu from the menu button or an edge swipe, with grouped entries, badges for counts and Back to MonoPhone at the bottom. Tablets show the Supervisor menu as a side list.
-- **Contact and call details in MonoPhone.** Actions are shown as tiles that wrap instead of being cut, list rows keep only the Call button and open the details on tap, colleague and contact details list recent calls with that person, and About shows the version with Check for updates on one tile. MonoPhone also works better with older PBX versions.
-- **Finish setup box.** While setup steps remain, a box at the top of the admin home shows how many are left and continues with the next one. It can be collapsed, or hidden for the whole company.
-- **Call flow editor.** A palette of components grouped by kind sits next to the canvas. Remove a node with its ×, the Delete key or Delete node (with a confirmation when it has connections, and undo), and a click on a node opens its properties.
-- **Call pull is clearer.** Dialling `*85` when there is no call to pull now says "No call to pull" instead of reporting an unknown feature code, and MonoPhone shows the pull button only when one of your calls can be pulled.
-- **Integrations page.** Admin, Integrations shows a searchable list next to the details of the selected integration: what it does, the data it reads and writes, its permissions and settings. The install form puts required fields first and masks stored secrets.
-- **Single sign-on.** While single sign-on is required, accounts without a system role are given no password, and the sign-in pages say so. Accounts created on first sign-in get an extension from a range you choose, SAML group claims can also set the department, and identity providers with ECDSA keys are supported.
-- **Sites.** A new phone joins its user's site, or the site whose network it is provisioned from. A site you choose by hand is kept.
-- **Web phone ringing and closing.** Outgoing calls in the web phone play a ringback tone until answered (or the network's own tones), the ring volume can be set, and an × closes the phone. During a call it asks whether to keep the call in the background or hang up, and never hangs up by itself.
-- **MonoPhone polish.** Opening the Admin section asks only for your passkey when you have one, with no separate password. Chat and SMS headers show the other person's photo or the group picture, Team shows a colleague's custom status emoji on their photo, and keypad tones moved to Advanced settings.
-- **BI feed ready out of the box.** Admin, BI feed: the feed is set up by the installer and the updater, so you only create a BI user; no server settings to edit.
-- **Toll-fraud limits per calling profile.** Calling profiles can set their own limit on simultaneous international calls and calls per hour at night.
-- **Dialer campaigns.** A compliance page per campaign shows calling-window checks and the abandoned-call rate; contacts can be edited and imported from a file, and opt-outs imported from CSV.
-- **API changes.** On chat message tasks the field `external_key` is now `external_ref`. Chat lists (mentions, starred messages, threads, the Shared tab, reactions, scheduled messages, reminders) are paged with `cursor` and `next_cursor`; the `before` and `before_seq` parameters were removed. Following threads, starring, chat settings, company chat controls, poll votes, scheduled messages and reminders now require `If-Match` when changed, and their answers carry a `version`. Update scripts and integrations that use these.
-
-#### Fixed
-
-- SIP trace now captures calls made from MonoPhone and the web phone on installs where the console and the call engine run on separate servers; such traces showed no calls before.
-- Install update in Admin, Updates showed the previous update as already installed and stopped; it now shows the progress of the new one at once.
-- MonoPhone: Make default now switches the line, the keypad and outgoing calls to that account at once and is remembered at the next start. It is shown only when the phone has more than one account.
-- Backups failed on installs updated to the version with sites; they run again.
-- Profile photos uploaded from MonoPhone showed as broken images in the console.
-- MonoPhone: call recordings and voicemail in the Admin and Supervisor sections now play on iPhone and Android, from the loudspeaker, and an error says exactly why a file cannot be played.
-- MonoPhone: a phone set up with a setup code no longer asks for a password sign-in.
-
-#### Security
-
-- Security fixes (low): sign-in and account protection, and data separation between companies.
-
 ---
 
-Latest build: `1.1.12+20261210234401.e7d446d` (commit `e7d446d`), published 2026-12-11T01:11:26Z.
+Latest build: `1.1.12+20261212074330.469dc5a` (commit `469dc5a`), published 2026-12-12T18:45:36Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:22b9424789533b73995616802ac033ffb45f08c7644d4c533bf2a48fa71d7c39
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:524a1d37e2e180e7b108dccbef65e9e2e2ea33f8def18f24f4a8e3d3d3d64718
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:484c694b8e35b579042cf9a8504bf6de32e687301655f18ec10944cb80a6b6df
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:4ecc8f1c6d97dcc406ea217be6648659e7e09d95d3b824517e375c759e48c5f9
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:292b4cc6aee8412da2b581f9a6274635f218fc2d33a7d8176f3d248443a31077
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:ed7e7f0506e3c11b0c22e4cda38c740409458dc001305f90a738862d78053bbf
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:c9c1ab6a1582dbf912b51621383658692d8d99724865282c7ae55250058593ce
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:1ea41d23684a977c6913c15083dd953006b9032a171c185f0b23f61367b74760
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:7121c207171bc711d3562e99d873314283362e95c8df41caa121681fdf43b6a6
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:80d6cd777609fbf7e3dccf9d38aa1bd039ea574fe71111094c9dcbce2aac2b61
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
