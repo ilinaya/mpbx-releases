@@ -1,10 +1,44 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.12+20261212074330.469dc5a (2026-12-12)
+## 1.1.13+20261215144929.e620a0c (2026-12-15)
+
+This update makes Google AI a one-step setup, makes the flow designer easier to edit, adds a clearer AI assistant status, a single Settings menu and a tested e-mail provider page, brings 15 new flow templates, and keeps your server disk tidy after upgrades.
+
+### New
+
+- **Google AI in one step.** A new Google (Vertex AI) preset in Settings, AI creates both the language-model provider and Google Cloud Speech from one saved service account. The address is built from the project named in the key, and you can choose the Global, EU or US location.
+- **Models come from the provider.** Every model is chosen from a list loaded from the provider itself, with recommended models first. Choosing a model checks it at once, and the server refuses models that do not fit the provider, so a wrong model can no longer be saved. Each provider has Test connection, Test model, List models and Test voices buttons with a plain sentence about the result.
+- **Connect, move and disconnect steps in the flow designer.** Drag from an exit onto any existing step to connect it, drag the end of a wire to move it, and remove it with the Disconnect button or the Delete key. Everything also works from the keyboard and with a screen reader, and each change is one undo step.
+- **Choose secrets from a list in flows.** Header values of the web lookup step and the IVR digit check use a searchable list of stored secrets (names only, never values), with a Create new secret option. A secret that was deleted or renamed is flagged on the step and blocks publishing until it is fixed.
+- **15 new flow templates.** Sales and support menu, queue overflow, callback request, VIP lookup in your CRM, executive gatekeeper, on-call escalation, blocklist announcement, satisfaction survey, holiday closure with an urgent line, sales lead capture, ring group fallback, language queues, dial by name, and two after-hours templates (voicemail notification and on-call forwarding).
+- **Send a test e-mail from the provider page.** Test the e-mail provider with the values you have typed, before saving. The result shows each step (address lookup, connection, encryption, sign-in) and can send a test message to you.
+- **AI assistant status card.** The Copilot page now says exactly why the assistant is not available (AI not set up, no model, off, budget reached, private mode, or missing permission) and gives a button that opens the right settings page. When it is ready it offers starter questions for administrators and for other users.
+
+### Improved
+
+- **One Settings menu everywhere.** The same menu now appears on every Settings page, and only the current entry changes. The Calling pages moved from `/settings/telephony` to `/settings/calling`; old links and bookmarks still work.
+- **E-mail provider page redesigned.** Clearer layout for region, switches and sign-in choices, one unsaved-changes indicator, and removing a provider now asks for confirmation in a separate danger zone.
+- **Flows start in the latest format.** New flows, templates, gallery installs and imports use the newest flow format, so there is no upgrade message on new flows. An older flow gets a single offer to upgrade in one undoable step.
+- **All existing flow templates updated.** Every template now uses the newest format, and calls are answered before the first spoken or played step.
+- **Clearer Google errors.** Messages say which provider to choose first, show the upstream status and reason, and no longer reduce a failure to "Some of the values are not valid".
+- **Clearer AI assistant errors.** Questions to the assistant now report separately when AI is off, not set up, over budget, failed at the provider or refused the model.
+- **Old images are removed after an upgrade.** After a successful upgrade the updater deletes unused older images, keeping the current and one previous release, and reports how much space it freed.
+- **Early disk warning.** A new warning alert appears when free disk space drops below 20 percent, before the existing critical alert at 10 percent.
+
+### Fixed
+
+- **Gemini 3 tool calls.** Assistants and voice agents using Gemini 3 models now keep working across several steps of a conversation.
+- **Empty AI answers.** Empty replies from Gemini models are handled, and a reply cut short by the output limit now says so clearly.
+- **AI oversight page error.** The AI oversight summary and its CSV export no longer fail with a database error.
+- **The first step of a flow can no longer be deleted** by any route (keyboard, menu, undo or API), and a draft without a first step is refused instead of being saved.
+
+## Earlier releases
+
+### 1.1.12+20261212074330.469dc5a (2026-12-12)
 
 This update brings a new flow designer layout and a much more capable flow engine, a spoken post-call survey, time-off and shift-swap requests, safer remote offices with an address for urgent calls, a Wear OS watch app, new iPhone Live Activities, widgets and Siri shortcuts, new software libraries and Terraform resources, and a more careful installer.
 
-### New
+#### New
 
 - **A new look for the flow designer.** Flows are laid out left to right on their own, every exit of a step is a clearly marked port (failures and time-outs carry a symbol and a dashed line, never colour alone), and one top bar holds Undo, Redo, Test a call, Check, Save and Publish, with the rest under More. Step settings open in their own panel, and the flow name is edited in place with autosave.
 - **Flow designer dock and pickers.** A bottom dock holds Problems, Test a call and Executions, and a past run shows where it stopped. Pickers for currency, time zone, language, voice and meeting start accept only valid values, and **New flow** opens one sheet where you choose what starts the flow.
@@ -33,20 +67,18 @@ This update brings a new flow designer layout and a much more capable flow engin
 - **Flow template gallery (early access).** Browse a catalogue of signed flow packages, install one as a draft that is bound only to your own queues and numbers, and upgrade it later with a three-way merge that keeps your own changes. Partners can publish packages for review, and the vendor can withdraw a package at any time. The catalogue appears once the first packages are published.
 - **Gallery console, assistant tools and public pages.** The console has a gallery page for browsing, installing a draft and previewing an upgrade. Assistants can do the same without ever publishing, and public pages describe the gallery for customers, partners and operators.
 
-### Improved
+#### Improved
 
 - **The installer is more careful.** It writes an install log, explains Docker problems one by one (not installed, stopped, no permission, too old), refuses unsupported processors before changing anything, names the program that holds a busy port, downloads images in clear steps, and detects data left over from an earlier install before anything is written. Deleting leftover data needs the host name to be typed. The recovery key no longer appears in start-up logs.
 - **Calls that were resumed after a hold** pass touch-tone digits from the API and from the caller again.
 - **Exporting and importing flows keeps schedules and departments** as references to the target system instead of copied identifiers, so a flow moves between companies and into the gallery cleanly.
 
-### Fixed
+#### Fixed
 
 - The Wear OS call notification no longer fails on the newest Android version.
 - Two long workforce lists were loaded without paging and now page correctly.
 - The console trigger list now offers text messages as a trigger for the matching flows.
 - A call-flow reference list shows a proper sample in the API documentation.
-
-## Earlier releases
 
 ### 1.1.12+20261210234401.e7d446d (2026-12-10)
 
@@ -1016,70 +1048,16 @@ A corrective update: installs that took the morning update can update again, and
 - **One invitation sets up up to 10 phones.** A setup QR code, link or code can now be used up to 10 times while it is valid; each use sets up its own device. Signing out on one phone no longer ends the invitation. Ending it is still possible: an administrator revokes it, the user is removed, or the user answers "That wasn't me". The console shows how many more devices the current invitation can set up, and an invitation used 10 times says so clearly.
 - **Platform clean-ups** from the follow-up list, including storage export resume and setup preferences used across the console and the app.
 
-### 1.0.0+20261115195754.33fcc19 (2026-11-15)
-
-Export jobs to your own storage, Ask your PBX, proactive health warnings, push-to-talk channels, an AI call assistant, contact-center skills, quality reviews and surveys, reseller partners, eSIMs in MonoPhone and the console, on-device AI and a refreshed look in MonoPhone, and many fixes.
-
-#### New
-
-- **Export jobs.** Admin, Connections, Export jobs: copy recordings, voicemail, call history, team chat with its files, transcripts with AI summaries, SMS and channel messages, the audit log, faxes and reports to one of your storage destinations, once or on a schedule. Choose the folder and file names from templates, audio as WAV or Ogg Opus, tables as CSV, JSONL or Parquet, optionally compressed. Every file is checked after upload and each run leaves a manifest of what it wrote. Install-wide jobs are under Admin, System, Backups.
-- **Call the customer of a delivery order.** In the inbox, Call customer on a delivery conversation calls the customer through the PBX, in the console and in MonoPhone.
-- **Ask your PBX.** Contact center, Ask your PBX: ask about your calls in plain language and get the answer as numbers and a chart, with the question that ran shown. Save questions, pin them to the dashboard and have them mailed on a schedule. Department supervisors see only their own departments. Uses your company's own AI model.
-- **Proactive health.** Logs, Health: early warnings for trunks that degrade or keep losing registration, disks filling fast, late backups and drops in call quality, each with what to do and one-click fixes where possible. The dashboard shows the three most important items; system administrators get an install-wide report.
-- **Push-to-talk channels.** Channels for a list of people, a department or a team chat group, with talker, listener and supervisor roles, one speaker at a time, a talk limit, supervisor take-over and optional recordings. Members' phones are woken when someone talks. Talking from MonoPhone comes with the app update that supports it.
-- **Push-to-talk voice notes in chat.** A finished push-to-talk message can be kept as a voice note in the channel's chat group, marked with the channel and time. Chat recordings show a live waveform while you record, and you can pick a place on the map to share.
-- **AI call assistant.** When you do not answer within the set time, the assistant can take the call, ask the caller who they are and why they call, and then put them through with a whisper, take a voicemail, transfer to a colleague or block the call. VIPs, colleagues and your own devices skip it; an executive's human assistant is tried first. It is also a step in call flows. It follows the caller into nine languages, the disclosure line is optional, and Admin, AI, Usage shows the estimated cost per day.
-- **Agent skills.** Calls and routing, Agent skills: named skills with levels per agent and skill requirements per queue, with a coverage report. Agents without a required skill are not rung.
-- **Quality reviews.** Score calls by hand with the same scorecard as the AI, compare manual and AI scores per agent and week, run calibration sessions, and let agents read and acknowledge their own reviews.
-- **Post-call surveys.** Calls and routing, Post-call surveys: send a short satisfaction or recommendation survey by text message after a queue call, answered on a simple page without sign-in. Results per survey, queue and agent, and alerts on low scores.
-- **Wallboard and kiosk widgets.** Kiosk widgets with their own queues and service-level thresholds, and per-user widgets and team queues on the wallboard.
-- **Reseller partners.** Admin, System, Companies, Partners: partners with their own portal to create and manage their companies within a seat allocation, with branding, a usage report and support access that the company approves, declines or revokes on its Support access page.
-- **Company templates.** Admin, System, Companies, Templates: create a company, its first administrator and its whole starting setup from a versioned template in one step.
-- **eSIMs for users.** MonoPhone Settings, My eSIMs and the console's My eSIMs show the eSIMs on your own extensions with the data left, and install one on the phone, by QR code or by activation code. Administrators assign eSIMs to users, send install links, issue them again or revoke them on the new eSIM assignments page.
-- **Automation triggers and limits.** Automations can start from a live call trigger, from their own web address (webhook) or on a schedule, and can be run now by hand. Each company has limits on runs, and administrators are alerted when one is reached.
-- **On-device AI in MonoPhone.** On supported iPhones and Android phones: summaries, suggested replies and Show in my language, with no text leaving the phone and no AI cost on the server.
-- **Liquid Glass look in MonoPhone.** A floating glass tab bar and sheets on the newest iOS and macOS, a classic translucent bar on older iOS, an opaque version with Reduce Transparency, and a Material 3 look on Android.
-- **Android contacts, files and watch.** Colleagues can appear in Android Contacts (Settings, off by default). Recordings, voicemail and chat files can be saved to Files. Wear OS shows presence and unread chats with quick replies, and an On a call widget is available on Android.
-- **Company blocklist in MonoPhone.** Settings, Admin, Blocklist: view, add, change and remove the company's blocked numbers and prefixes from the phone.
-- **Voice one-time codes and translation defaults.** One-time codes can be sent by a voice call that reads the code. AI, AI agents, Live translation sets default caller and agent languages per queue, optionally from the caller's country, and can speak the agent's translated sentences into the call. Transcripts can be read translated into your language.
-
-#### Improved
-
-- **Inbox attachments.** The console and MonoPhone say what each channel can send as a file, send other kinds as a link, and hide the file button where a channel takes neither. Videos in the MonoPhone inbox play full screen.
-- **Jira issues from chat.** An issue created from a chat gets an AI summary when call summaries are switched on.
-- **Console navigation.** Admin settings pages are gathered in one Settings area grouped by category (Company, Telephony, Users and security, Integrations, AI, Storage and compliance, System), with an All settings overview. A menu entry with sub-items now only folds and unfolds; its page is the first sub-item. Every page keeps its address.
-- **Notifications in MonoPhone.** Chat and SMS notifications can show the start of the message when your company allows it. Missed calls offer Call back and Message, are grouped, and call notifications show the number and a short Call ended note.
-- **Call screen.** Transfer and Move to another device are under a More button on the MonoPhone call screen, next to Record, Captions and Park. When a call cannot use them they are greyed out with the reason.
-- **Sign-in.** In MonoPhone and the console, passkey and single sign-on are under More sign-in options below the main Sign in, shown only when the PBX offers them, and the last method you used is remembered.
-- **Chat in the console.** Photos or initials everywhere in chat, a compact conversation header with Call and a menu, and Shared shown only when there is something shared. The quiet-hours time zone is a searchable list.
-- **Chat in MonoPhone.** A lean header with only Call and a menu; tap the photo or name for the person's or group's details. Photos that failed to load are tried again, and groups show their picture in the lists.
-- **Create Jira issue.** In the inbox, call details and voicemail details, in MonoPhone and the console, the button shows only when Jira is connected and you may create issues.
-- **Settings in the console.** Settings has five tabs: Profile (where you can now change your photo), Calls and devices, Notifications, Privacy and security, and Language and display. Old addresses still work.
-- **Test connection.** Test on an installed integration now checks an integration in four steps (settings, reachability, read access and AI tools) and gives a hint to fix each failure.
-- **AI knowledge and receptionist.** Knowledge-base limits are company settings, shown with the current use. A website can be crawled again on demand with a list of what changed. Call history shows a quality panel, and a compliance miss can raise an alert.
-- **Hand-over summary.** The web phone and MonoPhone show the AI agent's hand-over note on a ringing and an answered call.
-- **Admin alerts on phones.** Tapping an admin or role alert in MonoPhone opens the matching alert page. Recents shows contact names, and chat forwards keep their images.
-- **API changes: new endpoints.** Ask your PBX, health reports, push-to-talk channels, agent skills, quality reviews, post-call surveys, reseller partners and support access, company templates, eSIM assignments and installs, automation quotas, webhooks and run now, AI knowledge limits, translation defaults per queue, receptionist re-crawl and translated transcripts.
-- **API changes: existing endpoints.** Test connection answers also list the steps. Chat messages carry an optional `ptt` field for push-to-talk voice notes. New chat messages accept `null` for optional fields. All changes are additive; new error codes are listed on the error code pages of the documentation.
-
-#### Fixed
-
-- Sending a location in MonoPhone chat failed with a message about file types; it is sent again, and each failed send now says what went wrong for a photo, file, voice note or location. Chat sheets stay above the keyboard.
-- A MonoPhone setup link stopped working without a reason after the device it was for was removed (for example by signing out of the app). The setup page now says why a link stopped working and what to do.
-- MonoPhone Settings, Executive and assistant showed only Could not load on a PBX without that feature. It now says when the PBX needs an update, shows a friendly message when you are neither, and shows the real error otherwise.
-- Admin and supervisor recordings downloaded but did not play in MonoPhone; they now play, whatever the audio format.
-- Admin and role alert notifications did not reach phones and browsers; they arrive again.
-
 ---
 
-Latest build: `1.1.12+20261212074330.469dc5a` (commit `469dc5a`), published 2026-12-12T18:45:36Z.
+Latest build: `1.1.13+20261215144929.e620a0c` (commit `e620a0c`), published 2026-12-15T17:12:30Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:ed7e7f0506e3c11b0c22e4cda38c740409458dc001305f90a738862d78053bbf
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:c9c1ab6a1582dbf912b51621383658692d8d99724865282c7ae55250058593ce
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:1ea41d23684a977c6913c15083dd953006b9032a171c185f0b23f61367b74760
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:7121c207171bc711d3562e99d873314283362e95c8df41caa121681fdf43b6a6
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:80d6cd777609fbf7e3dccf9d38aa1bd039ea574fe71111094c9dcbce2aac2b61
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:8d442d8cd8d2a4b11647e35d1d0a21cac62a67df6fad212e01dbb40435b35334
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:0ebfa06a6674fbed9ec7960d6ab4779249cd7e60c0bd70df45967dc2e8faa978
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:0ff98c60cdd7a145101df2151c0d7cb23c675699bb9d237505f395e4597062a9
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:d59eb1596d1d7f7902ddd9ae8a142f0790ee657e3f946590d1714488c32fd81f
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:500efb5091eff0ecdd023f19d414124c7ee57b678b57b9e44989c5513f106dbe
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
