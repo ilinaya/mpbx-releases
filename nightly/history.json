@@ -4,6 +4,33 @@
   "releases": [
     {
       "channel": "nightly",
+      "commit": "ca89584",
+      "date": "2026-12-15",
+      "locales": {},
+      "release": "2026-12-15-2",
+      "sections": [
+        {
+          "items": [
+            "**Add DID dialog reworked.** Add one number, a range or several numbers at once (paste a list or a CSV file). Numbers are tidied as you leave the field, and a range shows a preview such as \"This will add 20 numbers: first to last\". Numbers already on any trunk are listed before you save, and Save stays off with the reason.",
+            "**Clearer errors when saving numbers and other settings.** The console now tells a real connection problem apart from a server that is busy or restarting (nothing was saved), a server error (with a reference you can give to support) and a lost answer (the change may or may not have been saved, and the list is reloaded).",
+            "**New warning alert for database connections.** An alert warns you when more than 80 percent of the database connections are in use, before anything fails."
+          ],
+          "kind": "improved"
+        },
+        {
+          "items": [
+            "**Upgrades no longer fail when the database runs out of connections.** On busy systems an upgrade could fail its self-test and roll back because every database connection was taken. Services now open far fewer connections and release idle ones quickly, the installer raises the database limit to 300 connections, and the upgrade applies this before the new services start. If the database is ever full, the message now says so plainly (\"no free connection slots\") and how many are used, instead of \"database unavailable\".",
+            "**\"Cannot connect to the server\" when saving a number.** Saving in the Add DID dialog no longer shows this message when the real cause was something else."
+          ],
+          "kind": "fixed"
+        }
+      ],
+      "security": null,
+      "summary": "This update fixes upgrades that could fail when the database ran out of connections, adds an early warning for it, and makes adding phone numbers (DIDs) easier and clearer.",
+      "version": "1.1.14+20261215212336.ca89584"
+    },
+    {
+      "channel": "nightly",
       "commit": "e620a0c",
       "date": "2026-12-15",
       "locales": {},
@@ -1447,26 +1474,6 @@
       "security": null,
       "summary": "Automations get a full designer, AI steps and ready-made templates; the AI call assistant reaches every app; setup, meetings, failover and the Android app are better.",
       "version": "1.0.0+20261117104623.86ed40b"
-    },
-    {
-      "channel": "nightly",
-      "commit": "5ef8def",
-      "date": "2026-11-15",
-      "locales": {},
-      "release": "2026-11-15-2",
-      "sections": [
-        {
-          "items": [
-            "**Updating from this morning's version works again.** The previous update was refused on installs that had taken this morning's update (\"the database is newer than the target\"). Nothing was changed by the refused attempt; this update installs normally.",
-            "**One invitation sets up up to 10 phones.** A setup QR code, link or code can now be used up to 10 times while it is valid; each use sets up its own device. Signing out on one phone no longer ends the invitation. Ending it is still possible: an administrator revokes it, the user is removed, or the user answers \"That wasn't me\". The console shows how many more devices the current invitation can set up, and an invitation used 10 times says so clearly.",
-            "**Platform clean-ups** from the follow-up list, including storage export resume and setup preferences used across the console and the app."
-          ],
-          "kind": "fixed"
-        }
-      ],
-      "security": null,
-      "summary": "A corrective update: installs that took the morning update can update again, and one invitation now sets up several phones.",
-      "version": "1.0.0+20261115224006.5ef8def"
     }
   ]
 }

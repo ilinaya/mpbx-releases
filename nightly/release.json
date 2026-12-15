@@ -1,64 +1,45 @@
 {
   "breaking": [],
-  "bundle_file": "bundles/mpbx-bundle-20261215144929-e620a0c.tar.gz",
-  "bundle_sha256": "572530902a9871bcd14537f3aeb9f2f4104c49497cc5a8b575bc28d7e2b13c37",
+  "bundle_file": "bundles/mpbx-bundle-20261215212336-ca89584.tar.gz",
+  "bundle_sha256": "8c0ddee15f830b7aade49c8baa96d488f5205d4141d12b055ba646a429a9026d",
   "channel": "nightly",
-  "commit": "e620a0c",
+  "commit": "ca89584",
   "deprecated": [],
   "format": 1,
   "images": {
-    "MPBX_IMAGE": "ghcr.io/ilinaya/monopbx@sha256:8d442d8cd8d2a4b11647e35d1d0a21cac62a67df6fad212e01dbb40435b35334",
-    "MPBX_MEDIA_IMAGE": "ghcr.io/ilinaya/monopbx-media@sha256:0ff98c60cdd7a145101df2151c0d7cb23c675699bb9d237505f395e4597062a9",
-    "MPBX_OPENVPN_IMAGE": "ghcr.io/ilinaya/monopbx-openvpn@sha256:500efb5091eff0ecdd023f19d414124c7ee57b678b57b9e44989c5513f106dbe",
-    "MPBX_RTPENGINE_IMAGE": "ghcr.io/ilinaya/monopbx-rtpengine@sha256:0ebfa06a6674fbed9ec7960d6ab4779249cd7e60c0bd70df45967dc2e8faa978",
-    "MPBX_UPDATER_IMAGE": "ghcr.io/ilinaya/monopbx-updater@sha256:d59eb1596d1d7f7902ddd9ae8a142f0790ee657e3f946590d1714488c32fd81f"
+    "MPBX_IMAGE": "ghcr.io/ilinaya/monopbx@sha256:41d7a3c3d580e20c58e146b979a139e1dead5a635412bbc1ac7ca38c6d017b53",
+    "MPBX_MEDIA_IMAGE": "ghcr.io/ilinaya/monopbx-media@sha256:4f2250f27b44a7b7d040bb4e18812d42744d2d4d37d1a485b36badfce196ffe9",
+    "MPBX_OPENVPN_IMAGE": "ghcr.io/ilinaya/monopbx-openvpn@sha256:42384f86da991102fae3b531fd58a74cfb56d9c1c038c8646c1c00cec06d1f42",
+    "MPBX_RTPENGINE_IMAGE": "ghcr.io/ilinaya/monopbx-rtpengine@sha256:ed3535c219ae5e360f17eb5c808f14d166a40e5c317f9396cdce59449f29520c",
+    "MPBX_UPDATER_IMAGE": "ghcr.io/ilinaya/monopbx-updater@sha256:960d1b3f38bfc43aaf02e7989ec205cb0ea1d1c70fe46749a551661f0d5f48bd"
   },
   "notes": {
     "channel": "nightly",
-    "commit": "e620a0c",
+    "commit": "ca89584",
     "date": "2026-12-15",
     "locales": {},
-    "markdown": "This update makes Google AI a one-step setup, makes the flow designer easier to edit, adds a clearer AI assistant status, a single Settings menu and a tested e-mail provider page, brings 15 new flow templates, and keeps your server disk tidy after upgrades.\n\n## New\n\n- **Google AI in one step.** A new Google (Vertex AI) preset in Settings, AI creates both the language-model provider and Google Cloud Speech from one saved service account. The address is built from the project named in the key, and you can choose the Global, EU or US location.\n- **Models come from the provider.** Every model is chosen from a list loaded from the provider itself, with recommended models first. Choosing a model checks it at once, and the server refuses models that do not fit the provider, so a wrong model can no longer be saved. Each provider has Test connection, Test model, List models and Test voices buttons with a plain sentence about the result.\n- **Connect, move and disconnect steps in the flow designer.** Drag from an exit onto any existing step to connect it, drag the end of a wire to move it, and remove it with the Disconnect button or the Delete key. Everything also works from the keyboard and with a screen reader, and each change is one undo step.\n- **Choose secrets from a list in flows.** Header values of the web lookup step and the IVR digit check use a searchable list of stored secrets (names only, never values), with a Create new secret option. A secret that was deleted or renamed is flagged on the step and blocks publishing until it is fixed.\n- **15 new flow templates.** Sales and support menu, queue overflow, callback request, VIP lookup in your CRM, executive gatekeeper, on-call escalation, blocklist announcement, satisfaction survey, holiday closure with an urgent line, sales lead capture, ring group fallback, language queues, dial by name, and two after-hours templates (voicemail notification and on-call forwarding).\n- **Send a test e-mail from the provider page.** Test the e-mail provider with the values you have typed, before saving. The result shows each step (address lookup, connection, encryption, sign-in) and can send a test message to you.\n- **AI assistant status card.** The Copilot page now says exactly why the assistant is not available (AI not set up, no model, off, budget reached, private mode, or missing permission) and gives a button that opens the right settings page. When it is ready it offers starter questions for administrators and for other users.\n\n## Improved\n\n- **One Settings menu everywhere.** The same menu now appears on every Settings page, and only the current entry changes. The Calling pages moved from `/settings/telephony` to `/settings/calling`; old links and bookmarks still work.\n- **E-mail provider page redesigned.** Clearer layout for region, switches and sign-in choices, one unsaved-changes indicator, and removing a provider now asks for confirmation in a separate danger zone.\n- **Flows start in the latest format.** New flows, templates, gallery installs and imports use the newest flow format, so there is no upgrade message on new flows. An older flow gets a single offer to upgrade in one undoable step.\n- **All existing flow templates updated.** Every template now uses the newest format, and calls are answered before the first spoken or played step.\n- **Clearer Google errors.** Messages say which provider to choose first, show the upstream status and reason, and no longer reduce a failure to \"Some of the values are not valid\".\n- **Clearer AI assistant errors.** Questions to the assistant now report separately when AI is off, not set up, over budget, failed at the provider or refused the model.\n- **Old images are removed after an upgrade.** After a successful upgrade the updater deletes unused older images, keeping the current and one previous release, and reports how much space it freed.\n- **Early disk warning.** A new warning alert appears when free disk space drops below 20 percent, before the existing critical alert at 10 percent.\n\n## Fixed\n\n- **Gemini 3 tool calls.** Assistants and voice agents using Gemini 3 models now keep working across several steps of a conversation.\n- **Empty AI answers.** Empty replies from Gemini models are handled, and a reply cut short by the output limit now says so clearly.\n- **AI oversight page error.** The AI oversight summary and its CSV export no longer fail with a database error.\n- **The first step of a flow can no longer be deleted** by any route (keyboard, menu, undo or API), and a draft without a first step is refused instead of being saved.\n",
-    "release": "2026-12-15",
+    "markdown": "This update fixes upgrades that could fail when the database ran out of connections, adds an early warning for it, and makes adding phone numbers (DIDs) easier and clearer.\n\n## Improved\n\n- **Add DID dialog reworked.** Add one number, a range or several numbers at once (paste a list or a CSV file). Numbers are tidied as you leave the field, and a range shows a preview such as \"This will add 20 numbers: first to last\". Numbers already on any trunk are listed before you save, and Save stays off with the reason.\n- **Clearer errors when saving numbers and other settings.** The console now tells a real connection problem apart from a server that is busy or restarting (nothing was saved), a server error (with a reference you can give to support) and a lost answer (the change may or may not have been saved, and the list is reloaded).\n- **New warning alert for database connections.** An alert warns you when more than 80 percent of the database connections are in use, before anything fails.\n\n## Fixed\n\n- **Upgrades no longer fail when the database runs out of connections.** On busy systems an upgrade could fail its self-test and roll back because every database connection was taken. Services now open far fewer connections and release idle ones quickly, the installer raises the database limit to 300 connections, and the upgrade applies this before the new services start. If the database is ever full, the message now says so plainly (\"no free connection slots\") and how many are used, instead of \"database unavailable\".\n- **\"Cannot connect to the server\" when saving a number.** Saving in the Add DID dialog no longer shows this message when the real cause was something else.\n",
+    "release": "2026-12-15-2",
     "sections": [
       {
         "items": [
-          "**Google AI in one step.** A new Google (Vertex AI) preset in Settings, AI creates both the language-model provider and Google Cloud Speech from one saved service account. The address is built from the project named in the key, and you can choose the Global, EU or US location.",
-          "**Models come from the provider.** Every model is chosen from a list loaded from the provider itself, with recommended models first. Choosing a model checks it at once, and the server refuses models that do not fit the provider, so a wrong model can no longer be saved. Each provider has Test connection, Test model, List models and Test voices buttons with a plain sentence about the result.",
-          "**Connect, move and disconnect steps in the flow designer.** Drag from an exit onto any existing step to connect it, drag the end of a wire to move it, and remove it with the Disconnect button or the Delete key. Everything also works from the keyboard and with a screen reader, and each change is one undo step.",
-          "**Choose secrets from a list in flows.** Header values of the web lookup step and the IVR digit check use a searchable list of stored secrets (names only, never values), with a Create new secret option. A secret that was deleted or renamed is flagged on the step and blocks publishing until it is fixed.",
-          "**15 new flow templates.** Sales and support menu, queue overflow, callback request, VIP lookup in your CRM, executive gatekeeper, on-call escalation, blocklist announcement, satisfaction survey, holiday closure with an urgent line, sales lead capture, ring group fallback, language queues, dial by name, and two after-hours templates (voicemail notification and on-call forwarding).",
-          "**Send a test e-mail from the provider page.** Test the e-mail provider with the values you have typed, before saving. The result shows each step (address lookup, connection, encryption, sign-in) and can send a test message to you.",
-          "**AI assistant status card.** The Copilot page now says exactly why the assistant is not available (AI not set up, no model, off, budget reached, private mode, or missing permission) and gives a button that opens the right settings page. When it is ready it offers starter questions for administrators and for other users."
-        ],
-        "kind": "new"
-      },
-      {
-        "items": [
-          "**One Settings menu everywhere.** The same menu now appears on every Settings page, and only the current entry changes. The Calling pages moved from `/settings/telephony` to `/settings/calling`; old links and bookmarks still work.",
-          "**E-mail provider page redesigned.** Clearer layout for region, switches and sign-in choices, one unsaved-changes indicator, and removing a provider now asks for confirmation in a separate danger zone.",
-          "**Flows start in the latest format.** New flows, templates, gallery installs and imports use the newest flow format, so there is no upgrade message on new flows. An older flow gets a single offer to upgrade in one undoable step.",
-          "**All existing flow templates updated.** Every template now uses the newest format, and calls are answered before the first spoken or played step.",
-          "**Clearer Google errors.** Messages say which provider to choose first, show the upstream status and reason, and no longer reduce a failure to \"Some of the values are not valid\".",
-          "**Clearer AI assistant errors.** Questions to the assistant now report separately when AI is off, not set up, over budget, failed at the provider or refused the model.",
-          "**Old images are removed after an upgrade.** After a successful upgrade the updater deletes unused older images, keeping the current and one previous release, and reports how much space it freed.",
-          "**Early disk warning.** A new warning alert appears when free disk space drops below 20 percent, before the existing critical alert at 10 percent."
+          "**Add DID dialog reworked.** Add one number, a range or several numbers at once (paste a list or a CSV file). Numbers are tidied as you leave the field, and a range shows a preview such as \"This will add 20 numbers: first to last\". Numbers already on any trunk are listed before you save, and Save stays off with the reason.",
+          "**Clearer errors when saving numbers and other settings.** The console now tells a real connection problem apart from a server that is busy or restarting (nothing was saved), a server error (with a reference you can give to support) and a lost answer (the change may or may not have been saved, and the list is reloaded).",
+          "**New warning alert for database connections.** An alert warns you when more than 80 percent of the database connections are in use, before anything fails."
         ],
         "kind": "improved"
       },
       {
         "items": [
-          "**Gemini 3 tool calls.** Assistants and voice agents using Gemini 3 models now keep working across several steps of a conversation.",
-          "**Empty AI answers.** Empty replies from Gemini models are handled, and a reply cut short by the output limit now says so clearly.",
-          "**AI oversight page error.** The AI oversight summary and its CSV export no longer fail with a database error.",
-          "**The first step of a flow can no longer be deleted** by any route (keyboard, menu, undo or API), and a draft without a first step is refused instead of being saved."
+          "**Upgrades no longer fail when the database runs out of connections.** On busy systems an upgrade could fail its self-test and roll back because every database connection was taken. Services now open far fewer connections and release idle ones quickly, the installer raises the database limit to 300 connections, and the upgrade applies this before the new services start. If the database is ever full, the message now says so plainly (\"no free connection slots\") and how many are used, instead of \"database unavailable\".",
+          "**\"Cannot connect to the server\" when saving a number.** Saving in the Add DID dialog no longer shows this message when the real cause was something else."
         ],
         "kind": "fixed"
       }
     ],
     "security": null,
-    "summary": "This update makes Google AI a one-step setup, makes the flow designer easier to edit, adds a clearer AI assistant status, a single Settings menu and a tested e-mail provider page, brings 15 new flow templates, and keeps your server disk tidy after upgrades.",
-    "version": "1.1.13+20261215144929.e620a0c"
+    "summary": "This update fixes upgrades that could fail when the database ran out of connections, adds an early warning for it, and makes adding phone numbers (DIDs) easier and clearer.",
+    "version": "1.1.14+20261215212336.ca89584"
   },
   "notes_url": "https://github.com/ilinaya/mpbx-releases/blob/main/nightly/NOTES.md",
   "ports": [
@@ -213,5 +194,5 @@
     "postgres": 20270320120000
   },
   "upgrade_from": [],
-  "version": "1.1.13+20261215144929.e620a0c"
+  "version": "1.1.14+20261215212336.ca89584"
 }

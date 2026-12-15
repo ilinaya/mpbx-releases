@@ -1,10 +1,27 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.13+20261215144929.e620a0c (2026-12-15)
+## 1.1.14+20261215212336.ca89584 (2026-12-15)
+
+This update fixes upgrades that could fail when the database ran out of connections, adds an early warning for it, and makes adding phone numbers (DIDs) easier and clearer.
+
+### Improved
+
+- **Add DID dialog reworked.** Add one number, a range or several numbers at once (paste a list or a CSV file). Numbers are tidied as you leave the field, and a range shows a preview such as "This will add 20 numbers: first to last". Numbers already on any trunk are listed before you save, and Save stays off with the reason.
+- **Clearer errors when saving numbers and other settings.** The console now tells a real connection problem apart from a server that is busy or restarting (nothing was saved), a server error (with a reference you can give to support) and a lost answer (the change may or may not have been saved, and the list is reloaded).
+- **New warning alert for database connections.** An alert warns you when more than 80 percent of the database connections are in use, before anything fails.
+
+### Fixed
+
+- **Upgrades no longer fail when the database runs out of connections.** On busy systems an upgrade could fail its self-test and roll back because every database connection was taken. Services now open far fewer connections and release idle ones quickly, the installer raises the database limit to 300 connections, and the upgrade applies this before the new services start. If the database is ever full, the message now says so plainly ("no free connection slots") and how many are used, instead of "database unavailable".
+- **"Cannot connect to the server" when saving a number.** Saving in the Add DID dialog no longer shows this message when the real cause was something else.
+
+## Earlier releases
+
+### 1.1.13+20261215144929.e620a0c (2026-12-15)
 
 This update makes Google AI a one-step setup, makes the flow designer easier to edit, adds a clearer AI assistant status, a single Settings menu and a tested e-mail provider page, brings 15 new flow templates, and keeps your server disk tidy after upgrades.
 
-### New
+#### New
 
 - **Google AI in one step.** A new Google (Vertex AI) preset in Settings, AI creates both the language-model provider and Google Cloud Speech from one saved service account. The address is built from the project named in the key, and you can choose the Global, EU or US location.
 - **Models come from the provider.** Every model is chosen from a list loaded from the provider itself, with recommended models first. Choosing a model checks it at once, and the server refuses models that do not fit the provider, so a wrong model can no longer be saved. Each provider has Test connection, Test model, List models and Test voices buttons with a plain sentence about the result.
@@ -14,7 +31,7 @@ This update makes Google AI a one-step setup, makes the flow designer easier to 
 - **Send a test e-mail from the provider page.** Test the e-mail provider with the values you have typed, before saving. The result shows each step (address lookup, connection, encryption, sign-in) and can send a test message to you.
 - **AI assistant status card.** The Copilot page now says exactly why the assistant is not available (AI not set up, no model, off, budget reached, private mode, or missing permission) and gives a button that opens the right settings page. When it is ready it offers starter questions for administrators and for other users.
 
-### Improved
+#### Improved
 
 - **One Settings menu everywhere.** The same menu now appears on every Settings page, and only the current entry changes. The Calling pages moved from `/settings/telephony` to `/settings/calling`; old links and bookmarks still work.
 - **E-mail provider page redesigned.** Clearer layout for region, switches and sign-in choices, one unsaved-changes indicator, and removing a provider now asks for confirmation in a separate danger zone.
@@ -25,14 +42,12 @@ This update makes Google AI a one-step setup, makes the flow designer easier to 
 - **Old images are removed after an upgrade.** After a successful upgrade the updater deletes unused older images, keeping the current and one previous release, and reports how much space it freed.
 - **Early disk warning.** A new warning alert appears when free disk space drops below 20 percent, before the existing critical alert at 10 percent.
 
-### Fixed
+#### Fixed
 
 - **Gemini 3 tool calls.** Assistants and voice agents using Gemini 3 models now keep working across several steps of a conversation.
 - **Empty AI answers.** Empty replies from Gemini models are handled, and a reply cut short by the output limit now says so clearly.
 - **AI oversight page error.** The AI oversight summary and its CSV export no longer fail with a database error.
 - **The first step of a flow can no longer be deleted** by any route (keyboard, menu, undo or API), and a draft without a first step is refused instead of being saved.
-
-## Earlier releases
 
 ### 1.1.12+20261212074330.469dc5a (2026-12-12)
 
@@ -1038,26 +1053,16 @@ Automations get a full designer, AI steps and ready-made templates; the AI call 
 - **MonoPhone for Android no longer crashes when it is opened** on release builds.
 - **Several wording fixes** in the console menus and in a few translated texts.
 
-### 1.0.0+20261115224006.5ef8def (2026-11-15)
-
-A corrective update: installs that took the morning update can update again, and one invitation now sets up several phones.
-
-#### Fixed
-
-- **Updating from this morning's version works again.** The previous update was refused on installs that had taken this morning's update ("the database is newer than the target"). Nothing was changed by the refused attempt; this update installs normally.
-- **One invitation sets up up to 10 phones.** A setup QR code, link or code can now be used up to 10 times while it is valid; each use sets up its own device. Signing out on one phone no longer ends the invitation. Ending it is still possible: an administrator revokes it, the user is removed, or the user answers "That wasn't me". The console shows how many more devices the current invitation can set up, and an invitation used 10 times says so clearly.
-- **Platform clean-ups** from the follow-up list, including storage export resume and setup preferences used across the console and the app.
-
 ---
 
-Latest build: `1.1.13+20261215144929.e620a0c` (commit `e620a0c`), published 2026-12-15T17:12:30Z.
+Latest build: `1.1.14+20261215212336.ca89584` (commit `ca89584`), published 2026-12-15T23:35:38Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:8d442d8cd8d2a4b11647e35d1d0a21cac62a67df6fad212e01dbb40435b35334
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:0ebfa06a6674fbed9ec7960d6ab4779249cd7e60c0bd70df45967dc2e8faa978
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:0ff98c60cdd7a145101df2151c0d7cb23c675699bb9d237505f395e4597062a9
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:d59eb1596d1d7f7902ddd9ae8a142f0790ee657e3f946590d1714488c32fd81f
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:500efb5091eff0ecdd023f19d414124c7ee57b678b57b9e44989c5513f106dbe
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:41d7a3c3d580e20c58e146b979a139e1dead5a635412bbc1ac7ca38c6d017b53
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:ed3535c219ae5e360f17eb5c808f14d166a40e5c317f9396cdce59449f29520c
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:4f2250f27b44a7b7d040bb4e18812d42744d2d4d37d1a485b36badfce196ffe9
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:960d1b3f38bfc43aaf02e7989ec205cb0ea1d1c70fe46749a551661f0d5f48bd
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:42384f86da991102fae3b531fd58a74cfb56d9c1c038c8646c1c00cec06d1f42
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
