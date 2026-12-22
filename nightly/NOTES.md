@@ -1,21 +1,57 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.14+20261215212336.ca89584 (2026-12-15)
+## 1.1.15+20261222192432.b379f38 (2026-12-22)
+
+This update brings the redesigned console (new list and record pages, guided wizards, bulk actions and a smarter search), a Free licence mode after the 30-day trial, safer Global eSIM purchases and tighter sign-in session handling.
+
+### New
+
+- **Redesigned console.** Nearly every page now follows the same layout: a list with status tiles, filters, saved views and adjustable density, a record page with one save bar, clear sections, a danger zone and an activity log, and settings pages made of labelled sections. This covers people, lines, numbers, devices, queues, contacts, campaigns, office hours, trunks, ring groups, flows, messaging, the AI pages, Insights, integrations, compliance, the Me pages, the Desk and the platform pages.
+- **Bulk actions almost everywhere.** Select several rows and act on them at once: enable or disable, change a setting, assign, remove, export to CSV. Bulk actions now exist for people, lines, numbers, devices, queues, queue members, contacts, ring groups, trunks (including re-register and CSV export), office hours, audiences, call rules, the blocklist, urgent-call locations, voicemail, recordings, inbox items, your own sessions and blocked numbers. A bulk action shows what it will do before it runs, reports each row that was skipped and why, and many can be undone.
+- **Console search.** One search box finds pages, settings, records and help. It understands synonyms, offers actions such as adding a person, and also finds entries on the Me and Inbox pages and more kinds of records.
+- **Landing pages with attention strips.** Home, Desk, Directory, Telephony, Contact centre and Mobile network start with a short strip of what needs your attention, the four most common tasks, and a compact list of every page.
+- **Guided wizards.** Adding people, numbers and trunks, porting a number, importing a flow, the AI receptionist, buying Global eSIMs, a new campaign, moving from another PBX, company import and restoring a configuration backup are step-by-step flows with a preview, one summary of errors, an Add another button and a clear next step.
+- **Free licence mode.** A new installation starts with a 30-day trial of everything. After the trial, or when a licence ends, the system moves to Free: basic calling with one call at a time and one extension. The other extensions are switched off, never deleted, and come back when a paid licence is added. Paid features (for example recording, integrations, AI and campaigns) are off in Free mode, urgent calls stay available, and the console and the website show the state and what to do next.
+- **Call history export in the background.** Exporting a long call history runs as a background job, so the page stays usable, and the file can be downloaded when it is ready.
+- **Desk phone page.** One page for a desk phone with one save bar and one status for provisioning.
+- **Default prompts in more languages.** Spoken prompts can be generated and installed as a prompt pack, with a fallback language chain.
+- **New MonoPhone icon.** MonoPhone has a new violet logo and accent colour.
+
+### Improved
+
+- **Safer Global eSIM purchases.** A repeated or interrupted click can no longer charge twice: every purchase has a unique key, and the order is recorded before the card is charged. The price is fixed by the licence service and shown for confirmation before you buy, and the provider key is limited to what the purchase needs.
+- **Stricter session and idle time-out.** Session expiry and the idle time-out now use one clock for sessions, support access grants and supervisor sessions, so an idle or expired session can no longer be used.
+- **Safer bulk actions.** Bulk actions are checked again on the server for every row, respect each person's permissions, never act on your own session or account by accident, and are limited in size.
+- **Tidier trunks.** Editing a number or re-saving a trunk form no longer re-registers the trunk.
+- **Clearer pages and dialogs.** Long dialogs keep Save and Cancel in view, and several settings pages gained clearer sections, tests and messages (sign-in and single sign-on, blocked addresses, certificates, calling limits, dial codes and caller ID, recording, retention and legal holds, AI providers and speech).
+- **Flow editor.** New steps get neutral hints, and the prompt picker can create, upload or record a prompt, with details for each prompt in the library.
+
+### Fixed
+
+- Several settings and review pages showed untranslated text; they are translated in every language now.
+- Calling pages that moved keep old links working, including their query and fragment.
+
+### Security
+
+- Security fixes (medium): purchases of Global eSIMs are protected against duplicate charges and price tampering, and sessions can no longer outlive their expiry or idle time-out because of a clock mix-up. Update soon.
+- Security fixes (low): bulk actions are limited in size, check permissions and the target company for every row, and the Global eSIM provider key is restricted to the purchase scope.
+
+## Earlier releases
+
+### 1.1.14+20261215212336.ca89584 (2026-12-15)
 
 This update fixes upgrades that could fail when the database ran out of connections, adds an early warning for it, and makes adding phone numbers (DIDs) easier and clearer.
 
-### Improved
+#### Improved
 
 - **Add DID dialog reworked.** Add one number, a range or several numbers at once (paste a list or a CSV file). Numbers are tidied as you leave the field, and a range shows a preview such as "This will add 20 numbers: first to last". Numbers already on any trunk are listed before you save, and Save stays off with the reason.
 - **Clearer errors when saving numbers and other settings.** The console now tells a real connection problem apart from a server that is busy or restarting (nothing was saved), a server error (with a reference you can give to support) and a lost answer (the change may or may not have been saved, and the list is reloaded).
 - **New warning alert for database connections.** An alert warns you when more than 80 percent of the database connections are in use, before anything fails.
 
-### Fixed
+#### Fixed
 
 - **Upgrades no longer fail when the database runs out of connections.** On busy systems an upgrade could fail its self-test and roll back because every database connection was taken. Services now open far fewer connections and release idle ones quickly, the installer raises the database limit to 300 connections, and the upgrade applies this before the new services start. If the database is ever full, the message now says so plainly ("no free connection slots") and how many are used, instead of "database unavailable".
 - **"Cannot connect to the server" when saving a number.** Saving in the Add DID dialog no longer shows this message when the real cause was something else.
-
-## Earlier releases
 
 ### 1.1.13+20261215144929.e620a0c (2026-12-15)
 
@@ -1024,45 +1060,16 @@ A redesigned MonoPhone app and web console, SIP that works on restricted network
 - Security fixes (low): video-link tokens are stored only as a hash, expire quickly and are rate limited, and a web chat widget can require a captcha.
 - Security fixes (low): the e-mail library is updated to fix several published advisories (STARTTLS handling, message formatting and panics), and other dependencies are updated, including a web networking library.
 
-### 1.0.0+20261117104623.86ed40b (2026-11-17)
-
-Automations get a full designer, AI steps and ready-made templates; the AI call assistant reaches every app; setup, meetings, failover and the Android app are better.
-
-#### New
-
-- **Automations v2.** A new visual designer (Admin, Automations) with a palette of steps, typed forms, an expression editor and a trigger picker. New steps cover logic, approvals and notifications, messaging, integrations, calendar and data tables, and placing calls. Every automation keeps a run history and can be tested from the designer before it goes live.
-- **AI steps and budgets.** Automations can use AI to read, summarise and write text and to make AI-driven calls. Set spending budgets so AI use stays within a limit you choose.
-- **Template gallery.** 18 ready-made automations (Admin, Automations, Templates) install in a few clicks and can be exported and shared in the new template format.
-- **AI call assistant and call screening.** The assistant answers and screens incoming calls and shows the caller's reason live. It is available in the MonoPhone app (a live screening screen, a Live Activity on iPhone, an Android notification and a screened calls history), on Apple Watch, the Mac and Windows apps and the web console. A "My assistant" card on the app home screen sets it up in three taps. Administrators control it with a company policy (Admin, Call assistant).
-- **Guided setup, steps 5 to 18.** The setup guide now walks through the rest of a new installation, with ready templates, direct links to each page and hints for network and NAT settings.
-- **Meetings and several click-to-call widgets.** Run meetings with your company's own keys, and create more than one click-to-call widget, each with its own target, number, opening hours, languages and analytics (Admin, Meetings and Widgets).
-- **Legal hold and active/standby failover.** Place users or data under legal hold so nothing is deleted, across recordings, chats and call history. A standby server can take over automatically if the main one fails.
-- **Customer timeline and AI agents that do work.** A single timeline shows every call, chat and note for a customer (Customers). AI agents can record outcomes, pause recording while card details are spoken, and prepare quotes.
-- **Internet-down survival.** If the office internet connection drops, calls between local phones and over backup routes keep working. A new page shows the status and what to prepare.
-- **Latin America and Mexico first.** Mexican numbers, language and common local providers are now the default starting point, and a migration assistant helps move from another system. New guides cover programmable voice and SMS.
-- **Contact centre.** Agent scheduling, a preview dialer card, national do-not-call lists and consent tracking, and customer details shown to the agent when a call arrives.
-- **Google Drive and Gmail in chats.** Share Drive files and email threads in chat conversations.
-- **Push-to-talk on iPhone.** Push-to-talk now works through Apple's own framework, with iOS controls, more Shortcuts actions and Android quick tiles for push-to-talk and the call assistant.
-
-#### Improved
-
-- **Presence and door phones.** Custom statuses are shown correctly to other phones, door phones support digest sign-in, and the share of connections reserved for SIP is configurable.
-
-#### Fixed
-
-- **MonoPhone for Android no longer crashes when it is opened** on release builds.
-- **Several wording fixes** in the console menus and in a few translated texts.
-
 ---
 
-Latest build: `1.1.14+20261215212336.ca89584` (commit `ca89584`), published 2026-12-15T23:35:38Z.
+Latest build: `1.1.15+20261222192432.b379f38` (commit `b379f38`), published 2026-12-22T23:43:14Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:41d7a3c3d580e20c58e146b979a139e1dead5a635412bbc1ac7ca38c6d017b53
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:ed3535c219ae5e360f17eb5c808f14d166a40e5c317f9396cdce59449f29520c
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:4f2250f27b44a7b7d040bb4e18812d42744d2d4d37d1a485b36badfce196ffe9
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:960d1b3f38bfc43aaf02e7989ec205cb0ea1d1c70fe46749a551661f0d5f48bd
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:42384f86da991102fae3b531fd58a74cfb56d9c1c038c8646c1c00cec06d1f42
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:d105305a3fc2235d868d1959f542ac1e9ef7b375e1aa0dec74b7c74db5e8e321
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:94f9e1580687efc63c0792d892c3b8f7cccf60416bcc274356a156881fedb28b
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:817669e3bee3ba93a110021bff02a08b94f3aed2d136b893af966112cdd161c3
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:50c8a2e6c11738c0bfce628fc18a83ac8912b52d46e61c7ed3f3cc5fb747e34b
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:646e635224227014995f08c8a82f683d45e67fe0c9d1c0028b41d2caa1cd09db
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
