@@ -1,10 +1,84 @@
 # MonoPbx nightly channel: what's new
 
-## 1.1.15+20261222192432.b379f38 (2026-12-22)
+## 1.1.16+20261228224617.7263776 (2026-12-28)
+
+This update brings human approval for AI tool actions, SAML single logout and encrypted assertions, more control over legal holds and call history retention, fixes for callbacks after urgent calls, mobile registrations and unexpected sign-outs, and a large round of security hardening. Update all servers of an installation in one go. Before updating, read the items under Security and the notes on upgrade time and call history retention.
+
+### New
+
+- **Human approval for AI tool actions.** You can require a person to approve calls, messages and record changes requested by AI tools before they happen, with a preview of exactly what will be done. It is off by default. There is an approvals page in the console and a screen in MonoPhone.
+- **SAML single logout and encrypted assertions.** Signing out can also sign out at your identity provider, assertions can be encrypted, and SAML keys can be rotated with an overlap.
+- **Personal flows.** Users have an editor, a test runner and a My automations page for their own call flows.
+- **Time off and shift swaps.** Agents request them in the console or MonoPhone, supervisors approve or decline them in the console, and both sides are notified.
+- **Video rooms.** Reactions, raised hands, a layout picker and a way for the host to stop someone's screen sharing.
+- **IMS subscribers page.** A faster list with bulk actions and CSV export.
+- **eSIM purchases that need attention.** Purchases that did not finish normally are listed so you can follow them up.
+- **Call-quality reports from desk phones.** Phones that send standard voice quality reports now have them stored and shown with the call and the device.
+- **Recordings in bulk.** Place or release legal holds on many recordings and download a selection as one ZIP file.
+- **Trunk allow-list review.** In installations with several companies, a system administrator can review and approve again the inbound allow-lists of trunks (Trunk numbers page and network doctor).
+- **Retention preview.** People with company-wide data export rights can see how many chat messages, recordings and voicemails a retention change would affect.
+- **Role when adding a person.** The Add person sheet has an optional Role list.
+- **Branded Calling logos.** Upload a logo for a company, preview it and use it in a Branded Calling entry.
+- **Select all that match.** In People, Numbers and Calls you can select every row that matches the filter, not only the rows on the page.
+- **More bulk actions.** Supervisors can pause, log out or set the status of several agents; add lines to queues, remove them or set their priority; add several agents to a queue at once; import and export the blocklist as CSV; delete several sites; remove recording policies, consent announcements and queue AI overrides; enable, disable or remove Jira rules; reject or deprecate gallery submissions.
+- **Group mappings can be switched off.** Each SCIM group mapping can now be enabled or disabled.
+- **Porting reminder.** A number porting reminder can be sent manually through the API.
+- **Memory limits for the database services.** Optional settings in the installation's environment file cap the memory of the analytics and database services.
+- **Terms of service update.** A Free licence paragraph was added. Existing accounts accept the current terms once in the customer portal before buying.
+
+### Improved
+
+- **Upgrade time on large systems.** The update builds new database indexes. While they are built, mobile (IMS) authentication and chat writing (sending, editing, deleting) wait for a moment; reading goes on. Plan the update for a quiet time.
+- **Call history retention.** A longer retention now applies to stored records too. A shorter one removes nothing until a server administrator confirms it with `mpbx cdr retention confirm`, after seeing how much would be removed; it is refused while a legal hold is active. The technical links of a call to its SIP messages are never kept longer than the call.
+- **Legal holds.** Seeing, placing and releasing a legal hold now needs company-wide data export rights: managers no longer see or change holds. Erasing a person's data also covers recordings in the archive store. Exported copies handle holds on versioned storage, fax and chat copies are included in an erase, and their status is shown in the console and MonoPhone.
+- **Updating.** Stop the old background workers before the new ones start, so that held data is kept during the update.
+- **Encrypted chats.** Messages that set up encryption are handled in order and protected against repeats, and MonoPhone tells you when a phone lost its encrypted session or encryption was restarted.
+- **MonoPhone privacy.** Copied codes and secrets are cleared and their screens protected from screenshots, and a new device of your own account must be confirmed in encrypted chats.
+- **Urgent-call callbacks across servers.** An urgent-call centre calling back is let through the call limit on any server of the installation.
+- **Mobile data (eSIM).** Orders whose answer was lost during purchase are found and reconciled automatically, and late payments of eSIM orders are followed up.
+- **Licence billing.** Changing or renewing a plan keeps agreed terms, a payment dispute puts only the disputed product on hold without deleting anything, card payments always ask for bank confirmation, and prices follow a verified country.
+- **Free licence.** Turning a line off by hand no longer clears the mark that shows it was switched off by the Free limit, and the Doctor page checks the Free licence state.
+- **IMS interoperability.** Registration notifications, charging and media authorisation between network functions behave more correctly.
+- **SIP trace.** Signed-in registrations and subscriptions are now attributed to the right company.
+- **AI receptionist website scan.** Scans are rate limited, one runs at a time per company, and a failed scan gives a clear reason.
+- **Forms and lists.** Blocked numbers, greeting uploads and rule forms open in a side sheet that warns before you discard changes, call menu prompts have a new upload sheet, and search text of IMS subscriber and eSIM lists is no longer kept in the browser address.
+- **One-time provisioning links removed.** They can no longer be created. API clients that used them must use the provisioning address returned for the device.
+- **Documentation site.** Better contrast in code blocks, scrollable wide tables and translated pages.
+
+### Fixed
+
+- **Mobile (VoLTE and Wi-Fi Calling) registrations.** Phones could stop receiving calls a few minutes after registering. They now stay reachable, and removing, moving or re-keying a SIM takes effect at once.
+- **Callbacks after urgent calls.** Callbacks to forwarded or failed-over numbers, to menus, announcements and groups are no longer refused at the call limit.
+- **Unexpected sign-outs in the web console.** A slow or unreachable server or a timeout while refreshing your session no longer signs you out.
+- **Very long call history retention.** With retention set to about 28,900 days or more, new call records were not kept. They are kept again, and more than 27,000 days is treated as 27,000. Records of calls made while the problem was present cannot be restored. Update first and change the value afterwards. If you go back to an older version, set the retention to 27,000 days or less.
+- **Restore keeps legal holds.** Restoring an older backup no longer removes legal holds unnoticed. After a restore onto a new server, deletion is paused until an administrator resumes it; while it is paused, erasing a person and deleting a user or company are refused. Rolling back an update stops if it would lose a hold.
+- **eSIM payments and orders.** An unpaid order is closed only after its payment has been cancelled, a private eSIM order still being prepared is no longer given up after 45 days, and a paid purchase can be completed after the encryption keys are replaced. When replacing keys, do not drop the retired keys while an eSIM purchase is still running.
+- **Flows calling a webhook.** A synchronous webhook step always gets an answer in time.
+- **MonoPhone.** A hands-free voice note stops and waits when the phone locks, and deleting a live location for everyone removes the position and ends the sharing.
+- **Encrypted chats, known limit.** If the answer to an encryption change is lost (a dropped connection or an app crash), the group can split and members stop reading each other. Restart encryption in that chat to repair it.
+- **Smaller items.** Bulk jobs without a session stop instead of running, adding a queue member outside your departments is refused, asking for call-quality reports of an unknown phone answers "not found", passkeys trust apps installed from Google Play by default, and several plan renewal and trunk test edge cases were fixed.
+
+### Security
+
+- **Video rooms (high).** Each person in a video room now has an own secret, so nobody can act as somebody else in the room. Servers that are not updated yet do not check it, so update all of them in one go. A room page opened before the update must be reloaded to join. API clients that join rooms must send the `participant_secret` from the join answer in the `X-Video-Room-Participant` header of every later call, otherwise they get 403 `MPBX-VIDEO-ROOM-SECRET-REQUIRED`.
+- **Single sign-on settings (high).** Single sign-on, SAML and SCIM settings can now only be changed by a signed-in company Owner. Owners should review sign-in providers, the SCIM token and group mappings, and the role given to new accounts; the network doctor lists settings last changed by someone else.
+- **Saved credentials (medium).** Picking a saved credential now needs its own permission, which the Owner role has. Custom roles and API keys without it are refused on writes that name a saved credential. Unchanged call flow draft steps and a door phone's own credential at its current address are exceptions. When the address of a setting changes or its connection becomes less protected, enter the secret or pick the credential again.
+- **Secret references in config documents (medium).** Config documents need scoped secret references. The older two-part references work only for callers who hold the permission of every use.
+- **Trunks of company administrators (high).** The address rules now apply where calls and media actually go. A trunk whose name cannot be resolved is not contacted. A carrier that announces a host name as its media address now relies on the media source being learned from its first packet. A trunk that points to the public address of the PBX itself stops working until a system administrator sets it up, and companies cannot change the port or transport of a trunk that leads to an internal address. Trunks set up by a system administrator are unchanged.
+- **Approved trunk allow-lists (medium).** In installations with several companies, review them after the update. They keep working, but those without a recorded approval are listed until a system administrator approves them again.
+- Security fixes (high): sign-in with company accounts, including SAML, handles malformed and manipulated input more safely.
+- Security fixes (high): data under a legal hold is kept in more places; deleting a user, department, audience, campaign or flow table can now be refused with "must be kept".
+- Security fixes (high): importing files and companies was hardened.
+- Security fixes (medium): sign-in session refresh, live audio and assist connections, licence requests, SIP reply routing and records of other companies are checked more strictly.
+- Security fixes (low): bulk actions check the same permissions as single actions, uploaded logos are validated, and a certificate removal can record that the key may have leaked and revoke it.
+
+## Earlier releases
+
+### 1.1.15+20261222192432.b379f38 (2026-12-22)
 
 This update brings the redesigned console (new list and record pages, guided wizards, bulk actions and a smarter search), a Free licence mode after the 30-day trial, safer Global eSIM purchases and tighter sign-in session handling.
 
-### New
+#### New
 
 - **Redesigned console.** Nearly every page now follows the same layout: a list with status tiles, filters, saved views and adjustable density, a record page with one save bar, clear sections, a danger zone and an activity log, and settings pages made of labelled sections. This covers people, lines, numbers, devices, queues, contacts, campaigns, office hours, trunks, ring groups, flows, messaging, the AI pages, Insights, integrations, compliance, the Me pages, the Desk and the platform pages.
 - **Bulk actions almost everywhere.** Select several rows and act on them at once: enable or disable, change a setting, assign, remove, export to CSV. Bulk actions now exist for people, lines, numbers, devices, queues, queue members, contacts, ring groups, trunks (including re-register and CSV export), office hours, audiences, call rules, the blocklist, urgent-call locations, voicemail, recordings, inbox items, your own sessions and blocked numbers. A bulk action shows what it will do before it runs, reports each row that was skipped and why, and many can be undone.
@@ -17,7 +91,7 @@ This update brings the redesigned console (new list and record pages, guided wiz
 - **Default prompts in more languages.** Spoken prompts can be generated and installed as a prompt pack, with a fallback language chain.
 - **New MonoPhone icon.** MonoPhone has a new violet logo and accent colour.
 
-### Improved
+#### Improved
 
 - **Safer Global eSIM purchases.** A repeated or interrupted click can no longer charge twice: every purchase has a unique key, and the order is recorded before the card is charged. The price is fixed by the licence service and shown for confirmation before you buy, and the provider key is limited to what the purchase needs.
 - **Stricter session and idle time-out.** Session expiry and the idle time-out now use one clock for sessions, support access grants and supervisor sessions, so an idle or expired session can no longer be used.
@@ -26,17 +100,15 @@ This update brings the redesigned console (new list and record pages, guided wiz
 - **Clearer pages and dialogs.** Long dialogs keep Save and Cancel in view, and several settings pages gained clearer sections, tests and messages (sign-in and single sign-on, blocked addresses, certificates, calling limits, dial codes and caller ID, recording, retention and legal holds, AI providers and speech).
 - **Flow editor.** New steps get neutral hints, and the prompt picker can create, upload or record a prompt, with details for each prompt in the library.
 
-### Fixed
+#### Fixed
 
 - Several settings and review pages showed untranslated text; they are translated in every language now.
 - Calling pages that moved keep old links working, including their query and fragment.
 
-### Security
+#### Security
 
 - Security fixes (medium): purchases of Global eSIMs are protected against duplicate charges and price tampering, and sessions can no longer outlive their expiry or idle time-out because of a clock mix-up. Update soon.
 - Security fixes (low): bulk actions are limited in size, check permissions and the target company for every row, and the Global eSIM provider key is restricted to the purchase scope.
-
-## Earlier releases
 
 ### 1.1.14+20261215212336.ca89584 (2026-12-15)
 
@@ -966,110 +1038,16 @@ Updates from the console now bring the whole release, not only the new software 
 
 - **Calls between desk phones and the web phone** are covered by stronger automatic checks of the audio in both directions.
 
-### 1.0.0+20261119042855.8db9720 (2026-11-18)
-
-A redesigned MonoPhone app and web console, SIP that works on restricted networks, more control over the call assistant, new automation steps for CRM, WhatsApp and calendars, and safer editing in the API.
-
-#### New
-
-- **A redesigned MonoPhone app.** The app now has four tabs: **Calls**, **Messages**, **People** and **Keypad**. Calls and voicemail share one list (All, Missed, Voicemail), People holds your team, the company phonebook and your own contacts with favourites and a VIP switch, and your photo at the top opens **Me**, where every personal setting is grouped by what you want to do. Phone numbers are written the way people in your country write them.
-- **A new call screen.** A waiting or held call stays visible at the top, the controls sit in a tidy grid, a small icon shows the connection quality, and tablets show the caller's card beside the call.
-- **Call assistant roll-out.** Turn the assistant on for a department or the whole company (Admin, Call assistant), optionally so people cannot switch it off. Each person gets a notification when their assistant is turned on. The console also has a shared assistants page, editable rules under My assistant and a "Screen with AI first" option on ring groups.
-- **Call assistant on your phone.** A call assistant widget shows whether the assistant is on, paused or out of budget (iPhone Home Screen and Lock Screen, Android home screen). On iPhone the live screening banner is driven by the server, and a Focus filter can switch the assistant mode while a Focus is on.
-- **AI budgets page.** Set spending limits for AI use in one place (Admin, AI, AI budgets).
-- **More automation steps.** WhatsApp messages can be free text inside the 24-hour window, with a template as fallback. Kommo, Bitrix24 and Odoo can create contacts, leads and tasks and update deals. Automations can use the AI assistants' Google and Microsoft 365 calendars. Click-to-call can ring a group or queue first.
-- **More caller languages.** The assistant follows callers in 28 more common languages.
-- **Instagram and Apple Messages for Business.** Both are now described in the guides, and Apple Messages connects through your messaging provider.
-- **A new web console.** One sidebar replaces the top bar, the long More menu and the separate admin menu. **Home**, **Calls**, **Messages** and **People** are the same four places as in the app, and **Me** (your name at the bottom of the sidebar) holds your personal settings. Press **Ctrl K** (Cmd K on a Mac) to find any page, person, queue or ring group and jump to it. On phones the sidebar becomes a tab bar with a Keypad tab.
-- **Home shows what needs you.** Missed calls grouped by caller with Call back, new voicemail with a transcript line, unread team chats and customer conversations, plus today's numbers, favourites and your queues.
-- **Calls, Messages and People are one list each.** Call history, voicemail and recordings share one Calls list with a detail panel; team chat, customer conversations, SMS and fax share Messages; the directory, your team, contacts and customers share People. Old addresses open the new pages.
-- **A redesigned web phone.** The phone is docked at the right edge of the page (it collapses to a thin strip, and becomes a sheet or full screen on small windows). One search finds colleagues, contacts, the company phonebook, queues and groups. An incoming call shows a card on any page, and the call screen has a waiting-call card, a held-call row, a call-quality icon and a tidy control grid, like the app.
-- **The admin console in eight sections.** Overview, People and devices, Numbers and trunks, Call handling, Contact centre, Messaging, AI, Monitoring and reports, and Settings, with at most seven entries each. Related pages are tabs of one page. Every old address still works. Call flows (menus, call flows, automations and personal flows) are one list with a Type filter.
-- **An admin status board.** The Overview shows live tiles (calls now, agents, queue waits, phones online, trunks, licence seats), **Needs attention** with a Fix button that opens the exact page, **Live now**, calls per hour against the same weekday last week, and recent changes with who made them.
-- **Standard lists and a Save bar.** Lists across the admin console share one look: live search, filter chips kept in the address, sortable columns, a "..." menu on each row, bulk actions, Show more, and cards on phones. Settings pages share a sticky **Save bar** that shows unsaved changes.
-- **Restricted networks.** Desk phones on networks that block or break SIP can register with **SIP over TLS on port 443**, shared with the web console, or through the **built-in VPN** with a certificate per phone. Switch either on or off in the console (Admin, Restricted networks), run the built-in checks, and choose the network path per device; provisioning profiles are included for all supported desk phone brands.
-- **Widgets and Live Activities.** MonoPhone has widgets for favourites, missed calls, voicemail, your status (one tap for Do not disturb), the call assistant and, for supervisors, the live queue, on iPhone and Android. iPhone adds Lock Screen versions, an administrator widget and Live Activities for a call in progress and for call screening. Widget names and labels follow the language of the phone.
-- **eSIM in MonoPhone.** My eSIMs (Settings) shows when each eSIM was last seen, lets you switch mobile data on or off for sponsored eSIMs, and a notification opens My eSIMs straight away when an administrator makes an eSIM ready to install.
-- **MonoPhone extras.** Connect your Google account from the app (Me, Account), import and export the company phonebook as CSV with a preview, and on Android show messages in your language and summarise a recorded call, both on the phone itself.
-- **Video and screen-share links for customers.** From the phone panel (More, Video link) or a conversation, send a customer a link by SMS, in the conversation or by e-mail. The customer opens it in a browser with no app and no account, agrees to the notice, and talks face to face or shares their screen. The agent can record the session only with the customer's consent. Links expire after 30 minutes by default and a session lasts at most four hours.
-- **Website widget with an AI button.** On a live chat channel routed to an AI agent, visitors get an AI button, and the host page is told when it opens, a message is sent and a reply arrives (never the text). New per-channel protection: hCaptcha or Turnstile, a visitor address read through your trusted proxies, and a chat transcript mailed only when the visitor asks.
-- **Extension sign-in for every user.** The click-to-call browser extension now signs in with single sign-on for any user, not only roles that control other people's calls; it can only place calls from your own extension.
-- **Pictures in text messages.** MMS pictures show in the console and in MonoPhone, and are kept with the conversation.
-- **Apple Watch transfers and call waiting.** The watch app can transfer a call (blind or attended), handle a second call (answer and hold the first, swap, end), and reports call quality.
-- **More integrations.** Zendesk and ServiceNow connect with sign-in instead of pasted tokens. Calendly and a second booking tool, ServiceTitan, Jobber, Zendesk, Freshdesk and ServiceNow events reach automations, the call assistant's own bookings raise appointment events, and a field-service job can give the number to call. Kommo and Bitrix24 log calls (with the recording link) and show e-mail, phone and company in the pop-up.
-- **Company SIEM export and lead list.** A company can send its audit events to its own SIEM, with a health check and a dropped-events alert. Real-estate and clinic leads have their own list under Admin, Integrations.
-- **More telephony.** A silenced number routed to a ring group goes to the group's no-answer destination without ringing. Queues skip agents in Do not disturb unless the caller is a VIP, and callback numbers are checked against the do-not-call lists before every attempt. Callers refused for the simultaneous-call limit hear a spoken message. A media session that loses its port is moved to a new one in a live call. Hot-desk and conference prompts have audio in all nine languages, and IVR input hand-offs can send headers and map the answer.
-- **More messaging.** Meta channel tokens are watched and an alert appears seven days before they expire. Template messages can be sent again after the 24-hour window. Chinese, Japanese and Thai conversation search finds whole words. A reached SMS cap also notifies administrators on their phones. Call keypad shortcuts (send a digit while on a call) can be chosen in the web console and in MonoPhone.
-- **Platform.** Terraform can read a device's SIP credentials without keeping them in state, the PBX answers the relay's proof-of-work request on enrolment, and a Helm chart and cloud image sources are included.
-- **More for administrators.** Trunk forms control how inbound calls are identified (number, caller and host); queue pause, wrap-up and available times are kept for reports; an assistant's desk phone gets a key for each executive; Cisco phones follow the company language; exported recordings say whether the caller heard the recording notice; storage compliance holds now work on Google Cloud Storage and Azure Blob; and a language chosen in a call flow menu reaches live translation.
-- **The console finished everywhere.** The **Calls** hub has more filters (direction, dates, number or extension, tag), one Export menu and a row menu (add contact, block, create a Jira issue, save or delete a recording). Call history, voicemail and recordings are standard lists with a player in the row. Chat has one search box and a "+" for a new chat, and the inbox shows one icon and one badge per conversation and opens the first conversation on wide screens. Contacts have an empty state with **Add contact** and **Import CSV**.
-- **Supervisor control.** Listen, Whisper and Barge are one segmented control, and each agent's state is a pill with a Status menu.
-- **Reports with tabs, tiles and a chart.** Extensions, Queues, Quality and Scheduled are tabs, with tiles for the period, a ranking chart, a totals row and a column picker.
-- **Settings home with search.** Search finds pages, settings and their usual names, and each category lists its sections with **Open here** (the real form) or **Open full page**.
-- **Numbers and trunks.** Numbers show **Where it rings**, with an empty state that offers **Add your first number**, and each trunk has a status card (state, latency and channel limit).
-- **Agent login and logout codes moved to Dial codes** (Settings, Telephony). Queues links to the new place.
-- **Toasts with Undo, a globe language menu and your photo on Me.** Short confirmations offer **Undo**, the sign-in page has a globe menu to choose the language, and the Me button shows your photo.
-- **Upgrades help without a shell.** The Upgrades page explains how to update from the server's command line with a copy button and a link to the guide.
-- **MonoPhone sign-in and forms.** First sign-in leads with **Scan QR code**. Forms have labels above fields and are grouped into sections, the Me page is reorganised by what you want to do, pages show skeleton placeholders while loading, there are new dialogs, the supervisor pages follow the redesign, and one icon set is used everywhere. Call assistant counters show on the assistant pages.
-- **Redesigned Apple Watch and Wear OS apps.** Both have Calls (recent calls and voicemail, with All, Missed and Voicemail on Apple Watch), People, Keypad and Me. Numbers are formatted like on the phone, Me offers Available, Busy and Do not disturb, and "Ready" shows only when something needs fixing. Apple Watch shows a compact call-waiting card and a slim held-call row, and both watches follow larger text sizes.
-
-#### Improved
-
-- **Licence sign-up in the setup wizard is checked end to end.** Signing up, confirming your e-mail, signing in and receiving the trial licence with its end date are now tested automatically on every build, against a real licence service.
-- **Console lists and forms everywhere.** Settings pages (Security, Recording, Logging, Transcription limits, Storage, Backups, Companies, AI settings, Integrations) share the sticky **Save bar**, and many more pages (Calling profiles, Door phones, Hotel, Hot desking, Park slots, Shared voicemail, Phonebook, Executives, Backups, Legal holds, Languages, Support, Export jobs, Partners, Companies, Device extras and others) use the shared list with search, filters, a "..." row menu, empty and error states, and cards on phones. Forms that sat beside a list now open in a dialog.
-- **One page header and calmer status colours.** Every page uses the same heading, with its actions beside it. Status chips no longer use call-green or hang-up-red: enabled and failed states use the accent and warning colours.
-- **Dark mode, phone width and readability.** Colours that stayed light in dark mode now follow the theme, dimmed hint text is easier to read, and filters, toolbars and forms no longer run off a phone screen in German or Russian.
-- **Setup bar.** The set-up box on Overview is one line: steps done, progress, the next step and Continue setup.
-- **Calmer colours and keypad in MonoPhone.** Green always means call, red means end or decline, and every switch uses the same accent colour. Lists show placeholders while loading and say clearly which list failed.
-- **Readiness and forwarding.** Call readiness shows only what needs fixing. Forwarding has a quick set-up (ring my mobile too, voicemail after 20 seconds, forward everything).
-- **Paging a group no longer rings members twice.** Members that answer join the page once.
-- **Failed secure SIP connections** are now listed with the reason next to other unattributed failures, and incoming caller-certificate revocation lists are checked.
-- **Safer concurrent editing in the API.** More settings now require the current version when you change them and refuse an out-of-date edit, and long lists are paged (see the API guide).
-- **Media sessions survive a restart** of the media service, including call recordings.
-- **Keyboard shortcuts.** `l`, `m` and `c` now open Calls, Messages and People. Custom bindings of shortcuts that no longer exist are reset to the defaults. Old console addresses (history, voicemail, recordings, chat, inbox, SMS) redirect to the new pages and keep their filters.
-- **Clearer colours, names and numbers in the console.** Green is only for call and answer, red only for hang up, decline and missed. Phone numbers are written the way people in your country write them, names come before numbers, times are relative, and empty values show a dash instead of a raw placeholder. Loading lists show placeholders.
-- **API conventions (for API users).** Changing a stored setting requires the current version in `If-Match` (the server answers 428 when it is missing and 412 when it is out of date) and returns a new `ETag`. More lists use cursor paging (`limit`, `cursor`, `next_cursor`), including music-on-hold playlists, Jira call-log entries and the new call groups list. If your integration edits settings or reads long lists, check the API guide. A new status board endpoint backs the Overview.
-- **Notifications** show phone numbers grouped for every country, and a paged group keeps members that were woken by a push as listeners.
-- **Assistant translation.** Each assistant can turn live translation of its phrases on or off, and translated phrases are cached per company. The call page can summarise a call on the phone from its transcript.
-- **AI.** The WhatsApp confirmation template is checked when you save, and conversation search finds old segments without a database extension.
-- **Standard lists and Save bars on every remaining page.** The last raw tables use the shared list, and the remaining settings forms use the sticky **Save bar**.
-- **A distinct success colour.** Successful and enabled states use their own colour, separate from call-green.
-- **A stricter, more accurate API description.** The API document now states the length, range and pattern limits the server enforces, and documents more responses (for example a 201 on first save and 429 on chat routes). For API users: optional query parameters are no longer nullable (a null used to be sent as the text "null"), and a storage destination requires a name.
-
-#### Fixed
-
-- **Disk filling up over time.** The analytics database kept its own internal diagnostic logs forever, which could fill a small server's disk and block upgrades. It now keeps them for 7 days, and an upgrade clears old ones before it checks for free space.
-- **File dialogs closing.** Choosing a file again, or cancelling the file chooser, no longer closes the whole dialog (a second contacts import lost its dialog).
-- **Saving the Company step of setup** was refused when the country also changed the time zone; it now saves.
-- **Menus in lists** closed on their own right after being opened by an automated click or a small scroll; they stay open.
-- **Waiting calls on the call screen** were drawn under the buttons on small phones; they are now always visible.
-- **Installing a personal call-assistant template** for someone without an assistant no longer shows a misleading message.
-- **Several setting pages** showed raw `undefined` or untranslated placeholders; they now show a dash or a clear message.
-- **Failed secure SIP connections** are now kept for 30 days per company, so the list survives a restart.
-- **Group paging** no longer drops a member that registers late after a push wake.
-- **Call flow designer behind the docked phone.** At narrower window widths the canvas, palette and properties panel ran under the phone panel; the designer now adapts to its own width.
-- **Setup wizard** no longer refuses the Company step on a fresh install, and the Extension step is covered by tests.
-- **Searches containing a null character** returned a server error; they now answer with a clear validation error.
-- **Partner routes** now answer errors in the same format as every other route.
-- **Fax received label** showed a raw key instead of its name; it is translated in all nine languages.
-
-#### Security
-
-- Security fixes (low): the certificate of an incoming secure trunk call is now also checked for revocation (OCSP).
-- Security fixes (low): the browser extension's sign-in no longer asks for control over other people's calls.
-- Security fixes (low): video-link tokens are stored only as a hash, expire quickly and are rate limited, and a web chat widget can require a captcha.
-- Security fixes (low): the e-mail library is updated to fix several published advisories (STARTTLS handling, message formatting and panics), and other dependencies are updated, including a web networking library.
-
 ---
 
-Latest build: `1.1.15+20261222192432.b379f38` (commit `b379f38`), published 2026-12-22T23:43:14Z.
+Latest build: `1.1.16+20261228224617.7263776` (commit `7263776`), published 2026-12-29T04:22:03Z.
 
 Images (by digest):
 
-- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:d105305a3fc2235d868d1959f542ac1e9ef7b375e1aa0dec74b7c74db5e8e321
-- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:94f9e1580687efc63c0792d892c3b8f7cccf60416bcc274356a156881fedb28b
-- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:817669e3bee3ba93a110021bff02a08b94f3aed2d136b893af966112cdd161c3
-- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:50c8a2e6c11738c0bfce628fc18a83ac8912b52d46e61c7ed3f3cc5fb747e34b
-- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:646e635224227014995f08c8a82f683d45e67fe0c9d1c0028b41d2caa1cd09db
+- MPBX_IMAGE=ghcr.io/ilinaya/monopbx@sha256:36d1a3259a33134de84fa35560ffa4152e5cb6998a30f0b21b7005f10cc3cf9a
+- MPBX_RTPENGINE_IMAGE=ghcr.io/ilinaya/monopbx-rtpengine@sha256:decd3852211a5d8e6237aa829729c1a1f9f640a2349db2d5848405182fc91a3d
+- MPBX_MEDIA_IMAGE=ghcr.io/ilinaya/monopbx-media@sha256:d1b9d1dba45d50f9d3134b61deb2f04b108101a9953e32e3d9eef0efe5b0a8e7
+- MPBX_UPDATER_IMAGE=ghcr.io/ilinaya/monopbx-updater@sha256:bb0b20f80e1a0e784d304481320d2d85b64ba5e03b2e55980edffef3d25399ec
+- MPBX_OPENVPN_IMAGE=ghcr.io/ilinaya/monopbx-openvpn@sha256:9b4433df4b746751e684e3b4399c1eb598b7e947a79173c834f9718e5c110e55
 
 A build installs over any older build of the same major version. Check for updates in the console (Admin, Updates).
